@@ -271,3 +271,15 @@ main#main { overflow-x: clip; }   /* the coverflow's side screens never widen th
 .cs--industmarine .cols > div { padding: 1.4rem clamp(1rem, 2vw, 1.6rem); border-left: 1px solid var(--line); }
 .cs--industmarine .cols > div:first-child { border-left: 0; padding-left: 0; }
 @media (max-width: 900px) { .cs--industmarine .cols > div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); } .cs--industmarine .cols > div:first-child { border-top: 0; } }
+
+/* Hard part: the text beside two phone screenshots of the live site (Ganko, Luumens, Industmarine). */
+.hard { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--gutter); align-items: center; }
+.hard .note p { max-width: 30ch; }
+.hard .note { display: block; }
+.hard__pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.8rem, 2vw, 1.8rem); width: 100%; max-width: 560px; justify-self: end; padding-bottom: 3rem; }
+.hard__phone { margin: 0; }
+.hard__phone:nth-child(2) { transform: translateY(12%); }
+.hard__screen { aspect-ratio: 780 / 1688; overflow: hidden; border: clamp(5px, .6vw, 9px) solid #0A1011; border-radius: clamp(20px, 2.4vw, 36px); background: #0A1011; }
+.hard__screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hard__phone figcaption { margin-top: .8rem; }
+@media (max-width: 767px) { .hard { grid-template-columns: minmax(0, 1fr); } .hard__pair { justify-self: stretch; max-width: none; } .hard__phone:nth-child(2) { transform: translateY(8%); } }
