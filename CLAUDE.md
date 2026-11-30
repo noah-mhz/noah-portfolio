@@ -107,6 +107,10 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   (`[data-bp]` JSON in image pixels: grid lines, labelled boxes, notes; built by `js/case.js`, styles at the end of
   `css/site.css`). Labels must be true to the build: Industmarine's come from its saved stylesheet (Myriad Pro; rail ·
   4 columns · rail; breakpoints 1023/639, widening at 1680/2200). State is shared across case studies (localStorage `noah-blueprint`).
+- Per-project compositions (`<body class="cs cs--<slug>">`, styles near the end of `css/site.css`): Ganko story-led (exhibit
+  first, decisions as chapter rows); Luumens bento (exhibit first, `.cols` as cards); Voyagaer tabs (`[data-tabs]` wrapper,
+  each section's `data-tab` becomes a tab, built in `js/case.js`; without JS the sections read in order); Industmarine a drawing
+  sheet (ruled frame with ticks, outlined cells).
 - Measured proof (Outcome sections): Google PageSpeed Insights mobile on the live sites, 30 Nov 2026, from Noah:
   Ganko 97/91/96/92 (Core Web Vitals passed on real-visitor data), Industmarine 96/100/96/92, Luumens 99/96/100/100.
   Re-measure before changing them; never round up.

@@ -65,6 +65,37 @@ addEventListener('DOMContentLoaded', () => {
   });
   if (figs.length) setBp(bpOn);
 
+  /* Tabs (Voyagaer): the sections inside [data-tabs] become tab panels, like its product pages. Without JS they read in order. */
+  const tabsEl = $('[data-tabs]');
+  if (tabsEl) {
+    const panels = $$(':scope > section', tabsEl), list = document.createElement('div');
+    list.className = 'tabs__list mono'; list.setAttribute('role', 'tablist'); list.setAttribute('aria-label', tabsEl.dataset.tabs);
+    const tabs = panels.map((p, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.id = `tab-${i}`; b.setAttribute('role', 'tab'); b.textContent = p.dataset.tab;
+      p.id = p.id || `panel-${i}`; b.setAttribute('aria-controls', p.id); p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); p.tabIndex = 0;
+      list.append(b); return b;
+    });
+    const pick = (i, focus) => {
+      tabs.forEach((b, k) => { const on = k === i; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; panels[k].hidden = !on; });
+      if (focus) tabs[i].focus();
+      const t = tabs[i]; list.scrollTo({ left: t.offsetLeft - (list.clientWidth - t.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+      if (!reduce && window.gsap) gsap.fromTo(panels[i], { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .5, ease: 'power3.out', clearProps: 'opacity,transform' });
+    };
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => {
+        pick(i);
+        const off = list.getBoundingClientRect().bottom, top = panels[i].getBoundingClientRect().top;
+        if (top < off) { const y = scrollY + top - off; window.lenis ? lenis.scrollTo(y, { duration: .8 }) : scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); }
+      });
+      b.addEventListener('keydown', (e) => {
+        const n = tabs.length, k = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+        if (k >= 0) { e.preventDefault(); pick(k, true); }
+      });
+    });
+    tabsEl.prepend(list); tabsEl.classList.add('is-on'); pick(0);
+    const hd = $('.top'), dock = () => { if (hd) list.style.top = hd.offsetHeight - 1 + 'px'; }; dock(); addEventListener('resize', dock);
+  }
+
   const data = JSON.parse($('#screens').textContent);
   const S = data.screens;
   const thumbs = S.map(([f]) => data.base + f);
