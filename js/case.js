@@ -54,9 +54,15 @@ addEventListener('DOMContentLoaded', () => {
   });
   const setBp = (on) => {
     bpOn = on; try { localStorage.setItem(BP_KEY, on ? '1' : '0'); } catch (e) {}
-    figs.forEach((fig) => { fig.classList.toggle('is-bp', on); $('[data-bp-toggle]', fig).setAttribute('aria-pressed', String(on)); $('[data-bp-notes]', fig).hidden = !on; });
+    figs.forEach((fig) => { fig.classList.toggle('is-bp', on || fig.classList.contains('is-peek')); $('[data-bp-toggle]', fig).setAttribute('aria-pressed', String(on)); $('[data-bp-notes]', fig).hidden = !on; });
   };
   figs.forEach((fig) => $('[data-bp-toggle]', fig).addEventListener('click', () => setBp(!bpOn)));
+  // Desktop and laptop: hovering the screen shows the blueprint for as long as the pointer stays (the switch keeps it on)
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) figs.forEach((fig) => {
+    const plate = $('.ex__plate', fig);
+    plate.addEventListener('pointerenter', () => { if (!bpOn) fig.classList.add('is-bp', 'is-peek'); });
+    plate.addEventListener('pointerleave', () => { if (!bpOn) fig.classList.remove('is-bp'); fig.classList.remove('is-peek'); });
+  });
   if (figs.length) setBp(bpOn);
 
   const data = JSON.parse($('#screens').textContent);

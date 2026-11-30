@@ -224,3 +224,10 @@ main#main { overflow-x: clip; }   /* the coverflow's side screens never widen th
 @media (max-width: 600px) { .next a.big { font-size: min(clamp(3rem, 10vw, 11rem), 8.2vw + 1rem); } .next a.big .nx-ws { overflow-wrap: anywhere; } }   /* a long name (Industmarine) still fits a phone */
 .ex__strip figure:first-child img { object-position: 50% 32%; }
 @media (max-width: 767px) { .bp__box span { display: none; } }   /* on a phone the notes under the screen carry the labels */
+
+/* hover peek (fine pointers): the plate hints that it can be read, and shows the blueprint while hovered */
+@media (hover: hover) and (pointer: fine) {
+  .ex__plate { cursor: crosshair; }
+  .ex__fig figcaption > .mono::after { content: ' · hover to see the build'; opacity: .7; }
+  .ex__fig.is-bp figcaption > .mono::after { content: ''; }
+}
