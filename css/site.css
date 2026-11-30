@@ -172,3 +172,55 @@ a:hover .arr, a:focus-visible .arr { translate: .35em 0; }
 .pill:hover .pill__ar i, .pill:focus-visible .pill__ar i { translate: 110% 0; }
 .pill:hover .pill__ar i + i, .pill:focus-visible .pill__ar i + i { translate: 0 0; transition-delay: .06s; }
 @media (prefers-reduced-motion: reduce) { .pill .pill__ar, .pill .pill__ar i { transition: none; } .pill:hover .pill__ar { scale: none; } .pill:hover .pill__ar i { translate: 0 0; } .pill:hover .pill__ar i + i { translate: -110% 0; } }
+
+/* ---------- Case-study exhibit + Blueprint layer (js/case.js) ----------
+   An exhibit is the project's proudest part, shown large. Its Blueprint switch traces what the build is made of
+   over the real screen: grid lines and outlined parts, each named, plus notes below. Off by default; remembered. */
+.ex__intro { max-width: 52ch; margin: 1.6rem 0 0; color: var(--muted); font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.5; }
+.ex__strip { display: grid; grid-template-columns: 1fr 1.45fr 1fr; gap: clamp(.6rem, 1.4vw, 1.2rem); margin-top: 2rem; align-items: start; }
+.ex__strip figure { margin: 0; }
+.ex__strip img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top center; border-radius: .9rem; background: var(--bg-2); }
+.ex__strip figure:nth-child(2) img { aspect-ratio: 16 / 11; object-position: center; }
+.ex__strip figcaption { margin-top: .6rem; color: var(--muted); }
+.ex__fig { margin: 2rem 0 0; }
+.ex__plate { position: relative; border-radius: 1rem; overflow: hidden; background: var(--bg-2); box-shadow: 0 1px 0 var(--line); }
+.ex__plate img { display: block; width: 100%; height: auto; transition: filter .5s var(--ease); }
+.ex__fig figcaption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: .8rem; color: var(--muted); }
+.bp-toggle { all: unset; display: inline-flex; align-items: center; gap: .7rem; min-height: 44px; padding: 0 .4rem 0 1rem; border: 1px solid var(--line); border-radius: 99px; color: var(--ink); cursor: pointer; }
+.bp-toggle:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.bp-toggle i { position: relative; width: 2.6rem; height: 1.6rem; border-radius: 99px; background: var(--line); transition: background-color .3s; }
+.bp-toggle i::after { content: ''; position: absolute; top: .3rem; left: .3rem; width: 1rem; height: 1rem; background: var(--ink); transition: translate .4s var(--ease), background-color .3s; }
+.bp-toggle[aria-pressed='true'] i { background: #3E7BD8; }
+.bp-toggle[aria-pressed='true'] i::after { translate: 1rem 0; background: #fff; }
+.bp { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s; }
+.ex__fig.is-bp .bp { opacity: 1; }
+.ex__fig.is-bp .ex__plate img { filter: saturate(.2) brightness(.5) contrast(1.05); }
+.bp__v, .bp__h { position: absolute; border: 0 dashed rgba(127, 183, 255, .75); }
+.bp__v { top: 0; bottom: 0; border-left-width: 1px; transform-origin: top; scale: 1 0; transition: scale .9s var(--ease); }
+.bp__h { left: 0; right: 0; border-top-width: 1px; transform-origin: left; scale: 0 1; transition: scale .9s var(--ease); }
+.bp__box { position: absolute; border: 1.5px solid #7FB7FF; background: rgba(62, 123, 216, .12); clip-path: inset(0 100% 100% 0); transition: clip-path .8s var(--ease); }
+.bp__box span { position: absolute; left: -1.5px; bottom: calc(100% + 4px); max-width: 26ch; padding: .2rem .45rem; background: #0B1B30; color: #EAF3FF; font: 400 .72rem/1.3 'Geist Mono', monospace; letter-spacing: .03em; white-space: nowrap; }
+.bp__box[data-at='b'] span { bottom: auto; top: calc(100% + 4px); }
+.ex__fig.is-bp .bp__v { scale: 1 1; }
+.ex__fig.is-bp .bp__h { scale: 1 1; }
+.ex__fig.is-bp .bp__box { clip-path: inset(-3rem -30rem -3rem -2px); }
+.bp-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .6rem 1.6rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+.bp-notes li { padding-top: .6rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+.bp-notes li::before { content: ''; display: inline-block; width: .5rem; height: .5rem; margin-right: .55rem; background: #3E7BD8; vertical-align: .08em; }
+.measure { grid-column: 1 / -1; margin-top: 2.4rem; }
+.measure__nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0; }
+.measure__nums div { padding-top: .8rem; border-top: 1px solid var(--line); }
+.measure__nums dt { color: var(--muted); }
+.measure__nums dd { margin: .3rem 0 0; font-size: clamp(2.4rem, 5vw, 4.4rem); font-weight: 800; font-stretch: 80%; line-height: 1; }
+.measure__src { margin: 1rem 0 0; color: var(--muted); }
+@media (max-width: 767px) {
+  .ex__strip { grid-template-columns: 1fr 1fr; }
+  .ex__strip figure:nth-child(2) { grid-column: 1 / -1; grid-row: 1; }
+  .measure__nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bp__box span { white-space: normal; max-width: 16ch; font-size: .62rem; }
+}
+@media (prefers-reduced-motion: reduce) { .bp, .bp__v, .bp__h, .bp__box, .ex__plate img, .bp-toggle i, .bp-toggle i::after { transition: none; } }
+main#main { overflow-x: clip; }   /* the coverflow's side screens never widen the page */
+@media (max-width: 600px) { .next a.big { font-size: min(clamp(3rem, 10vw, 11rem), 8.2vw + 1rem); } .next a.big .nx-ws { overflow-wrap: anywhere; } }   /* a long name (Industmarine) still fits a phone */
+.ex__strip figure:first-child img { object-position: 50% 32%; }
+@media (max-width: 767px) { .bp__box span { display: none; } }   /* on a phone the notes under the screen carry the labels */

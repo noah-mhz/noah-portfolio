@@ -35,6 +35,30 @@ addEventListener('DOMContentLoaded', () => {
     let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(build, 150); });
   }
 
+  /* Blueprint: each exhibit can trace its build over the real screen (data in data-bp, in image pixels).
+     Labels are HTML (crisp at any size); one switch state for every case study, remembered on this device. */
+  const BP_KEY = 'noah-blueprint';
+  let bpOn = false; try { bpOn = localStorage.getItem(BP_KEY) === '1'; } catch (e) {}
+  const pct = (v, of) => (v / of * 100).toFixed(3) + '%';
+  const figs = $$('[data-bp]').map((fig) => {
+    const d = JSON.parse(fig.dataset.bp), plate = $('.ex__plate', fig), layer = document.createElement('div');
+    layer.className = 'bp'; layer.setAttribute('aria-hidden', 'true');
+    const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    layer.innerHTML = (d.x || []).map((x) => `<i class="bp__v" style="left:${pct(x, d.w)}"></i>`).join('')
+      + (d.y || []).map((y) => `<i class="bp__h" style="top:${pct(y, d.h)}"></i>`).join('')
+      + (d.boxes || []).map(([x, y, w, h, label, at], i) => `<b class="bp__box" data-at="${at === 'b' ? 'b' : 't'}" style="left:${pct(x, d.w)};top:${pct(y, d.h)};width:${pct(w, d.w)};height:${pct(h, d.h)};transition-delay:${(0.15 + i * .12).toFixed(2)}s"><span>${esc(label)}</span></b>`).join('');
+    plate.append(layer);
+    const notes = $('[data-bp-notes]', fig);
+    notes.innerHTML = (d.boxes || []).map((b) => `<li>${esc(b[4])}</li>`).concat((d.notes || []).map((n) => `<li>${esc(n)}</li>`)).join('');
+    return fig;
+  });
+  const setBp = (on) => {
+    bpOn = on; try { localStorage.setItem(BP_KEY, on ? '1' : '0'); } catch (e) {}
+    figs.forEach((fig) => { fig.classList.toggle('is-bp', on); $('[data-bp-toggle]', fig).setAttribute('aria-pressed', String(on)); $('[data-bp-notes]', fig).hidden = !on; });
+  };
+  figs.forEach((fig) => $('[data-bp-toggle]', fig).addEventListener('click', () => setBp(!bpOn)));
+  if (figs.length) setBp(bpOn);
+
   const data = JSON.parse($('#screens').textContent);
   const S = data.screens;
   const thumbs = S.map(([f]) => data.base + f);
