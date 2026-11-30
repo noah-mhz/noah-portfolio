@@ -420,3 +420,20 @@ a:hover .arr, a:focus-visible .arr { translate: .35em 0; }
 .pill:hover .pill__ar i, .pill:focus-visible .pill__ar i { translate: 110% 0; }
 .pill:hover .pill__ar i + i, .pill:focus-visible .pill__ar i + i { translate: 0 0; transition-delay: .06s; }
 @media (prefers-reduced-motion: reduce) { .pill .pill__ar, .pill .pill__ar i { transition: none; } .pill:hover .pill__ar { scale: none; } .pill:hover .pill__ar i { translate: 0 0; } .pill:hover .pill__ar i + i { translate: -110% 0; } }
+
+/* ---------- The travelling full stop (js/home.js) ---------- */
+.stop { position: fixed; left: 0; top: 0; z-index: 72; width: 12px; height: 12px; padding: 0; border: 0; border-radius: 0; background: var(--mark); cursor: pointer; transform-origin: 50% 50%; will-change: transform; }
+.stop::before { content: ''; position: absolute; left: 50%; top: 50%; width: max(44px, 100%); height: max(44px, 100%); translate: -50% -50%; }
+.stop:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
+.stop.is-off { visibility: hidden; }
+/* where the stop isn't, a title keeps the outline of its full stop */
+.has-stop .dotp .dotp__sq { background: transparent; box-shadow: inset 0 0 0 max(1.5px, .06em) currentColor; opacity: .32; transition: opacity .4s; }
+.has-stop .dotp { color: var(--ink); }
+.tw-caret.is-hidden, .has-stop > .tw-caret { visibility: hidden; }
+.logo__dot.has-stop { visibility: hidden; }
+.stop-index { position: fixed; z-index: 80; min-width: 13rem; padding: .4rem; border-radius: 1rem; background: var(--ink); color: var(--bg); box-shadow: 0 24px 50px -24px rgba(0, 0, 0, .55); }
+.stop-index[hidden] { display: none; }
+.stop-index a { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 44px; padding: 0 .85rem; border-radius: .65rem; color: inherit; text-decoration: none; font: 600 1rem/1 'Archivo'; font-stretch: 105%; }
+.stop-index a:hover, .stop-index a:focus-visible { background: color-mix(in srgb, var(--bg) 14%, transparent); outline: none; }
+.stop-index a[aria-current]::after { content: ''; width: .55rem; height: .55rem; background: var(--mark); }
+@media (prefers-reduced-motion: reduce) { .has-stop .dotp .dotp__sq { transition: none; } }

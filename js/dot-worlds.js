@@ -1,3 +1,6 @@
+/* BACKUP, not loaded: the world marks (Fable / Neon / Hollow) the homepage full stops cycled through while The Other Side
+   was live. Retired 2026-11-30 for the travelling full stop (js/home.js). To restore: load this file after home.js
+   (plus MorphSVGPlugin) on index.html. */
 /* The period as a portal: an a.dotp is a heading's full stop that leads somewhere; a span.dotp only animates
    (The Other Side is switched off for now, so the homepage uses spans). See the end of css/base.css.
    This adds the bleed layers and the shared ink filter once, and on click floods the screen with the colour before

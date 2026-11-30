@@ -138,25 +138,13 @@
       // The deck deals itself in the first time it's seen.
       gsap.from(deckCards, { y: 120, x: 0, rotation: 0, autoAlpha: 0, duration: 1.1, stagger: { each: .07, from: 'end' }, ease: 'expo.out', scrollTrigger: { trigger: deckEl, start: 'top 80%' }, onComplete: () => layout() });
     }
-    /* ---------- Section status, progress ticks and rail (from the original) ---------- */
+    /* ---------- Section status and progress line ---------- */
     const sections = $$('[data-section]');
     const pnav = $('[data-pnav]'), status = $('[data-status-btn]'), stText = $('[data-status-text]');
     const progress = $('.progress'), fill = $('.progress__fill'), topEl = $('.top');
-    const rail = document.createElement('nav');
-    rail.className = 'rail mono'; rail.setAttribute('aria-label', 'On this page');
-    rail.innerHTML = `<ol>${sections.map((s, i) => `<li><a href="#" data-i="${i}"><i></i><span>${s.dataset.section}</span></a></li>`).join('')}</ol>`;
-    document.body.append(rail);
-    const railLinks = $$('a', rail);
-    const ticks = sections.map((s, i) => {
-      const t = document.createElement('button');
-      t.className = 'progress__tick'; t.type = 'button'; t.tabIndex = -1; t.setAttribute('aria-label', 'Jump to ' + s.dataset.section);
-      t.innerHTML = `<span class="progress__tip mono">${s.dataset.section}</span>`;
-      progress.append(t); return t;
-    });
+    // The rail and the progress ticks were replaced by the travelling full stop and its section index (below).
     const target = (i) => { const el = sections[i]; return el.parentElement.classList.contains('pin-spacer') ? el.parentElement : el; };
     const jump = (i) => { const el = target(i); const y = el.getBoundingClientRect().top + scrollY - (el.classList.contains('pin-spacer') ? 0 : 72); window.lenis ? lenis.scrollTo(y, { duration: 1.4 }) : scrollTo({ top: y, behavior: 'smooth' }); };
-    railLinks.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); jump(i); }));
-    ticks.forEach((t, i) => t.addEventListener('click', () => jump(i)));
 
     /* Typewriter (after Motion's typewriter): set() erases back to where the old and new
        text differ, then types the rest with natural, slightly uneven timing. */
@@ -189,7 +177,6 @@
     const place = () => {
       const max = maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
       marks = sections.map((s, i) => Math.min(1, Math.max(0, (target(i).getBoundingClientRect().top + scrollY - innerHeight * .3) / max)));
-      ticks.forEach((t, i) => t.style.left = marks[i] * 100 + '%');
       update();
     };
     let lastY = -1;
@@ -199,13 +186,10 @@
       const p = Math.min(1, Math.max(0, y / maxScroll));
       fill.style.scale = `${p} 1`;
       topEl.classList.toggle('is-scrolled', y > 8);
-      ticks.forEach((t, i) => t.classList.toggle('is-passed', p >= marks[i] - .001));
       let idx = -1; marks.forEach((m, i) => { if (p >= m - .001) idx = i; });
-      rail.classList.toggle('is-visible', idx >= 0 && p < .985);
       pnav.classList.toggle('is-sectioned', idx >= 0);
       if (idx !== current) {
         current = idx;
-        railLinks.forEach((a, i) => a.classList.toggle('is-current', i === idx));
         const s = sections[idx];
         $$('[data-link]').forEach((a) => a.classList.toggle('is-active', !!s && a.dataset.link === s.dataset.nav));
         if (s && !s.hasAttribute('data-own-status')) setStatus(s.dataset.status || s.dataset.section);
@@ -248,6 +232,79 @@
 
     if (!window.gsap) { place(); return; }
     ScrollTrigger.addEventListener('refresh', place);
+    /* ---------- The travelling full stop ----------
+       One apricot square is the full stop of whichever section you're in. It settles at the end of that section's
+       title while the title is on screen, waits at the end of the status line in the nav while you read, and
+       goes home to the wordmark at the very top. Every other title keeps an outline where its stop would be.
+       Press it (or Tab to it) for a list of the sections. Reduced motion: it jumps instead of travelling. */
+    const stopBtn = document.createElement('button');
+    stopBtn.type = 'button'; stopBtn.className = 'stop';
+    stopBtn.setAttribute('aria-haspopup', 'true'); stopBtn.setAttribute('aria-expanded', 'false'); stopBtn.setAttribute('aria-controls', 'stop-index');
+    const stopIdx = document.createElement('nav');
+    stopIdx.className = 'stop-index'; stopIdx.id = 'stop-index'; stopIdx.setAttribute('aria-label', 'Jump to a section'); stopIdx.hidden = true;
+    const stops = [{ name: 'Top', slot: $('.hero .press .sq') }].concat(sections.map((sec) => ({ name: sec.dataset.section, slot: $('.case__title .dotp, .h2s .dotp, .press .sq', sec) })));
+    stopIdx.innerHTML = stops.map((st, i) => `<a href="#" data-k="${i}">${esc(st.name)}</a>`).join('');
+    topEl.after(stopBtn, stopIdx);
+    document.documentElement.classList.add('has-stop');
+    const stopLinks = $$('a', stopIdx), logoDot = $('.logo__dot'), loaderEl = $('.loader');
+    let sx = -50, syy = -50, ss = 12, sv = 0, sFirst = true, sName = '', sDock = '';
+    const dockAt = (el) => { if (sDock === el) return; sDock = el; stText.classList.toggle('has-stop', el === 'status'); logoDot && logoDot.classList.toggle('has-stop', el === 'logo'); };
+    const stopTarget = () => {
+      const k = current + 1, st = stops[k], hb = topEl.getBoundingClientRect().bottom;
+      if (st.slot) {
+        const r = st.slot.getBoundingClientRect();
+        if (r.width > 2 && r.top > hb + 2 && r.bottom < innerHeight - 4 && r.right > 0 && r.left < innerWidth) { dockAt(''); return [r.left, r.top, r.width, st.name]; }
+      }
+      const caret = $('.tw-caret', stText);
+      if (k > 0 && pnav.classList.contains('is-sectioned') && !stText.classList.contains('is-empty') && caret) {
+        const c = caret.getBoundingClientRect();
+        if (c.height > 0 && c.right > 0) { const z = Math.round(c.height * .72); dockAt('status'); return [c.left, c.bottom - z - c.height * .1, z, st.name]; }
+      }
+      const d = logoDot.getBoundingClientRect(); dockAt('logo');
+      return [d.left, d.top, d.width, st.name];
+    };
+    const stopTick = () => {
+      const hide = loaderEl && loaderEl.isConnected;
+      stopBtn.classList.toggle('is-off', !!hide);
+      if (hide) return;
+      const [tx, ty, ts, name] = stopTarget();
+      const k = REDUCE || sFirst ? 1 : .22; sFirst = false;
+      const nx = sx + (tx - sx) * k; sv = nx - sx; sx = nx; syy += (ty - syy) * k; ss += (ts - ss) * k;
+      const stretch = REDUCE ? 1 : 1 + Math.min(Math.abs(sv) / 28, .8);
+      stopBtn.style.width = stopBtn.style.height = ss.toFixed(2) + 'px';
+      stopBtn.style.transform = `translate(${sx.toFixed(1)}px, ${syy.toFixed(1)}px) scale(${stretch.toFixed(3)}, ${(1 / Math.sqrt(stretch)).toFixed(3)})`;
+      if (name !== sName) { sName = name; stopBtn.setAttribute('aria-label', `Sections. You're at ${name}`); }
+    };
+    const placeIdx = () => {
+      const r = stopBtn.getBoundingClientRect(), w = stopIdx.offsetWidth, h = stopIdx.offsetHeight;
+      const left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2));
+      const below = r.bottom + 12 + h < innerHeight;
+      stopIdx.style.left = left + 'px'; stopIdx.style.top = (below ? r.bottom + 12 : Math.max(12, r.top - h - 12)) + 'px';
+    };
+    const openIdx = () => {
+      stopLinks.forEach((a, i) => a.toggleAttribute('aria-current', i === current + 1));
+      stopIdx.hidden = false; stopBtn.setAttribute('aria-expanded', 'true'); placeIdx();
+      (stopLinks[current + 1] || stopLinks[0]).focus({ preventScroll: true });
+    };
+    const closeIdx = (focus) => { if (stopIdx.hidden) return; stopIdx.hidden = true; stopBtn.setAttribute('aria-expanded', 'false'); if (focus) stopBtn.focus({ preventScroll: true }); };
+    stopBtn.addEventListener('click', () => (stopIdx.hidden ? openIdx() : closeIdx()));
+    stopIdx.addEventListener('click', (e) => {
+      const a = e.target.closest('a'); if (!a) return; e.preventDefault();
+      const k = +a.dataset.k; closeIdx(true);
+      if (k === 0) window.lenis ? lenis.scrollTo(0, { duration: 1.4 }) : scrollTo({ top: 0, behavior: REDUCE ? 'auto' : 'smooth' });
+      else jump(k - 1);
+    });
+    stopIdx.addEventListener('keydown', (e) => {
+      const i = stopLinks.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); stopLinks[(i + 1) % stopLinks.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); stopLinks[(i - 1 + stopLinks.length) % stopLinks.length].focus(); }
+      else if (e.key === 'Escape') { e.preventDefault(); closeIdx(true); }
+      else if (e.key === 'Tab') closeIdx();
+    });
+    document.addEventListener('pointerdown', (e) => { if (!stopIdx.hidden && !stopIdx.contains(e.target) && e.target !== stopBtn) closeIdx(); });
+    addEventListener('resize', () => closeIdx());
+    if (window.gsap) gsap.ticker.add(stopTick); else { const loop = () => { stopTick(); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+
     /* ---------- Services: each card acts out its service (picked options) ---------- */
     const setupServices = () => {
       const IMG = '/assets/images/';
