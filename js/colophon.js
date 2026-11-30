@@ -10,6 +10,7 @@ addEventListener('DOMContentLoaded', () => {
   const word = $('[data-spec]');
   const txt = word.textContent; word.textContent = '';
   const chars = [...txt].map((c) => { const s = document.createElement('span'); s.className = 'ch'; s.setAttribute('aria-hidden', 'true'); s.textContent = c; word.append(s); return s; });
+  const said = document.createElement('span'); said.className = 'sr-only'; said.textContent = txt; word.append(said);   // read as one word
   const val = { w: 100, g: 800 };
   const paint = () => { word.style.setProperty('--w', val.w); word.style.setProperty('--g', val.g); };
   $$('[data-axis]').forEach((inp) => inp.addEventListener('input', () => {

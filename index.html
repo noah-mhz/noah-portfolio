@@ -27,7 +27,7 @@
   <script>try{if(sessionStorage.getItem('fusion-intro')!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('has-loader')}catch(e){}addEventListener('load',function(){if(!window.gsap){var l=document.querySelector('.loader');if(l)l.remove()}})</script>
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/contact.css">
+  <link rel="stylesheet" href="/css/contact.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/css/contact.css"></noscript>
   <link rel="stylesheet" href="/css/home.css">
   <script type="application/ld+json">
   {
@@ -117,7 +117,7 @@
       </div>
       <h1 class="press" data-press aria-label="I design &amp; build distinctive websites.">
         <span class="ln" data-fit><span class="t">Distinctive</span></span>
-        <span class="ln" data-fit><span class="reel" aria-hidden="true"><video muted loop playsinline data-autoplay poster="/assets/images/ganko-scroll-poster.webp"><source src="/assets/video/ganko-scroll.mp4" type="video/mp4"></video></span><span class="t">Websites</span><a class="sq dotp" href="/other-side/" data-bleed="work" aria-label="To the other side"><span class="dotp__sq" aria-hidden="true"></span></a></span>
+        <span class="ln" data-fit><span class="reel" aria-hidden="true"><video muted loop playsinline data-autoplay poster="/assets/images/ganko-scroll-poster.webp"><source src="/assets/video/ganko-scroll.mp4" type="video/mp4"></video></span><span class="t">Websites</span><span class="sq dotp" data-bleed="work" aria-hidden="true"><span class="dotp__sq" aria-hidden="true"></span></span></span>
       </h1>
       <div class="hero__foot">
         <div class="tags mono"><span class="tag tag--on">Taking freelance projects</span><span class="tag">Restaurants</span><span class="tag">Lifestyle brands</span><span class="tag">Established companies</span></div>
@@ -140,7 +140,7 @@
         <h2 class="case__title" data-case-title>Ganko.sg</h2>
         <div class="case__media" data-view>
           <a class="case__media-link" href="/work/ganko/" aria-label="Read the Ganko.sg case study"></a>
-          <img class="case__img case__img--a" src="/assets/images/ganko-home-1600.webp" alt="Ganko.sg homepage hero: Authentic Japanese Cuisine in Singapore" width="1600" height="1067">
+          <img class="case__img case__img--a" src="/assets/images/ganko-home-1600.webp" srcset="/assets/images/ganko-home-800.webp 800w, /assets/images/ganko-home-1600.webp 1600w" sizes="(max-width: 1023px) 92vw, 60vw" alt="Ganko.sg homepage hero: Authentic Japanese Cuisine in Singapore" width="1600" height="1067" loading="lazy" decoding="async">
           <video class="case__img case__img--b" muted loop playsinline data-autoplay poster="/assets/images/ganko-scroll-poster.webp" aria-label="Scrolling through the Ganko.sg homepage"><source src="/assets/video/ganko-scroll.mp4" type="video/mp4"></video>
           <span class="marks" aria-hidden="true"></span>
         </div>
@@ -181,12 +181,12 @@
     <section class="more" data-section="More work" data-nav="work" data-status="More work">
       <div class="more__grid">
         <div class="more__side">
-          <h2 class="h2s">More<br>work<a class="dotp" href="/other-side/" data-bleed="work" aria-label="To the other side"><span class="dotp__sq" aria-hidden="true"></span></a></h2>
+          <h2 class="h2s">More<br>work<span class="dotp" data-bleed="work" aria-hidden="true"><span class="dotp__sq" aria-hidden="true"></span></span></h2>
           <ol class="more__index mono" data-index></ol>
           <dl class="record mono" data-record aria-live="polite"></dl>
         </div>
         <div>
-          <div class="deck" data-deck aria-roledescription="carousel" aria-label="More work"></div>
+          <div class="deck" data-deck role="region" aria-roledescription="carousel" aria-label="More work"></div>
           <div class="deck__ctrl mono"><span data-count>1 / 6</span><span class="muted">Drag, swipe or use the arrows</span><span class="deck__btns"><button type="button" data-prev aria-label="Previous">←</button><button type="button" data-next aria-label="Next">→</button></span></div>
         </div>
       </div>
@@ -198,7 +198,7 @@
     </section>
 
     <section class="svc" id="services" data-section="Services" data-nav="services" data-status="Services">
-      <h2 class="h2s">Services<a class="dotp" href="/other-side/" data-bleed="talk" aria-label="To the other side"><span class="dotp__sq" aria-hidden="true"></span></a></h2>
+      <h2 class="h2s">Services<span class="dotp" data-bleed="talk" aria-hidden="true"><span class="dotp__sq" aria-hidden="true"></span></span></h2>
       <div class="svc__grid">
         <div class="svc__item" data-scene="wire"><span class="mono">01</span><div data-stage></div><div><h3>New<br>website</h3><p>From first sketch to a launched site, for businesses that need a proper online presence.</p></div></div>
         <div class="svc__item" data-scene="loop"><span class="mono">02</span><div data-stage></div><div><h3>Redesign</h3><p>For businesses that have outgrown their site: clearer navigation, better content, consistent on every screen.</p></div></div>
@@ -208,19 +208,19 @@
     </section>
 
     <section class="cps" id="concepts" data-section="Concepts" data-nav="concepts" data-status="Concepts">
-      <h2 class="h2s">Concepts<a class="dotp" href="/other-side/" data-bleed="concepts" aria-label="To the other side"><span class="dotp__sq" aria-hidden="true"></span></a></h2>
+      <h2 class="h2s">Concepts<span class="dotp" data-bleed="concepts" aria-hidden="true"><span class="dotp__sq" aria-hidden="true"></span></span></h2>
       <div class="cps__grid">
-        <a href="/concepts/" data-tilt><div class="im"><img src="/assets/images/concept-pixel-pull-cover.webp" width="1440" height="900" alt="" loading="lazy"></div><span class="mono"><span>Pixel Pull</span><span>Card shop</span></span></a>
-        <a href="/concepts/" data-tilt><div class="im"><img src="/assets/images/concept-little-rosti-poster.webp" width="1440" height="900" alt="" loading="lazy"></div><span class="mono"><span>Little Rösti</span><span>Café</span></span></a>
-        <a href="/concepts/" data-tilt><div class="im"><img src="/assets/images/concept-common-table-cover.webp" width="1440" height="900" alt="" loading="lazy"></div><span class="mono"><span>Common Table</span><span>Restaurant</span></span></a>
-        <a href="/concepts/" data-tilt><div class="im"><img src="/assets/images/concept-crumb-and-kin-poster.webp" width="1440" height="900" alt="" loading="lazy"></div><span class="mono"><span>Crumb &amp; Kin</span><span>Bakery</span></span></a>
+        <a href="/concepts/" data-tilt><div class="im"><img src="/assets/images/concept-pixel-pull-cover.webp" srcset="/assets/images/concept-pixel-pull-cover-800.webp 800w, /assets/images/concept-pixel-pull-cover.webp 1440w" sizes="(max-width: 767px) 90vw, 25vw" width="1440" height="900" alt="" loading="lazy" decoding="async"></div><span class="mono"><span>Pixel Pull</span><span>Card shop</span></span></a>
+        <a href="/concepts/" data-tilt><div class="im"><img src="/assets/images/concept-little-rosti-poster.webp" srcset="/assets/images/concept-little-rosti-poster-800.webp 800w, /assets/images/concept-little-rosti-poster.webp 1440w" sizes="(max-width: 767px) 90vw, 25vw" width="1440" height="900" alt="" loading="lazy" decoding="async"></div><span class="mono"><span>Little Rösti</span><span>Café</span></span></a>
+        <a href="/concepts/" data-tilt><div class="im"><img src="/assets/images/concept-common-table-cover.webp" srcset="/assets/images/concept-common-table-cover-800.webp 800w, /assets/images/concept-common-table-cover.webp 1440w" sizes="(max-width: 767px) 90vw, 25vw" width="1440" height="900" alt="" loading="lazy" decoding="async"></div><span class="mono"><span>Common Table</span><span>Restaurant</span></span></a>
+        <a href="/concepts/" data-tilt><div class="im"><img src="/assets/images/concept-crumb-and-kin-poster.webp" srcset="/assets/images/concept-crumb-and-kin-poster-800.webp 800w, /assets/images/concept-crumb-and-kin-poster.webp 1440w" sizes="(max-width: 767px) 90vw, 25vw" width="1440" height="900" alt="" loading="lazy" decoding="async"></div><span class="mono"><span>Crumb &amp; Kin</span><span>Bakery</span></span></a>
       </div>
     </section>
 
     <section class="xp" id="experience" data-section="Experience" data-nav="experience" data-status="Experience">
       <div class="xp__head">
         <span class="mono muted">Experience</span>
-        <h2 class="h2s">Time<br>line<a class="dotp" href="/other-side/" data-bleed="work" aria-label="To the other side"><span class="dotp__sq" aria-hidden="true"></span></a></h2>
+        <h2 class="h2s">Time<br>line<span class="dotp" data-bleed="work" aria-hidden="true"><span class="dotp__sq" aria-hidden="true"></span></span></h2>
         <a class="xp__resume" href="/assets/docs/Zaw_Min_Htut_Resume_2026.pdf" target="_blank" rel="noopener">Download résumé (PDF) <b>↗</b></a>
       </div>
       <div class="timeline__track" data-timeline>
@@ -306,7 +306,7 @@
   <footer class="cta" id="contact" data-section="Contact" data-nav="contact" data-status="Contact">
     <h2 class="press" data-press aria-label="Discuss a project.">
       <span class="ln" data-fit><span class="t">Discuss a</span></span>
-      <span class="ln" data-fit><span class="t">project</span><a class="sq dotp" href="/other-side/" data-bleed="talk" aria-label="To the other side"><span class="dotp__sq" aria-hidden="true"></span></a></span>
+      <span class="ln" data-fit><span class="t">project</span><span class="sq dotp" data-bleed="talk" aria-hidden="true"><span class="dotp__sq" aria-hidden="true"></span></span></span>
     </h2>
     <div class="cta__row">
       <p>No pressure, no complicated process. Tell me a little about your project and I'll reply within a day or two.</p>
@@ -316,7 +316,7 @@
   </footer>
   <div class="bubble" aria-hidden="true">View</div>
   <!-- Carries the headline reel down the page and docks it onto the Ganko image (desktop), as on the original. -->
-  <div class="reel-flyer" aria-hidden="true"><img src="/assets/images/ganko-home-1600.webp" width="1600" height="1066" alt=""><span class="marks"></span></div>
+  <div class="reel-flyer" aria-hidden="true"><img src="/assets/images/ganko-home-1600.webp" srcset="/assets/images/ganko-home-800.webp 800w, /assets/images/ganko-home-1600.webp 1600w" sizes="(max-width: 1023px) 92vw, 60vw" width="1600" height="1066" alt="" decoding="async"><span class="marks"></span></div>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>

@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script>var d=document.documentElement;d.dataset.theme='dark';try{d.dataset.theme=localStorage.getItem('noah-theme')||'dark'}catch(e){}</script>
   <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/contact.css">
+  <link rel="stylesheet" href="/css/contact.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/css/contact.css"></noscript>
   <link rel="stylesheet" href="/css/site.css">
   <style>
     /* Type */
@@ -115,7 +115,7 @@
       <div class="note rv"><p>Archivo does almost everything. It's a variable font with a width axis, so the same letters run condensed for section titles, wide for the hero and plain for reading. Geist Mono handles the small print: labels, dates and counters.</p></div>
       <div class="spec">
         <div>
-          <p class="spec__big rv"><span class="spec__word" data-spec aria-label="Pressure">Pressure</span></p>
+          <p class="spec__big rv"><span class="spec__word" data-spec>Pressure</span></p>
           <div class="spec__ctrl mono">
             <label>Width <input type="range" min="62" max="125" step="1" value="100" data-axis="w"> <output data-out="w">100</output></label>
             <label>Weight <input type="range" min="100" max="900" step="10" value="800" data-axis="g"> <output data-out="g">800</output></label>

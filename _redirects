@@ -1,0 +1,3 @@
+# The Other Side is switched off for now; its files stay in other-side/. Remove these lines to bring it back.
+/other-side /  302
+/other-side/* /  302

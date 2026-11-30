@@ -99,7 +99,7 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   `js/case.js` (case-study galleries; each page lists its screens in `<script type="application/json" id="screens">`),
   `js/concepts.js`, `js/colophon.js`, `js/contact.js` (project form), `js/dot.js` (period portal).
 - Period portal: `<a class="dotp" href="…" data-bleed="work|talk|concepts" aria-label="…"><span class="dotp__sq" aria-hidden="true"></span></a>`
-  placed as the last child of a heading. Every homepage period (hero DISTINCTIVE WEBSITES, More work, Services, Concepts, Timeline, and the footer's DISCUSS A PROJECT `.press .sq.dotp`) leads to `/other-side/`; it cycles base → Fable → Neon → Hollow marks (`data-w`) and shows a glitching "To the other side" tag on hover/focus and once on first view. Styles at the end of `css/base.css` (colours per `data-bleed`); `js/dot.js`
+  placed as the last child of a heading. Every homepage period (hero DISTINCTIVE WEBSITES, More work, Services, Concepts, Timeline, and the footer's DISCUSS A PROJECT `.press .sq.dotp`) is a decorative `span.dotp` while The Other Side is off; it cycles base → Fable → Neon → Hollow marks (`data-w`) and shows a glitching "To the other side" tag on hover/focus and once on first view. Styles at the end of `css/base.css` (colours per `data-bleed`); `js/dot.js`
   injects the SVG ink filters and bleed layers and runs the click flood. Add `data-pf-open` to open the form instead.
 - Pages: `/`, `/work/{ganko,luumens,voyagaer,industmarine}/`, `/concepts/` (+ the concept homepages,
   self-contained), `/colophon/`, `/404.html`. Case studies run 01 / 04 Ganko → Luumens → Voyagaer →
@@ -113,7 +113,7 @@ README.md has the file-by-file structure and the motion tiers; read it before la
 - Search: titles name "Noah Zaw Min Htut"; Person/WebSite JSON-LD on the homepage; canonical
   URLs on every page; update `sitemap.xml` lastmod when pages change.
 
-## The Other Side (live at /other-side/)
+## The Other Side (switched off: `_redirects` sends /other-side/ to the homepage)
 
 - Self-contained page in `other-side/` (own css/js/fonts/assets, absolute paths, no GSAP/Lenis): a selector and three
   worlds on hash routes (#fable, #neon, #hollow). The Fable: Little Rösti, Common Table, Crumb & Kin. Neon District:
@@ -125,7 +125,9 @@ README.md has the file-by-file structure and the motion tiers; read it before la
 - Hollow Study 3 "Ink": `other-side/js/ink.js`, raw WebGL2 fragment shader (exported `FRAG` is shown on the page).
 - Screens in `other-side/assets/` are captures of the anonymised concept builds; each project links to `/concepts/<slug>/`.
 - Portal handshake kept: reads `os-from` on arrival, writes `os-return` on "Back to the portfolio" / Esc on the selector.
-- Not linked from the live homepage yet (the full-stop portal is on `redesign-5`).
+- Switched off 2026-11-30 so the main site can be refined first. The homepage periods are decorative `span.dotp`
+  (marks still cycle; no link, no tag). To bring it back: delete `_redirects` lines, turn the spans back into
+  `<a class="dotp" href="/other-side/" aria-label="To the other side">`, re-add it to sitemap.xml.
 
 ## Pitfalls already hit (don't repeat)
 
@@ -144,6 +146,11 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   Fallbacks: removed on `load` if GSAP is missing; CSS hides it after 4.5s; a 7s timer forces the end.
 - The top nav collapses into the Menu pill below 1280px; the six links don't fit beside the buttons.
 - Test scripts must not write files into the repo.
+- Homepage load performance (Lighthouse mobile 95–98): home.js setup is split with `await yieldTask()` between
+  sections (services, case, deck, timeline, closing reveals). Keep the hero, nav, loader and hero→case pin in the
+  first task (moving the pin later caused layout shift). The loader never hides `.hero__intro` (only moves it),
+  so the lede counts as the first paint (LCP). Large images on the homepage have `-800.webp` versions with srcset;
+  add one for any new large image. `contact.css` loads non-blocking (media=print swap) on every page.
 
 ## Testing before pushing
 

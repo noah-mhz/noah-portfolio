@@ -1,8 +1,9 @@
-/* The period as a portal: any a.dotp is a heading's full stop that leads somewhere (see the end of css/base.css).
+/* The period as a portal: an a.dotp is a heading's full stop that leads somewhere; a span.dotp only animates
+   (The Other Side is switched off for now, so the homepage uses spans). See the end of css/base.css.
    This adds the bleed layers and the shared ink filter once, and on click floods the screen with the colour before
    following the link. Links with data-pf-open (the project form) bloom and open the form without leaving. */
 (() => {
-  const dots = [...document.querySelectorAll('a.dotp')];
+  const dots = [...document.querySelectorAll('.dotp')];
   if (!dots.length) return;
   const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const LABEL = 'To the other side';
@@ -58,15 +59,16 @@
     + '<filter id="dotp-tide" x="-25%" y="-25%" width="150%" height="150%" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">'
     + '<feTurbulence type="fractalNoise" baseFrequency="7" numOctaves="3" seed="2" result="n"/>'
     + '<feDisplacementMap in="SourceGraphic" in2="n" scale=".14" xChannelSelector="G" yChannelSelector="R"/></filter>';
-  document.body.append(svg);
+  if (dots.some((d) => d.tagName === 'A')) document.body.append(svg);   // the ink filters only serve the click flood
 
   dots.forEach((d) => {
     if (!d.querySelector('.dotp__sq')) d.insertAdjacentHTML('afterbegin', '<span class="dotp__sq" aria-hidden="true"></span>');
     d.querySelector('.dotp__sq').insertAdjacentHTML('beforeend', MORPH ? SVG_MARK : '<i class="dotp__f"></i><i class="dotp__x"></i>');
     if (MORPH) d.classList.add('is-svg');
-    d.insertAdjacentHTML('beforeend', `<span class="dotp__label" aria-hidden="true">${[...LABEL].map((c) => c === ' ' ? '<b class="s">\u00a0</b>' : `<b>${c}</b>`).join('')}</span>`);
+    const link = d.tagName === 'A';   // a span.dotp is decorative: it keeps the marks, with no tag and no click
+    if (link) d.insertAdjacentHTML('beforeend', `<span class="dotp__label" aria-hidden="true">${[...LABEL].map((c) => c === ' ' ? '<b class="s">\u00a0</b>' : `<b>${c}</b>`).join('')}</span>`);
     // Ink bleed on hover is switched off for now (styles kept in css/base.css as .dotp__bleed).
-    d.addEventListener('click', (e) => {
+    if (link) d.addEventListener('click', (e) => {
       if (REDUCE || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0) return;
       const sq = d.querySelector('.dotp__sq').getBoundingClientRect(), cx = sq.left + sq.width / 2, cy = sq.top + sq.height / 2;
       const s = 60, k = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) * 2.6 / s;
@@ -129,7 +131,7 @@
     if (!st.vis || REDUCE) return;
     st.t = setTimeout(() => step(d), 900 + st.i * 350);
     // First time a period comes into view, it says where it goes (so touch gets the label without hovering).
-    if (!st.told && e.intersectionRatio > 0 && e.boundingClientRect.top < innerHeight * .8) {
+    if (d.tagName === 'A' && !st.told && e.intersectionRatio > 0 && e.boundingClientRect.top < innerHeight * .8) {
       st.told = true;
       setTimeout(() => { d.classList.add('is-tell'); scramble(d); setTimeout(() => d.classList.remove('is-tell'), 2600); }, 700);
     }

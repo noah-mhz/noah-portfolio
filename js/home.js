@@ -1,5 +1,7 @@
 /* Homepage: hero, Ganko case sequence, work deck, services scenes, timeline and the rest of the homepage motion. */
-  addEventListener('DOMContentLoaded', () => {
+  addEventListener('DOMContentLoaded', async () => {
+    // Setup is split into tasks (yield between sections) so the page never blocks for long while it loads.
+    const yieldTask = () => (window.scheduler?.yield ? scheduler.yield() : new Promise((r) => setTimeout(r, 0)));
     const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
     const fine = matchMedia('(pointer: fine)').matches;
     // Videos play only when motion is welcome (reduced motion keeps the poster), and each plays only while it's on screen, so off-screen ones don't decode while you scroll.
@@ -44,7 +46,7 @@
     const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     const deckEl = $('[data-deck]'), indexEl = $('[data-index]'), recordEl = $('[data-record]'), countEl = $('[data-count]');
     const deckSection = $('.more');
-    deckEl.innerHTML = WORK.map((w, i) => `<a class="deck__card" href="${w.href}" draggable="false" data-i="${i}" data-view><img src="${w.img}" alt="" draggable="false"><span class="deck__tag mono">${esc(w.n)} · ${esc(w.name)}</span></a>`).join('');
+    deckEl.innerHTML = WORK.map((w, i) => `<a class="deck__card" href="${w.href}" draggable="false" data-i="${i}" data-view><img src="${w.img}" srcset="${w.img.replace(/(-1600)?\.webp$/, '-800.webp')} 800w, ${w.img} 1440w" sizes="(max-width: 767px) 88vw, 46vw" alt="" draggable="false" loading="${i ? 'lazy' : 'eager'}" decoding="async"><span class="deck__tag mono">${esc(w.n)} · ${esc(w.name)}</span></a>`).join('');
     indexEl.innerHTML = WORK.map((w, i) => `<li><button type="button" data-go="${i}"><span>${w.n === 'Concept' ? 'C' + (i - WORK.filter((x) => x.n !== 'Concept').length + 1) : w.n.slice(0, 2)}</span><span class="nm">${esc(w.name)}</span><span>${w.n === 'Concept' ? 'Concept' : 'Project'}</span></button></li>`).join('');
     const deckCards = $$('.deck__card', deckEl);
     let order = WORK.map((_, i) => i); // order[0] is on top
@@ -247,89 +249,91 @@
     if (!window.gsap) { place(); return; }
     ScrollTrigger.addEventListener('refresh', place);
     /* ---------- Services: each card acts out its service (picked options) ---------- */
-    const IMG = '/assets/images/';
-    const page = (v) => {
-      const c = {
-        wire: { logo: '', nav: '<span class="ph"></span><span class="ph"></span><span class="ph"></span>', h: '<span class="ph"></span><span class="ph"></span>', txt: '<span class="ph"></span><span class="ph"></span>', btn: '', img: '' },
-        fin: { logo: 'Mori<i></i>', nav: '<span>Menu</span><span>Story</span><span>Book</span>', h: 'Fresh, every morning', txt: 'A small bakery-café. Bread out of the oven at seven.', btn: 'Book a table', img: `<img src="${IMG}concept-crumb-and-kin-poster.webp" alt="">` },
-        old: { logo: "Mori's", nav: '<span>Home</span>|<span>About</span>|<span>Contact</span>', h: 'Welcome to our Homepage!!', txt: 'Best viewed in 800×600', btn: 'Click Here', img: `<img src="${IMG}concept-crumb-and-kin-poster.webp" alt="">` },
-        brut: { logo: 'MORI', nav: '<span>Menu</span><span>Story</span><span>Book</span>', h: 'Fresh every morning', txt: 'Bread at 07:00.', btn: 'Book →', img: `<img src="${IMG}concept-crumb-and-kin-poster.webp" alt="">` },
-        soft: { logo: 'mori', nav: '<span>menu</span><span>story</span><span>book</span>', h: 'Fresh, every morning', txt: 'A small bakery-café.', btn: 'Book a table', img: `<img src="${IMG}concept-crumb-and-kin-poster.webp" alt="">` },
-      }[v];
-      const ph = v === 'wire' ? ' ph' : '';
-      return `<div class="mp v-${v}"><div class="mp-bg"></div><div class="p-logo${ph}" data-k="logo">${c.logo}</div><div class="p-nav" data-k="nav">${c.nav}</div><div class="p-h" data-k="h">${c.h}</div><div class="p-txt" data-k="txt">${c.txt}</div><div class="p-btn${ph}" data-k="btn">${c.btn}</div><div class="p-img" data-k="img">${c.img}</div></div>`;
+    const setupServices = () => {
+      const IMG = '/assets/images/';
+      const page = (v) => {
+        const c = {
+          wire: { logo: '', nav: '<span class="ph"></span><span class="ph"></span><span class="ph"></span>', h: '<span class="ph"></span><span class="ph"></span>', txt: '<span class="ph"></span><span class="ph"></span>', btn: '', img: '' },
+          fin: { logo: 'Mori<i></i>', nav: '<span>Menu</span><span>Story</span><span>Book</span>', h: 'Fresh, every morning', txt: 'A small bakery-café. Bread out of the oven at seven.', btn: 'Book a table', img: `<img src="${IMG}concept-crumb-and-kin-poster.webp" alt="">` },
+          old: { logo: "Mori's", nav: '<span>Home</span>|<span>About</span>|<span>Contact</span>', h: 'Welcome to our Homepage!!', txt: 'Best viewed in 800×600', btn: 'Click Here', img: `<img src="${IMG}concept-crumb-and-kin-poster.webp" alt="">` },
+          brut: { logo: 'MORI', nav: '<span>Menu</span><span>Story</span><span>Book</span>', h: 'Fresh every morning', txt: 'Bread at 07:00.', btn: 'Book →', img: `<img src="${IMG}concept-crumb-and-kin-poster.webp" alt="">` },
+          soft: { logo: 'mori', nav: '<span>menu</span><span>story</span><span>book</span>', h: 'Fresh, every morning', txt: 'A small bakery-café.', btn: 'Book a table', img: `<img src="${IMG}concept-crumb-and-kin-poster.webp" alt="">` },
+        }[v];
+        const ph = v === 'wire' ? ' ph' : '';
+        return `<div class="mp v-${v}"><div class="mp-bg"></div><div class="p-logo${ph}" data-k="logo">${c.logo}</div><div class="p-nav" data-k="nav">${c.nav}</div><div class="p-h" data-k="h">${c.h}</div><div class="p-txt" data-k="txt">${c.txt}</div><div class="p-btn${ph}" data-k="btn">${c.btn}</div><div class="p-img" data-k="img">${c.img}</div></div>`;
+      };
+      const stage = (inner) => `<div class="stage"><div class="stage__bar"><i></i><i></i><i></i></div><div class="view">${inner}</div></div>`;
+      const KEYS = ['logo', 'nav', 'h', 'txt', 'btn', 'img'];
+      const SCENES = {
+        wire: {
+          html: () => stage(`<div class="layer a">${page('wire')}</div><div class="layer b">${page('fin')}</div>`),
+          tl: (el) => {
+            // the start state is set outside the timeline: zero-length sets inside it would undo themselves when
+            // the timeline reverses back to 0, leaving the finished page showing
+            gsap.set($('.b .mp-bg', el), { opacity: 0 });
+            KEYS.forEach((k) => gsap.set($(`.b [data-k="${k}"]`, el), { clipPath: 'inset(0% 100% 0% 0%)' }));
+            const tl = gsap.timeline({ paused: true });
+            tl.to($('.b .mp-bg', el), { opacity: 1, duration: .5 }, 0);
+            KEYS.forEach((k, i) => {
+              tl.to($(`.a [data-k="${k}"]`, el), { opacity: 0, duration: .3 }, .15 + i * .14)
+                .to($(`.b [data-k="${k}"]`, el), { clipPath: 'inset(0% 0% 0% 0%)', duration: .55, ease: 'expo.out' }, .15 + i * .14);
+            });
+            return tl;
+          },
+        },
+        loop: {
+          html: () => stage(`<div class="layer s0">${page('old')}</div><div class="layer s1">${page('brut')}</div><div class="layer s2">${page('soft')}</div><div class="layer s3">${page('fin')}</div>`),
+          tl: (el) => {
+            const L = ['.s1', '.s2', '.s3'].map((s) => $(s, el));
+            gsap.set(L, { clipPath: 'inset(0% 0% 100% 0%)' });
+            const tl = gsap.timeline({ paused: true });
+            L.forEach((l, i) => tl.to(l, { clipPath: 'inset(0% 0% 0% 0%)', duration: .45, ease: 'expo.inOut' }, i * .6));
+            return tl;
+          },
+        },
+        code: {
+          html: () => stage(`<pre class="code"><span class="ln"><span class="k">const</span> card = $(<span class="s">".card"</span>)</span><span class="ln">gsap.to(card, { y: <span class="v">-24</span> })</span><span class="ln">gsap.to(card, { rotate: <span class="v">6</span> })</span><span class="ln">gsap.to(card, { scale: <span class="v">1.12</span> })</span><span class="ln">card.style.bg = <span class="s">"apricot"</span></span></pre>
+            <div class="comp"><img src="${IMG}concept-common-table-cover.webp" alt=""><b></b><b></b><span class="comp-sel"></span></div>`),
+          tl: (el) => {
+            const ln = $$('.ln', el), comp = $('.comp', el), sel = $('.comp-sel', el);
+            const tl = gsap.timeline({ paused: true });
+            const run = (i, at) => tl.add(() => ln.forEach((l, k) => l.classList.toggle('is-run', k === i)), at);
+            run(0, 0); tl.to(sel, { opacity: 1, duration: .25 }, 0);
+            run(1, .5); tl.to(comp, { y: '-6cqw', duration: .5, ease: 'back.out(2)' }, .5);
+            run(2, 1.0); tl.to(comp, { rotation: 6, duration: .5, ease: 'back.out(2)' }, 1.0);
+            run(3, 1.5); tl.to(comp, { scale: 1.12, duration: .5, ease: 'back.out(2)' }, 1.5);
+            run(4, 2.0); tl.to(comp, { backgroundColor: '#F2A65A', duration: .4 }, 2.0).to(sel, { opacity: 0, duration: .3 }, 2.2);
+            tl.add(() => {}, 2.6);
+            tl.eventCallback('onReverseComplete', () => ln.forEach((l) => l.classList.remove('is-run')));
+            return tl;
+          },
+        },
+        versions: {
+          html: () => stage(`<div class="ver v0" style="left:6%;top:8%">${page('wire')}<span class="ver__tag">v1.0</span></div><div class="ver v1" style="left:13%;top:15%">${page('soft')}<span class="ver__tag">v1.1</span></div><div class="ver v2" style="left:20%;top:22%">${page('fin')}<span class="ver__tag">v1.2</span></div>`),
+          tl: (el) => {
+            gsap.set($('.v0 .mp-bg', el), { background: '#FBEBDD' });
+            return gsap.timeline({ paused: true })
+              .fromTo($('.v1', el), { xPercent: 120, rotation: 8 }, { xPercent: 0, rotation: 0, duration: .7, ease: 'expo.out', immediateRender: true }, .1)
+              .fromTo($('.v2', el), { xPercent: 120, rotation: 8 }, { xPercent: 0, rotation: 0, duration: .7, ease: 'expo.out', immediateRender: true }, .6);
+          },
+        },
+      };
+      $$('.svc__item[data-scene]').forEach((card) => {
+        const sc = SCENES[card.dataset.scene];
+        $('[data-stage]', card).outerHTML = sc.html();
+        const tl = sc.tl(card, card);
+        tl.progress(1).progress(0);
+        $$('.is-run', card).forEach((l) => l.classList.remove('is-run'));
+        if (REDUCE) { tl.progress(1); return; }
+        const on = () => { card.classList.add('is-on'); tl.timeScale(1).play(); };
+        const off = () => { card.classList.remove('is-on'); tl.timeScale(1.8).reverse(); };
+        if (matchMedia('(hover: hover) and (pointer: fine)').matches) { card.addEventListener('pointerenter', on); card.addEventListener('pointerleave', off); }
+        else ScrollTrigger.create({ trigger: card, start: 'top 60%', end: 'bottom 40%', onToggle: (st) => (st.isActive ? on() : off()) });
+        card.tabIndex = 0; card.addEventListener('focus', on); card.addEventListener('blur', off);
+      });
     };
-    const stage = (inner) => `<div class="stage"><div class="stage__bar"><i></i><i></i><i></i></div><div class="view">${inner}</div></div>`;
-    const KEYS = ['logo', 'nav', 'h', 'txt', 'btn', 'img'];
-    const SCENES = {
-      wire: {
-        html: () => stage(`<div class="layer a">${page('wire')}</div><div class="layer b">${page('fin')}</div>`),
-        tl: (el) => {
-          // the start state is set outside the timeline: zero-length sets inside it would undo themselves when
-          // the timeline reverses back to 0, leaving the finished page showing
-          gsap.set($('.b .mp-bg', el), { opacity: 0 });
-          KEYS.forEach((k) => gsap.set($(`.b [data-k="${k}"]`, el), { clipPath: 'inset(0% 100% 0% 0%)' }));
-          const tl = gsap.timeline({ paused: true });
-          tl.to($('.b .mp-bg', el), { opacity: 1, duration: .5 }, 0);
-          KEYS.forEach((k, i) => {
-            tl.to($(`.a [data-k="${k}"]`, el), { opacity: 0, duration: .3 }, .15 + i * .14)
-              .to($(`.b [data-k="${k}"]`, el), { clipPath: 'inset(0% 0% 0% 0%)', duration: .55, ease: 'expo.out' }, .15 + i * .14);
-          });
-          return tl;
-        },
-      },
-      loop: {
-        html: () => stage(`<div class="layer s0">${page('old')}</div><div class="layer s1">${page('brut')}</div><div class="layer s2">${page('soft')}</div><div class="layer s3">${page('fin')}</div>`),
-        tl: (el) => {
-          const L = ['.s1', '.s2', '.s3'].map((s) => $(s, el));
-          gsap.set(L, { clipPath: 'inset(0% 0% 100% 0%)' });
-          const tl = gsap.timeline({ paused: true });
-          L.forEach((l, i) => tl.to(l, { clipPath: 'inset(0% 0% 0% 0%)', duration: .45, ease: 'expo.inOut' }, i * .6));
-          return tl;
-        },
-      },
-      code: {
-        html: () => stage(`<pre class="code"><span class="ln"><span class="k">const</span> card = $(<span class="s">".card"</span>)</span><span class="ln">gsap.to(card, { y: <span class="v">-24</span> })</span><span class="ln">gsap.to(card, { rotate: <span class="v">6</span> })</span><span class="ln">gsap.to(card, { scale: <span class="v">1.12</span> })</span><span class="ln">card.style.bg = <span class="s">"apricot"</span></span></pre>
-          <div class="comp"><img src="${IMG}concept-common-table-cover.webp" alt=""><b></b><b></b><span class="comp-sel"></span></div>`),
-        tl: (el) => {
-          const ln = $$('.ln', el), comp = $('.comp', el), sel = $('.comp-sel', el);
-          const tl = gsap.timeline({ paused: true });
-          const run = (i, at) => tl.add(() => ln.forEach((l, k) => l.classList.toggle('is-run', k === i)), at);
-          run(0, 0); tl.to(sel, { opacity: 1, duration: .25 }, 0);
-          run(1, .5); tl.to(comp, { y: '-6cqw', duration: .5, ease: 'back.out(2)' }, .5);
-          run(2, 1.0); tl.to(comp, { rotation: 6, duration: .5, ease: 'back.out(2)' }, 1.0);
-          run(3, 1.5); tl.to(comp, { scale: 1.12, duration: .5, ease: 'back.out(2)' }, 1.5);
-          run(4, 2.0); tl.to(comp, { backgroundColor: '#F2A65A', duration: .4 }, 2.0).to(sel, { opacity: 0, duration: .3 }, 2.2);
-          tl.add(() => {}, 2.6);
-          tl.eventCallback('onReverseComplete', () => ln.forEach((l) => l.classList.remove('is-run')));
-          return tl;
-        },
-      },
-      versions: {
-        html: () => stage(`<div class="ver v0" style="left:6%;top:8%">${page('wire')}<span class="ver__tag">v1.0</span></div><div class="ver v1" style="left:13%;top:15%">${page('soft')}<span class="ver__tag">v1.1</span></div><div class="ver v2" style="left:20%;top:22%">${page('fin')}<span class="ver__tag">v1.2</span></div>`),
-        tl: (el) => {
-          gsap.set($('.v0 .mp-bg', el), { background: '#FBEBDD' });
-          return gsap.timeline({ paused: true })
-            .fromTo($('.v1', el), { xPercent: 120, rotation: 8 }, { xPercent: 0, rotation: 0, duration: .7, ease: 'expo.out', immediateRender: true }, .1)
-            .fromTo($('.v2', el), { xPercent: 120, rotation: 8 }, { xPercent: 0, rotation: 0, duration: .7, ease: 'expo.out', immediateRender: true }, .6);
-        },
-      },
-    };
-    $$('.svc__item[data-scene]').forEach((card) => {
-      const sc = SCENES[card.dataset.scene];
-      $('[data-stage]', card).outerHTML = sc.html();
-      const tl = sc.tl(card, card);
-      tl.progress(1).progress(0);
-      $$('.is-run', card).forEach((l) => l.classList.remove('is-run'));
-      if (REDUCE) { tl.progress(1); return; }
-      const on = () => { card.classList.add('is-on'); tl.timeScale(1).play(); };
-      const off = () => { card.classList.remove('is-on'); tl.timeScale(1.8).reverse(); };
-      if (matchMedia('(hover: hover) and (pointer: fine)').matches) { card.addEventListener('pointerenter', on); card.addEventListener('pointerleave', off); }
-      else ScrollTrigger.create({ trigger: card, start: 'top 60%', end: 'bottom 40%', onToggle: (st) => (st.isActive ? on() : off()) });
-      card.tabIndex = 0; card.addEventListener('focus', on); card.addEventListener('blur', off);
-    });
 
-    if (REDUCE) { place(); return; }
+    if (REDUCE) { setupServices(); place(); return; }
 
     /* ---------- Wordmark fold (from the live site's logo.js) ---------- */
     {
@@ -395,7 +399,7 @@
 
       gsap.set(words, { yPercent: 160 });
       gsap.set(rest, { yPercent: 70, autoAlpha: 0 });
-      gsap.set(intro, { y: 24, autoAlpha: 0 });
+      gsap.set(intro, { y: 24 });   // moved only, never hidden: it sits painted under the loader, so it counts as the page's first content
 
       const cnt = { v: 1 };
       const draw = () => { const v = Math.round(cnt.v); count.textContent = String(v).padStart(2, '0') + '%'; bar.style.transform = `scaleX(${cnt.v / 100})`; };
@@ -439,7 +443,7 @@
       // 5 · The rest of the hero rises in, with the letters swelling as on the old intro
         .to(rest, { yPercent: 0, autoAlpha: 1, duration: .9, stagger: .08, ease: 'expo.out', clearProps: 'transform,opacity,visibility' }, 2.45)
         .fromTo(restChars, { fontVariationSettings: "'wdth' 62, 'wght' 300" }, { fontVariationSettings: "'wdth' 100, 'wght' 800", duration: 1, stagger: .02, ease: 'expo.out', clearProps: 'fontVariationSettings' }, 2.5)
-        .to(intro, { y: 0, autoAlpha: 1, duration: .8, stagger: .05, ease: 'power3.out', clearProps: 'transform,opacity,visibility' }, 2.6);
+        .to(intro, { y: 0, duration: .8, stagger: .05, ease: 'power3.out', clearProps: 'transform' }, 2.15);
     }
 
     if (fine) presses.forEach((h) => {
@@ -536,6 +540,7 @@
       tl.eventCallback('onUpdate', () => { const sx = gsap.getProperty(reel, 'scaleX'), sy = gsap.getProperty(reel, 'scaleY'), k = Math.max(sx, sy); gsap.set(media, { scaleX: k / sx, scaleY: k / sy }); });
     }
 
+    await yieldTask(); setupServices(); await yieldTask();
     /* ---------- Case study: the original pinned timeline ---------- */
     const section = $('.case');
     const stages = $$('.case__stage', section);
@@ -580,6 +585,7 @@
       setStep(0);
     }
 
+    await yieldTask();
     /* ---------- More work: the deck (after Motion's gallery-cards: stack + tilt) ---------- */
     initDeck();
 
@@ -607,6 +613,7 @@
     }
 
 
+    await yieldTask();
     /* ---------- Experience timeline (ported from the live site) ---------- */
     {
       const track = $('[data-timeline]');
@@ -659,6 +666,7 @@
         ScrollTrigger.create({ trigger: entry, start: 'top+=60 70%', onEnter: () => entry.classList.add('is-active'), onLeaveBack: () => entry.classList.remove('is-active') });
       });
     }
+    await yieldTask();
     $$('.h2s').forEach((h) => gsap.from(h, { yPercent: 50, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 94%' } }));
     gsap.from('.svc__item', { y: 60, opacity: 0, duration: 1.1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '.svc__grid', start: 'top 92%' } });
     gsap.from('.cps__grid > a', { y: 60, opacity: 0, duration: 1.1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '.cps__grid', start: 'top 92%' } });

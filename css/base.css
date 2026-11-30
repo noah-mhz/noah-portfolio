@@ -153,3 +153,7 @@ a { color: inherit; }
 .dotp.is-svg .dotp__sq, .dotp.is-svg[data-w] .dotp__sq { background: none; box-shadow: none; clip-path: none; scale: none; }
 .dotp__svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
 .dotp.is-svg.is-glitch .dotp__sq { animation: none; }
+
+/* decorative periods (span.dotp, The Other Side switched off): no pointer cursor, no hit area */
+span.dotp { cursor: default; }
+span.dotp::before { content: none; }

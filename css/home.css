@@ -131,7 +131,7 @@ ol, ul { list-style: none; margin: 0; padding: 0; }
 .statement { padding: clamp(7rem, 20vh, 13rem) var(--gutter); }
 .statement .mono { display: block; margin-bottom: 2rem; color: var(--teal); }
 .statement p { margin: 0; font-weight: 600; font-size: clamp(2rem, 4.6vw, 4.8rem); line-height: 1.02; letter-spacing: -.035em; font-stretch: 92%; max-width: 22ch; }
-.statement .w { opacity: .3; }
+.statement .w { opacity: .5; }   /* dimmed words stay readable (3:1+ at this size in both themes) until they light up */
 .statement .w.k { color: var(--pink-ink); }
 
 /* ---------- Case study (original pinned sequence) ---------- */
