@@ -147,8 +147,9 @@ README.md has the file-by-file structure and the motion tiers; read it before la
 - The Ganko pin (`stageIn` / `stageOut` / `total` and `end: '+=160%'` in `js/home.js`) keeps its last stage
   on screen; don't add an exit or the section ends on an empty screen.
 - The hero headline is measured at its resting width (`fit()` includes margins); measure after fonts load.
-- Industmarine screenshots were rendered from saved pages without photos (the sandbox can't reach the live
-  site). Replace `assets/images/industmarine-*.webp` with real captures when available.
+- Industmarine screenshots: hero, catalogue and drawer are real captures of the live site (lowercase headings, 30 Nov 2026);
+  the other five screens and the menu are renders of saved pages (those parts use line drawings, no photos). The hero Blueprint
+  lines match the capture; re-check them if the hero image is replaced.
 - Homepage performance: never read layout (getBoundingClientRect, scrollHeight, scrollY) after writing
   styles in a ticker or scroll handler. Use `sy()` (Lenis scroll), cached measurements refreshed on
   ScrollTrigger refresh, and transforms only for anything that moves every frame (the reel flyer).
