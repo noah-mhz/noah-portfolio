@@ -98,9 +98,18 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   `js/gallery.js` (gallery engine: coverflow, fan, stack, helix, grid, staircase, list + detail view),
   `js/case.js` (case-study galleries; each page lists its screens in `<script type="application/json" id="screens">`),
   `js/concepts.js`, `js/colophon.js`, `js/contact.js` (project form), `js/dot.js` (period portal).
-- Period portal: `<a class="dotp" href="…" data-bleed="work|talk|concepts" aria-label="…"><span class="dotp__sq" aria-hidden="true"></span></a>`
-  placed as the last child of a heading. Every homepage period (hero DISTINCTIVE WEBSITES, More work, Services, Concepts, Timeline, and the footer's DISCUSS A PROJECT `.press .sq.dotp`) is a decorative `span.dotp` while The Other Side is off; it cycles base → Fable → Neon → Hollow marks (`data-w`) and shows a glitching "To the other side" tag on hover/focus and once on first view. Styles at the end of `css/base.css` (colours per `data-bleed`); `js/dot.js`
-  injects the SVG ink filters and bleed layers and runs the click flood. Add `data-pf-open` to open the form instead.
+- Travelling full stop (homepage, `js/home.js`, styles at the end of `css/home.css`): one `.stop` button travels to the
+  full stop of the current section's title (`.case__title .dotp`, `.h2s .dotp`, `.press .sq`), docks at the end of the
+  nav status line (`.tw-caret`) while you read, and at the wordmark dot at the top; it opens `#stop-index`, a list of
+  sections. Titles it isn't at show an outlined stop (`.has-stop .dotp .dotp__sq`). Replaced the rail and progress ticks.
+  The old world marks (Fable/Neon/Hollow) are kept, unloaded, in `js/dot-worlds.js`.
+- Case-study exhibits: each case study has a `.sec.ex` section (its proudest part, large) with a Blueprint switch
+  (`[data-bp]` JSON in image pixels: grid lines, labelled boxes, notes; built by `js/case.js`, styles at the end of
+  `css/site.css`). Labels must be true to the build: Industmarine's come from its saved stylesheet (Myriad Pro; rail ·
+  4 columns · rail; breakpoints 1023/639, widening at 1680/2200). State is shared across case studies (localStorage `noah-blueprint`).
+- Measured proof (Outcome sections): Google PageSpeed Insights mobile on the live sites, 30 Nov 2026, from Noah:
+  Ganko 97/91/96/92 (Core Web Vitals passed on real-visitor data), Industmarine 96/100/96/92, Luumens 99/96/100/100.
+  Re-measure before changing them; never round up.
 - Pages: `/`, `/work/{ganko,luumens,voyagaer,industmarine}/`, `/concepts/` (+ the concept homepages,
   self-contained), `/colophon/`, `/404.html`. Case studies run 01 / 04 Ganko → Luumens → Voyagaer →
   Industmarine; the homepage deck (`WORK` in `js/home.js`) and the "Next project" footers follow that order.
