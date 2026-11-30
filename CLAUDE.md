@@ -21,7 +21,7 @@ README.md has the file-by-file structure and the motion tiers; read it before la
 - Never publish contact details: no email or phone anywhere on the site, and nothing from the
   lecturer reference (name, phone, email).
 - Never invent facts, metrics, client quotes or outcomes. Use only what Noah has stated.
-- No glows or particles; gradients only where tasteful. No section numbering (project counters like `01 / 04` stay).
+- No glows or particles; gradients only where tasteful. Exception (Noah, 30 Nov 2026): the 3D cube full stop may glow. No section numbering (project counters like `01 / 04` stay).
 
 ## Facts Noah has stated (use as given)
 
