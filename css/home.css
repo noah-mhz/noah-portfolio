@@ -437,3 +437,5 @@ a:hover .arr, a:focus-visible .arr { translate: .35em 0; }
 .stop-index a:hover, .stop-index a:focus-visible { background: color-mix(in srgb, var(--bg) 14%, transparent); outline: none; }
 .stop-index a[aria-current]::after { content: ''; width: .55rem; height: .55rem; background: var(--mark); }
 @media (prefers-reduced-motion: reduce) { .has-stop .dotp .dotp__sq { transition: none; } }
+
+.cps__note { max-width: 46ch; margin: 1.2rem 0 0; color: var(--muted); font-size: clamp(1rem, 1.2vw, 1.15rem); line-height: 1.5; }

@@ -450,9 +450,13 @@
       addEventListener('resize', place);
 
       window.lenis?.stop();
-      const block = (e) => e.preventDefault();
-      loader.addEventListener('wheel', block, { passive: false });
-      loader.addEventListener('touchmove', block, { passive: false });
+      // Any scroll, tap, click or key skips ahead: the loader runs out fast instead of holding the visitor.
+      let skipped = false;
+      const skip = (e) => { if (e.cancelable && e.type !== 'keydown') e.preventDefault(); if (skipped) return; skipped = true; tl.timeScale(5); };
+      loader.addEventListener('wheel', skip, { passive: false });
+      loader.addEventListener('touchmove', skip, { passive: false });
+      loader.addEventListener('pointerdown', skip);
+      addEventListener('keydown', skip, { once: true });
 
       gsap.set(words, { yPercent: 160 });
       gsap.set(rest, { yPercent: 70, autoAlpha: 0 });
@@ -477,7 +481,8 @@
         window.lenis?.start();
       };
       const tl = gsap.timeline();
-      const safety = setTimeout(() => { tl.progress(1); finish(); }, 7000);
+      tl.timeScale(1.45);   // the whole intro in about two seconds
+      const safety = setTimeout(() => { tl.progress(1); finish(); }, 6000);
 
       // 1 · Entry
       tl.from([logoL, label, note, prog], { y: 14, autoAlpha: 0, duration: .5, stagger: .05, ease: 'power3.out' }, 0)
@@ -621,7 +626,7 @@
       const mediaShift = () => wrap.offsetLeft - media.offsetLeft;
       const stagesShift = () => (media.offsetLeft + media.offsetWidth) - (wrap.offsetLeft + wrap.offsetWidth);
       gsap.set(stages, { autoAlpha: 0 });
-      const tl = gsap.timeline({ defaults: { ease: 'power3.inOut' }, scrollTrigger: { trigger: section, start: 'top top', end: '+=160%', pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
+      const tl = gsap.timeline({ defaults: { ease: 'power3.inOut' }, scrollTrigger: { trigger: section, start: 'top top', end: '+=125%', pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
         onUpdate: (self) => { const t = self.progress * total; setStep(t < stageIn[1] ? 0 : t < stageIn[2] ? 1 : t < stageIn[3] ? 2 : 3); } } });
       tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: total, ease: 'none' }, 0)
         .fromTo(titleChars, { yPercent: 115 }, { yPercent: 0, duration: .9, stagger: .04, ease: 'power4.out' }, .1)
