@@ -157,3 +157,8 @@ a { color: inherit; }
 /* decorative periods (span.dotp, The Other Side switched off): no pointer cursor, no hit area */
 span.dotp { cursor: default; }
 span.dotp::before { content: none; }
+
+/* Page transitions (js/transition.js): the full stop carries you between pages. */
+.pt-sq { position: fixed; z-index: 10000; background: #F2A65A; pointer-events: none; will-change: left, top, width, height; }
+.stop-arrive body::after { content: ''; position: fixed; inset: 0; z-index: 10000; background: #F2A65A; animation: pt-failsafe .2s ease 1.4s forwards; }
+@keyframes pt-failsafe { to { opacity: 0; visibility: hidden; } }

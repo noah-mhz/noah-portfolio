@@ -102,7 +102,21 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   full stop of the current section's title (`.case__title .dotp`, `.h2s .dotp`, `.press .sq`), docks at the end of the
   nav status line (`.tw-caret`) while you read, and at the wordmark dot at the top; it opens `#stop-index`, a list of
   sections. Titles it isn't at show an outlined stop (`.has-stop .dotp .dotp__sq`). Replaced the rail and progress ticks.
-  The old world marks (Fable/Neon/Hollow) are kept, unloaded, in `js/dot-worlds.js`.
+  The old world marks (Fable/Neon/Hollow) are kept, unloaded, in `js/dot-worlds.js`. On the hero the stop belongs to the cube
+  (the button hides until the cube's stop has landed in INTENTION).
+- Hero (homepage, `.hx`, `css/hero.css` + `js/hero.js`, Noah's 1:1 of the Gemini render; hero rules were relaxed for it):
+  Newsreader serif headline (self-hosted `newsreader.woff2`), glass cube with the full stop suspended in it, three project
+  windows wired to the cube, Selected Work strip. Hero is dark in both themes. The 3D (`js/cube.js`, ES module, three.js r170
+  via the importmap in index.html) loads after `load` + idle on capable devices only (WebGL2, 4+ GB, 4+ cores, no Save-Data;
+  `?cube=1` forces it); everyone else keeps the still `assets/images/hero-cube.webp`. Never remove the still. On scroll the
+  stop flies out (`.hx-fly`) and lands as INTENTION's full stop (`#slot`). Selection state: `window.__cube` / `.hx[data-sel]`.
+- Page transitions (`js/transition.js`, every page, styles at the end of `css/base.css`): an internal link click grows an
+  apricot square from the pointer to cover the screen, then navigates (sessionStorage `stop-go`); the next page's head
+  script adds `.stop-arrive` and the square shrinks into that page's full stop (`[data-stop-target]`, `.head h1 i`, `#slot`,
+  `.logo i`…). Reduced motion: plain links. Any new page needs the head script and the transition.js tag.
+- Case-study travelling stop (`js/stop.js`, styles in `css/site.css`): every section h2 gets an outlined `.cs-slot`; one
+  `.cs-stop` square travels to the section you're reading, waits on the wordmark dot otherwise, and opens a section list.
+- 404: the full stop is missing (outlined) and drops in.
 - Case-study exhibits: each case study has a `.sec.ex` section (its proudest part, large) with a Blueprint switch
   (`[data-bp]` JSON in image pixels: grid lines, labelled boxes, notes; built by `js/case.js`, styles at the end of
   `css/site.css`). Labels must be true to the build: Industmarine's come from its saved stylesheet (Myriad Pro; rail ·
@@ -156,10 +170,8 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   styles in a ticker or scroll handler. Use `sy()` (Lenis scroll), cached measurements refreshed on
   ScrollTrigger refresh, and transforms only for anything that moves every frame (the reel flyer).
   Videos play only while on screen. No backdrop-filter on moving elements.
-- Loader (homepage, first visit per session, motion allowed): `.has-loader` from the head script, markup
-  at the top of `<body>`, styles at the end of `css/home.css`, timeline `runLoader()` in `js/home.js`. Its final
-  word is a copy of the hero's first line placed over it; keep the hero's first line and the loader in step.
-  Fallbacks: removed on `load` if GSAP is missing; CSS hides it after 4.5s; a 7s timer forces the end.
+- Intro (homepage, first visit per session, motion allowed, `intro()` at the end of `js/hero.js`): the full stop appears
+  mid-screen and drops into the cube while the cube fades in. Text is never hidden (LCP). The old loader was removed (git history).
 - The top nav collapses into the Menu pill below 1280px; the six links don't fit beside the buttons.
 - Test scripts must not write files into the repo.
 - Homepage load performance (Lighthouse mobile 95–98): home.js setup is split with `await yieldTask()` between

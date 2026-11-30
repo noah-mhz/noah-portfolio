@@ -242,7 +242,7 @@
     stopBtn.setAttribute('aria-haspopup', 'true'); stopBtn.setAttribute('aria-expanded', 'false'); stopBtn.setAttribute('aria-controls', 'stop-index');
     const stopIdx = document.createElement('nav');
     stopIdx.className = 'stop-index'; stopIdx.id = 'stop-index'; stopIdx.setAttribute('aria-label', 'Jump to a section'); stopIdx.hidden = true;
-    const stops = [{ name: 'Top', slot: $('.hero .press .sq') }].concat(sections.map((sec) => ({ name: sec.dataset.section, slot: $('.case__title .dotp, .h2s .dotp, .press .sq', sec) })));
+    const stops = [{ name: 'Top', slot: $('#slot') }].concat(sections.map((sec) => ({ name: sec.dataset.section, slot: $('.case__title .dotp, .h2s .dotp, .press .sq', sec) })));
     stopIdx.innerHTML = stops.map((st, i) => `<a href="#" data-k="${i}">${esc(st.name)}</a>`).join('');
     topEl.after(stopBtn, stopIdx);
     document.documentElement.classList.add('has-stop');
@@ -264,7 +264,8 @@
       return [d.left, d.top, d.width, st.name];
     };
     const stopTick = () => {
-      const hide = loaderEl && loaderEl.isConnected;
+      // In the hero the full stop lives inside the cube (js/hero.js): the button waits until it has landed.
+      const hide = (loaderEl && loaderEl.isConnected) || (window.__cube && current < 0 && window.__cube.k < .995);
       stopBtn.classList.toggle('is-off', !!hide);
       if (hide) return;
       const [tx, ty, ts, name] = stopTarget();
@@ -542,7 +543,7 @@
     /* ---------- Hero → case: the original reel handoff ---------- */
     const hero = $('.hero'), reel = $('.press .reel'), lines = $$('.hero .press .ln');
     const caseEl = $('.case'), caseMedia = $('.case__media'), flyer = $('.reel-flyer');
-    if (desktop) {
+    if (!reel) { /* the new hero (js/hero.js) hands over by scrolling naturally */ } else if (desktop) {
       // The hero holds briefly while the headline clears; the reel then flies, growing,
       // into the exact spot the Ganko image takes once its sequence pins, and hands over.
       gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: hero, start: 'top top', end: '+=95%', pin: true, scrub: 1 } })

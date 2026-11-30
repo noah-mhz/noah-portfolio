@@ -23,12 +23,14 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script>var d=document.documentElement;d.dataset.theme='dark';try{d.dataset.theme=localStorage.getItem('noah-theme')||'dark'}catch(e){}</script>
-  <!-- First visit this session, motion allowed: show the loader (js/home.js runs it; css/home.css hides it after 4.5s if scripts fail). -->
-  <script>try{if(sessionStorage.getItem('fusion-intro')!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('has-loader')}catch(e){}addEventListener('load',function(){if(!window.gsap){var l=document.querySelector('.loader');if(l)l.remove()}})</script>
+  <script>try{}catch(e){}addEventListener('load',function(){if(!window.gsap){var l=document.querySelector('.loader');if(l)l.remove()}})</script>
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/contact.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/css/contact.css"></noscript>
   <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/hero.css">
+  <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -78,17 +80,9 @@
     ]
   }
   </script>
+  <script>try{if(sessionStorage.getItem('stop-go')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('stop-arrive')}catch(e){}</script>
 </head>
 <body>
-  <div class="loader" aria-hidden="true">
-    <div class="loader__half loader__half--top"></div>
-    <div class="loader__half loader__half--bottom"></div>
-    <span class="loader__logo">noah<i></i></span>
-    <span class="loader__label mono">Loading</span>
-    <div class="loader__mask"></div>
-    <p class="loader__note mono">Independent web designer &amp; developer · Singapore</p>
-    <div class="loader__progress mono"><span class="loader__bar"><i></i></span><span class="loader__count">01%</span></div>
-  </div>
   <a class="skip mono" href="#work">Skip to content</a>
   <div class="progress" aria-hidden="false"><span class="progress__fill"></span></div>
 
@@ -110,20 +104,33 @@
   </header>
 
   <main id="top">
-    <section class="hero wrap">
-      <div class="hero__intro">
-        <p>Independent web designer &amp; developer in Singapore. <span>Premium design, engineered properly.</span></p>
-        <span class="mono">I design &amp; build</span>
-      </div>
-      <h1 class="press" data-press aria-label="I design &amp; build distinctive websites.">
-        <span class="ln" data-fit><span class="t">Distinctive</span></span>
-        <span class="ln" data-fit><span class="reel" aria-hidden="true"><video muted loop playsinline data-autoplay poster="/assets/images/ganko-scroll-poster.webp"><source src="/assets/video/ganko-scroll.mp4" type="video/mp4"></video></span><span class="t">Websites</span><span class="sq dotp" data-bleed="work" aria-hidden="true"><span class="dotp__sq" aria-hidden="true"></span></span></span>
-      </h1>
-      <div class="hero__foot">
-        <div class="tags mono"><span class="tag tag--on">Taking freelance projects</span><span class="tag">Restaurants</span><span class="tag">Lifestyle brands</span><span class="tag">Established companies</span></div>
-        <span class="mono">Singapore → Worldwide</span>
-      </div>
-    </section>
+    <section class="hx" aria-label="Introduction">
+  <div class="hx__navgap" aria-hidden="true"></div>
+  <div class="hx__meta mono"><span>SG // 1.3521° N<span class="lng">, 103.8198° E · Singapore</span></span><span>Taking freelance projects</span></div>
+  <div class="hx__sheet" id="sheet">
+    <span class="xh" style="left:0"></span><span class="xh" style="left:100%"></span>
+    <h1 class="hx-sr">Digital experiences built with intention.</h1>
+    <span class="hxw" data-base="14.4" aria-hidden="true">Digital<i class="hxbl"></i></span>
+    <span class="hxw" data-base="28.1" id="fitme" aria-hidden="true">Experiences<i class="hxbl"></i></span>
+    <span class="hx__anchor" id="anchor" aria-hidden="true" style="position:absolute;left:25.9%;top:46.7%;width:min(23.6cqw, 43.7cqh);aspect-ratio:1;translate:-50% -50%"><img class="hx-poster" src="/assets/images/hero-cube.webp" alt="" width="900" height="900" decoding="async"></span>
+    <span class="hxw" data-base="74.4" aria-hidden="true">Built with<i class="hxbl"></i></span>
+    <span class="hxw" data-base="87.9" aria-hidden="true">Intention<span class="hxs" id="slot"><i id="flat"></i></span><i class="hxbl"></i></span>
+
+    <svg class="wires" id="wires" aria-hidden="true"></svg>
+    <div class="wlabs" id="wlabs" aria-hidden="true"></div>
+    <div class="stack">
+      <a class="scr scr--lu" data-p="luumens" href="/work/luumens/" aria-label="Luumens, case study"><span class="scr__bar"><i></i><i></i><i></i><b>luumens</b></span><img src="/assets/images/luumens-home-800.webp" width="800" height="500" alt="Luumens homepage"></a>
+      <a class="scr scr--vo" data-p="voyagaer" href="/work/voyagaer/" aria-label="Voyagaer, case study"><span class="scr__bar"><i></i><i></i><i></i><b>voyagaer · in progress</b></span><img src="/assets/images/voyagaer-hero-poster-800.webp" width="800" height="500" alt="Voyagaer homepage"></a>
+      <a class="scr scr--ga" data-p="ganko" href="/work/ganko/" aria-label="Ganko.sg, case study"><span class="scr__bar"><i></i><i></i><i></i><b>ganko.sg</b></span><img src="/assets/images/ganko-home-800.webp" width="800" height="500" alt="Ganko.sg homepage"></a>
+    </div>
+  </div>
+  <nav class="hx__strip" aria-label="Selected work">
+    <span>Selected work</span>
+    <a data-p="ganko" href="/work/ganko/">Japanese Restaurant <span class="mono">Ganko.sg · Freelance · 2025</span></a>
+    <a data-p="luumens" href="/work/luumens/">Clean Energy <span class="mono">Luumens · In-house · 2026</span></a>
+    <a data-p="voyagaer" href="/work/voyagaer/">Marine Industry <span class="mono">Voyagaer · In progress</span></a>
+  </nav>
+</section>
 
 
     <div class="work-label wrap mono" id="work"><span>Selected work</span><span>2025 to now</span></div>
@@ -317,7 +324,6 @@
   </footer>
   <div class="bubble" aria-hidden="true">View</div>
   <!-- Carries the headline reel down the page and docks it onto the Ganko image (desktop), as on the original. -->
-  <div class="reel-flyer" aria-hidden="true"><img src="/assets/images/ganko-home-1600.webp" srcset="/assets/images/ganko-home-800.webp 800w, /assets/images/ganko-home-1600.webp 1600w" sizes="(max-width: 1023px) 92vw, 60vw" width="1600" height="1066" alt="" decoding="async"><span class="marks"></span></div>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
@@ -326,6 +332,11 @@
   <script src="/js/base.js" defer></script>
   <script src="/js/theme.js" defer></script>
   <script src="/js/contact.js" defer></script>
+  <script src="/js/hero.js" defer></script>
   <script src="/js/home.js" defer></script>
+  <canvas id="hx-gl" aria-hidden="true"></canvas>
+  <span class="hx-fly" id="hx-fly" aria-hidden="true"></span>
+  <div class="hx-cur" id="hx-cur" aria-hidden="true"><i></i><span></span></div>
+  <script src="/js/transition.js" defer></script>
 </body>
 </html>

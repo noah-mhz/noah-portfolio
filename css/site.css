@@ -283,3 +283,13 @@ main#main { overflow-x: clip; }   /* the coverflow's side screens never widen th
 .hard__screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hard__phone figcaption { margin-top: .8rem; }
 @media (max-width: 767px) { .hard { grid-template-columns: minmax(0, 1fr); } .hard__pair { justify-self: stretch; max-width: none; } .hard__phone:nth-child(2) { transform: translateY(8%); } }
+
+/* Case studies: the travelling full stop (js/stop.js) and the outlined stops at the end of each section title. */
+.cs-slot { display: inline-block; width: .13em; height: .13em; margin-left: .06em; vertical-align: baseline; box-shadow: inset 0 0 0 max(1px, .018em) var(--mark); opacity: .55; }
+.cs-slot.is-here { opacity: 0; }
+.cs-stop { all: unset; position: fixed; z-index: 70; left: 0; top: 0; width: 12px; height: 12px; background: var(--mark); cursor: pointer; transform-origin: 50% 50%; will-change: transform; }
+.cs-stop:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+.cs-stop::after { content: ''; position: absolute; inset: -14px; }
+.cs-index { position: fixed; z-index: 71; display: grid; min-width: 14rem; padding: .4rem; border-radius: 14px; background: var(--bg-2); border: 1px solid var(--line); box-shadow: 0 16px 40px -18px rgba(0, 0, 0, .6); }
+.cs-index a { padding: .6rem .8rem; border-radius: 9px; color: var(--ink); text-decoration: none; font: 400 .78rem/1.2 'Geist Mono', monospace; letter-spacing: .05em; text-transform: uppercase; }
+.cs-index a:hover, .cs-index a:focus-visible, .cs-index a[aria-current] { background: var(--ink); color: var(--bg); outline: none; }
