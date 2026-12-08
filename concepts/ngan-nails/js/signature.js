@@ -1,7 +1,7 @@
 /* NGÂN NAILS — signature effects: before/after spotlight (hero), pinned sanctuary scene, halftone lookbook. */
 
 /* S1 · Before / after spotlight: a circle follows the pointer over the main hero photo and shows the
-   bare nails underneath. Touch screens get a split to drag. Set data-before on .hero__main to the
+   bare nails underneath. On touch screens the photo starts in greyscale and turns to colour. Set data-before on .hero__main to the
    salon's matched "before" photo; without it the demo shows the same photo bare and colourless. */
 (() => {
   const main = document.querySelector('.hero__main');
@@ -54,36 +54,19 @@
     return;
   }
 
-  // Touch: drag the split
-  hint.textContent = 'Drag · before and after';
-  ba.classList.add('ba--split');
+  // Touch: no slider. The photo opens colourless, then the colour washes in once the intro has played.
+  hint.remove();
   tag.remove();
-  const handle = document.createElement('span');
-  handle.className = 'ba__handle';
-  handle.setAttribute('role', 'slider');
-  handle.setAttribute('aria-label', 'Before and after');
-  handle.tabIndex = 0;
-  main.append(handle);
-  main.style.cursor = 'auto';
-  let pct = 50;
-  const set = (p) => {
-    pct = Math.min(100, Math.max(0, p));
-    ba.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
-    handle.style.left = `${pct}%`;
-    handle.setAttribute('aria-valuenow', String(Math.round(pct)));
-  };
-  set(50);
-  const move = (e) => { const r = main.getBoundingClientRect(); set(((e.clientX - r.left) / r.width) * 100); };
-  handle.addEventListener('pointerdown', (e) => {
-    handle.setPointerCapture(e.pointerId);
-    main.classList.add('is-on');
-    handle.addEventListener('pointermove', move);
-  });
-  handle.addEventListener('pointerup', () => handle.removeEventListener('pointermove', move));
-  handle.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') set(pct - 5);
-    if (e.key === 'ArrowRight') set(pct + 5);
-  });
+  if (!NG.motion) { ba.remove(); return; }
+  ba.classList.add('ba--full');
+  const t0 = performance.now();
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    const wait = Math.max(0.6, 2.9 - (performance.now() - t0) / 1000);
+    gsap.to(ba, { opacity: 0, duration: 2.6, ease: 'power2.inOut', delay: wait, onComplete: () => ba.remove() });
+  }, { threshold: 0.4 });
+  io.observe(main);
 })();
 
 /* S2 · Pinned sanctuary scene: the section holds still while you scroll. The two photographs start
