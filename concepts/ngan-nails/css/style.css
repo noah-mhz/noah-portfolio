@@ -144,15 +144,39 @@ html { background: var(--ivory); }
 .svc__icon::after { transform: rotate(90deg); }
 .svc.is-open .svc__icon::after { transform: rotate(0); }
 .svc__body p { max-width: 38em; padding: 4px 0 28px; margin-left: 0; font-size: 16px; }
-/* Phones and tablets: an open row (opened by scrolling or a tap) is lit, details included */
-@media (max-width: 1024px), (hover: none) {
-  .svc { position: relative; isolation: isolate; }
-  .svc::before { content: ''; position: absolute; inset: 0 calc(var(--pad) * -1); z-index: -1; background: var(--wine); transform: scaleY(0); transform-origin: 50% 0; transition: transform 1.2s var(--ease); }
-  .svc.is-open::before { transform: scaleY(1); }
-  .svc summary::before { display: none; }
-  .svc summary > *, .svc__body p { transition: color 1s var(--ease); }
-  .svc.is-open summary > *, .svc.is-open .svc__body p { color: var(--ivory); }
-  .svc.is-open .roll__b, .svc.is-open .roll__b .c, .svc.is-open .svc__price small { color: var(--rose); }
+/* Phones and tablets (core.js adds .menu-band): every row open, a burgundy band glides to the row at the
+   middle of the screen and lights it, and that row's photo fades in. Nothing changes height. */
+.menu__band, .svc__thumb { display: none; }
+.menu-band .menu__list { position: relative; isolation: isolate; }
+.menu-band .menu__band {
+  display: block; position: absolute; left: calc(var(--pad) * -1); right: calc(var(--pad) * -1); top: 0; z-index: -1;
+  background: var(--wine); opacity: 0; pointer-events: none;
+  transition: transform .9s var(--ease), height .9s var(--ease), opacity .7s var(--ease);
+}
+.menu-band .menu__band.no-move { transition: opacity .7s var(--ease); }
+.menu-band .menu__list.has-band .menu__band { opacity: 1; }
+.menu-band .svc summary { cursor: default; }
+.menu-band .svc summary::before, .menu-band .svc__icon { display: none; }
+.menu-band .svc summary { padding-bottom: 10px; }
+.menu-band .svc__body { display: grid; grid-template-columns: minmax(0, 1fr) 84px; align-items: start; gap: 16px; padding-bottom: 22px; }
+.menu-band .svc__body p { padding: 0; font-size: 14px; line-height: 1.6; color: var(--mauve); }
+.menu-band .svc__thumb { display: block; width: 84px; aspect-ratio: 4 / 5; object-fit: cover; opacity: 0; transform: scale(.92); transition: opacity .8s var(--ease), transform 1s var(--ease); }
+.menu-band .svc.is-here .svc__thumb { opacity: 1; transform: none; transition-delay: .2s; }
+.menu-band .svc summary > *, .menu-band .svc__body p, .menu-band .roll__b, .menu-band .roll__b .c, .menu-band .svc__price small { transition: color .7s var(--ease); }
+.menu-band .svc.is-here summary > *, .menu-band .svc.is-here .svc__body p { color: var(--ivory); }
+.menu-band .svc.is-here .roll__b, .menu-band .svc.is-here .roll__b .c, .menu-band .svc.is-here .svc__price small { color: var(--rose); }
+.menu-band .svc + .svc { border-top-color: var(--line); }
+@media (min-width: 761px) {
+  .menu-band .svc summary { grid-template-columns: minmax(0, 1fr) 90px 100px; }
+  .menu-band .svc__body { grid-template-columns: minmax(0, 1fr) 120px; gap: 32px; }
+  .menu-band .svc__body p { font-size: 15px; max-width: 34em; }
+  .menu-band .svc__thumb { width: 120px; }
+}
+@media (max-width: 760px) {
+  .menu-band .svc summary { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'name name' 'time price'; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-band .menu__band, .menu-band .svc__thumb { transition: opacity .3s; }
 }
 .menu__peek { position: fixed; left: 0; top: 0; z-index: 30; width: 220px; aspect-ratio: 3 / 4; pointer-events: none; opacity: 0; visibility: hidden; }
 .menu__peek.is-on { visibility: visible; }
@@ -438,11 +462,10 @@ body::after {
 
 /* ---------- Touch: pressed things give a little (core.js adds .is-pressed) ---------- */
 @media (hover: none) {
-  .btn, .act, .svc summary, .look, .nav__links a, .foot__col a, .lang button, .viewer__bar button { -webkit-tap-highlight-color: transparent; }
-  .btn, .act, .look, .foot__col a, .lang button, .viewer__bar button, .svc summary > * { transition: transform .5s var(--ease), background-color .7s var(--ease), color .7s var(--ease); }
+  .btn, .act, .look, .nav__links a, .foot__col a, .lang button, .viewer__bar button { -webkit-tap-highlight-color: transparent; }
+  .btn, .act, .look, .foot__col a, .lang button, .viewer__bar button { transition: transform .5s var(--ease), background-color .7s var(--ease), color .7s var(--ease); }
   .is-pressed:is(.btn, .act, .foot__col a, .lang button, .viewer__bar button) { transform: scale(.96); transition-duration: .15s; }
   .look.is-pressed { transform: scale(.98); transition-duration: .2s; }
-  .svc summary.is-pressed > * { transform: scale(.985); transition-duration: .15s; }
   .menu-open .nav__links a.is-pressed { transform: scale(.97); transition: transform .15s; }
 }
 

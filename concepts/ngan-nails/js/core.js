@@ -107,7 +107,7 @@
 
   /* ---------- Touch: pressed things give a little under the finger ---------- */
   if (matchMedia('(hover: none)').matches) {
-    const PRESS = '.btn, .act, .svc summary, .look, .nav__links a, .foot__col a, .lang button, .viewer__bar button';
+    const PRESS = '.btn, .act, .look, .nav__links a, .foot__col a, .lang button, .viewer__bar button';
     let pressed = null;
     const release = () => { if (pressed) pressed.classList.remove('is-pressed'); pressed = null; };
     addEventListener('pointerdown', (e) => {
@@ -119,7 +119,6 @@
     }, { passive: true });
     ['pointerup', 'pointercancel', 'scroll'].forEach((t) => addEventListener(t, release, { passive: true }));
   }
-  const buzz = (ms) => { if (navigator.vibrate && !reduced) navigator.vibrate(ms); };
 
   /* ---------- Smooth scroll ---------- */
   let lenis = null;
@@ -196,25 +195,63 @@
     }
   };
   const services = [...document.querySelectorAll('.svc')];
-  services.forEach((item) => {
-    item.querySelector('summary').addEventListener('click', (e) => {
-      e.preventDefault();
-      item.dataset.user = '1'; // a tap takes over from the scroll behaviour for this row
-      const opening = !item.classList.contains('is-open');
-      if (opening) buzz(10); // Android only; iOS ignores it
-      setSvc(item, opening);
-    });
-  });
+  const list = document.querySelector('.menu__list');
 
-  // Phones and tablets: a row opens as it reaches the middle of the screen and closes as it leaves,
-  // until that row has been tapped
-  if (services.length && 'IntersectionObserver' in window && touchMenu) {
-    const band = new IntersectionObserver((entries) => entries.forEach((en) => {
-      if (en.target.dataset.user) return;
-      if (en.isIntersecting) services.forEach((s) => { if (s !== en.target && !s.dataset.user) setSvc(s, false); });
-      setSvc(en.target, en.isIntersecting);
-    }), { rootMargin: '-42% 0px -48% 0px' });
-    services.forEach((item) => band.observe(item));
+  if (!touchMenu) {
+    // Desktop: click to open, one row at a time is not enforced
+    services.forEach((item) => {
+      item.querySelector('summary').addEventListener('click', (e) => {
+        e.preventDefault();
+        setSvc(item, !item.classList.contains('is-open'));
+      });
+    });
+  } else if (services.length && list) {
+    // Phones and tablets: every row stays open, nothing changes height. A burgundy band glides to the
+    // row at the middle of the screen, and that row's photo fades in.
+    root.classList.add('menu-band');
+    services.forEach((item) => {
+      item.open = true;
+      item.querySelector('summary').addEventListener('click', (e) => e.preventDefault());
+      item.querySelector('summary').tabIndex = -1;
+      const thumb = document.createElement('img');
+      thumb.className = 'svc__thumb';
+      thumb.alt = '';
+      thumb.loading = 'lazy';
+      thumb.decoding = 'async';
+      thumb.src = item.dataset.preview;
+      item.querySelector('.svc__body').append(thumb);
+    });
+    const bar = document.createElement('span');
+    bar.className = 'menu__band';
+    bar.setAttribute('aria-hidden', 'true');
+    list.prepend(bar);
+    let here = null;
+    const place = () => {
+      if (!here) return;
+      bar.style.transform = `translateY(${here.offsetTop}px)`;
+      bar.style.height = `${here.offsetHeight}px`;
+    };
+    const setHere = (item) => {
+      if (item === here) return;
+      if (here) here.classList.remove('is-here');
+      here = item;
+      if (!here) { list.classList.remove('has-band'); return; }
+      here.classList.add('is-here');
+      if (!list.classList.contains('has-band')) {
+        // First arrival: jump into place, then fade in, so the band doesn't slide in from the top
+        bar.classList.add('no-move');
+        place();
+        bar.getBoundingClientRect();
+        bar.classList.remove('no-move');
+        list.classList.add('has-band');
+      } else place();
+    };
+    // A line across the middle of the screen decides the row
+    const line = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) setHere(en.target); }), { rootMargin: '-50% 0px -50% 0px' });
+    services.forEach((item) => line.observe(item));
+    new IntersectionObserver(([en]) => { if (!en.isIntersecting) setHere(null); }, { rootMargin: '-50% 0px -50% 0px' }).observe(list);
+    if ('ResizeObserver' in window) new ResizeObserver(place).observe(list);
+    document.addEventListener('ng:lang', place);
   }
 
   /* ---------- Lookbook viewer: the photo grows from its place in the grid ---------- */

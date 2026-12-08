@@ -10,7 +10,7 @@ GSAP 3.15.1 + ScrollTrigger and Lenis 1.1.13 from jsdelivr.
 - `js/config.js` booking link, address, hours, phone (`phoneTel` for tap-to-call), Maps link, email and socials
   (placeholders; text as `{ vi, en }` pairs)
 - Phones and tablets: Ritual steps stack as sticky cards, a burgundy panel lifts off the Craft photo, the Sanctuary
-  photos drift apart (no pin), pressed controls give a little, a buzz on opening a service (Android), menu overlay
+  photos drift apart (no pin), the Menu keeps every row open and a burgundy band glides to the row at the middle of the screen (its photo fades in), pressed controls give a little, menu overlay
   links rise in with nail swatches, Call / Directions buttons in the footer
 - `js/core.js` menu, current-section links, accordion, lookbook viewer, smooth scroll
 - `js/signature.js` before/after spotlight on the hero photo (touch: greyscale to colour) (set `data-before` on `.hero__main` to the salon's matched
