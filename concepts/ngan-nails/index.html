@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,13 +19,14 @@
 <body>
 <header class="nav">
  <div class="nav__in">
-  <a class="logo" href="#top" aria-label="NGÂN NAILS, back to top">NGÂN <span>NAILS</span></a>
-  <nav id="nav-links" class="nav__links" aria-label="Main">
-   <a href="#services">Services</a><a href="#story">Our Story</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+  <a class="logo" href="#top" aria-label="NGÂN NAILS, về đầu trang" data-en-label="NGÂN NAILS, back to top">NGÂN <span>NAILS</span></a>
+  <nav id="nav-links" class="nav__links" aria-label="Chính" data-en-label="Main">
+   <a href="#services" style="--i:0"><i class="sw" style="--sw:#DE9AA9"></i><span data-en="Services">Dịch vụ</span></a><a href="#story" style="--i:1"><i class="sw" style="--sw:#7A2440"></i><span data-en="Our Story">Câu chuyện</span></a><a href="#gallery" style="--i:2"><i class="sw sw--eye" style="--sw:#6E3A57"></i><span data-en="Gallery">Bộ sưu tập</span></a><a href="#contact" style="--i:3"><i class="sw sw--moon" style="--sw:#461428"></i><span data-en="Contact">Liên hệ</span></a>
+   <div class="lang lang--menu" role="group" aria-label="Ngôn ngữ" data-en-label="Language"><button type="button" data-lang="vi" aria-pressed="true" lang="vi">Tiếng Việt</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false" lang="en">English</button></div>
   </nav>
-  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="vi" aria-pressed="false" lang="vi">VN</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="true">EN</button></div>
-  <a class="btn btn--nav" href="#book">Book<span class="btn__more">Appointment</span></a>
-  <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links"><span class="sr">Menu</span><i aria-hidden="true"></i></button>
+  <div class="lang" role="group" aria-label="Ngôn ngữ" data-en-label="Language"><button type="button" data-lang="vi" aria-pressed="true" lang="vi">VN</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button></div>
+  <a class="btn btn--nav" href="#book"><span data-en="Book">Đặt lịch</span><span class="btn__more" data-en="Appointment">hẹn</span></a>
+  <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links"><span class="sr" data-en="Menu">Mở menu</span><i aria-hidden="true"></i></button>
  </div>
 </header>
 <main id="top">
@@ -33,131 +34,127 @@
 <section class="hero" aria-labelledby="hero-title">
  <div class="hero__rules" aria-hidden="true"><i></i><i></i><i></i></div>
  <div class="hero__stage">
-  <p class="hero__vn"><span lang="vi">ĐẸP TỪ ĐÔI TAY — TỰ TIN MỖI NGÀY.</span><span class="hero__en">Beautiful hands, confident every day</span></p>
-  <h1 class="hero__title" id="hero-title" aria-label="Beauty in Bloom"><span class="hero__line" aria-hidden="true">BEAUTY IN BLOOM</span></h1>
+  <p class="hero__vn"><span lang="vi">ĐẸP TỪ ĐÔI TAY — TỰ TIN MỖI NGÀY.</span><span class="hero__en" lang="en">Beautiful hands, confident every day</span></p>
+  <h1 class="hero__title" id="hero-title" lang="en" aria-label="Beauty in Bloom"><span class="hero__line" aria-hidden="true">BEAUTY IN BLOOM</span></h1>
   <figure class="hero__main ph">
-   <img src="images/hero-main.webp" srcset="images/hero-main-480.webp 480w, images/hero-main.webp 756w" sizes="(max-width: 760px) 70vw, 26vw" width="756" height="1344" alt="Hands with blush ombré nails and hand-painted white leaves, resting on a cream knit sleeve against burgundy" fetchpriority="high" decoding="async">
+   <img src="images/hero-main.webp" srcset="images/hero-main-480.webp 480w, images/hero-main.webp 756w" sizes="(max-width: 760px) 70vw, 26vw" width="756" height="1344" alt="Đôi tay với móng ombré hồng phấn và họa tiết lá trắng vẽ tay, đặt trên tay áo len kem trên nền đỏ rượu" data-en-alt="Hands with blush ombré nails and hand-painted white leaves, resting on a cream knit sleeve against burgundy" fetchpriority="high" decoding="async">
    <span class="hero__echo" aria-hidden="true"><span class="hero__line">BEAUTY IN BLOOM</span></span>
   </figure>
-  <figure class="hero__side ph"><img src="images/hero-side.webp" srcset="images/hero-side-480.webp 480w, images/hero-side.webp 832w" sizes="(max-width: 760px) 44vw, 21vw" width="832" height="1248" alt="A hand with sculpted pastel nail art and a fine ring, resting on burgundy fabric" decoding="async"></figure>
-  <figure class="hero__detail ph"><img src="https://images.unsplash.com/photo-1648844421727-cde6c4246b13?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1648844421727-cde6c4246b13?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1648844421727-cde6c4246b13?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1648844421727-cde6c4246b13?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w, https://images.unsplash.com/photo-1648844421727-cde6c4246b13?auto=format&amp;fit=crop&amp;w=1600&amp;q=78 1600w" sizes="(max-width: 760px) 34vw, 13vw" alt="A nude nail with a silver chrome accent" loading="lazy" decoding="async"></figure>
+  <figure class="hero__side ph"><img src="images/hero-side.webp" srcset="images/hero-side-480.webp 480w, images/hero-side.webp 832w" sizes="(max-width: 760px) 44vw, 21vw" width="832" height="1248" alt="Bàn tay với móng đắp vẽ màu pastel và chiếc nhẫn mảnh, đặt trên vải đỏ rượu" data-en-alt="A hand with sculpted pastel nail art and a fine ring, resting on burgundy fabric" decoding="async"></figure>
+  <figure class="hero__detail ph"><img src="https://images.unsplash.com/photo-1648844421727-cde6c4246b13?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1648844421727-cde6c4246b13?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1648844421727-cde6c4246b13?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1648844421727-cde6c4246b13?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w, https://images.unsplash.com/photo-1648844421727-cde6c4246b13?auto=format&amp;fit=crop&amp;w=1600&amp;q=78 1600w" sizes="(max-width: 760px) 34vw, 13vw" alt="Móng màu nude với điểm nhấn tráng gương bạc" data-en-alt="A nude nail with a silver chrome accent" loading="lazy" decoding="async"></figure>
   <div class="hero__intro">
-   <p class="hero__lede">A quiet nail atelier for hand-finished manicures, nail art and Vietnamese head spa rituals — unhurried, precise and made around you.</p>
-   <div class="hero__cta"><a class="btn" href="#book">Book Appointment</a><a class="link" href="#gallery">Explore the Lookbook</a></div>
+   <p class="hero__lede" data-en="A quiet nail atelier for hand-finished manicures, nail art and Vietnamese head spa rituals — unhurried, precise and made around you.">Tiệm móng yên tĩnh cho những bộ móng hoàn thiện thủ công, vẽ móng nghệ thuật và gội đầu dưỡng sinh kiểu Việt — thong thả, tỉ mỉ và dành riêng cho bạn.</p>
+   <div class="hero__cta"><a class="btn" href="#book" data-en="Book Appointment">Đặt lịch hẹn</a><a class="link" href="#gallery" data-en="Explore the Lookbook">Xem bộ sưu tập</a></div>
   </div>
-  <a class="hero__scroll" href="#story"><i aria-hidden="true"></i><span>Scroll</span></a>
+  <a class="hero__scroll" href="#story"><i aria-hidden="true"></i><span data-en="Scroll">Cuộn xuống</span></a>
  </div>
 </section>
 
 <section class="craft" id="story" aria-labelledby="craft-title">
  <div class="craft__head">
-  <h2 id="craft-title" class="h2">The Craft of Touch</h2>
-  <p class="craft__vn" lang="vi">Nghệ Thuật Chăm Sóc</p>
+  <h2 id="craft-title" class="h2" data-en="The Craft of Touch">Nghệ Thuật Chăm Sóc</h2>
+  <p class="craft__vn" lang="en" data-en="Nghệ Thuật Chăm Sóc" data-swap>The Craft of Touch</p>
  </div>
- <figure class="craft__photo ph"><img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w, https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&amp;fit=crop&amp;w=1600&amp;q=78 1600w" sizes="(max-width: 760px) 92vw, 38vw" alt="A nail technician applying gel polish to a client’s hand at the salon table" loading="lazy" decoding="async"></figure>
+ <figure class="craft__photo ph"><img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w, https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&amp;fit=crop&amp;w=1600&amp;q=78 1600w" sizes="(max-width: 760px) 92vw, 38vw" alt="Kỹ thuật viên sơn gel cho khách tại bàn làm móng" data-en-alt="A nail technician applying gel polish to a client’s hand at the salon table" loading="lazy" decoding="async"></figure>
  <div class="craft__text">
-  <p class="craft__body">Every appointment begins with the hands themselves: their shape, their skin, the way you use them each day. We work slowly and precisely, with sterilised tools, considered colour and the kind of detail you keep noticing for weeks.</p>
+  <p class="craft__body" data-en="Every appointment begins with the hands themselves: their shape, their skin, the way you use them each day. We work slowly and precisely, with sterilised tools, considered colour and the kind of detail you keep noticing for weeks.">Mỗi buổi hẹn bắt đầu từ chính đôi tay bạn: dáng tay, làn da, cách bạn dùng chúng mỗi ngày. Chúng tôi làm chậm rãi và chính xác, với dụng cụ tiệt trùng, màu sắc chọn lọc và những chi tiết khiến bạn còn ngắm mãi nhiều tuần sau.</p>
   <dl class="craft__facts">
-   <div><dt>Hygiene</dt><dd>Sterilised tools, single-use files</dd></div>
-   <div><dt>Pace</dt><dd>Spaced appointments, never rushed</dd></div>
-   <div><dt>Detail</dt><dd>Hand-finished, planned with you</dd></div>
+   <div><dt data-en="Hygiene">Vệ sinh</dt><dd data-en="Sterilised tools, single-use files">Dụng cụ tiệt trùng, dũa dùng một lần</dd></div>
+   <div><dt data-en="Pace">Nhịp độ</dt><dd data-en="Spaced appointments, never rushed">Lịch hẹn giãn cách, không bao giờ vội</dd></div>
+   <div><dt data-en="Detail">Chi tiết</dt><dd data-en="Hand-finished, planned with you">Hoàn thiện thủ công, lên ý tưởng cùng bạn</dd></div>
   </dl>
  </div>
 </section>
 
 <section class="ritual" id="ritual" aria-labelledby="ritual-title">
  <div class="ritual__head">
-  <h2 id="ritual-title" class="h2">The Ritual</h2>
-  <p class="ritual__vn" lang="vi">Nghi Thức Chăm Sóc</p>
-  <p class="ritual__lede">Every visit follows the same four unhurried steps, whichever treatment you choose.</p>
+  <h2 id="ritual-title" class="h2" data-en="The Ritual">Nghi Thức Chăm Sóc</h2>
+  <p class="ritual__vn" lang="en" data-en="Nghi Thức Chăm Sóc" data-swap>The Ritual</p>
+  <p class="ritual__lede" data-en="Every visit follows the same four unhurried steps, whichever treatment you choose.">Mỗi lần ghé đều theo bốn bước thong thả, dù bạn chọn dịch vụ nào.</p>
  </div>
  <ol class="ritual__steps">
   <li class="step">
-   <figure class="step__photo ph"><img src="https://images.unsplash.com/photo-1620733723572-11c53f73a416?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1620733723572-11c53f73a416?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1620733723572-11c53f73a416?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1620733723572-11c53f73a416?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w" sizes="(max-width: 760px) 30vw, 22vw" alt="A rolled towel, a candle and a reed diffuser on a calm table" loading="lazy" decoding="async"></figure>
-   <p class="step__n">01 / 04</p>
-   <h3 class="step__title">Welcome<span lang="vi">Chào đón</span></h3>
-   <p class="step__text">A warm towel, herbal tea and a quiet chair. Nothing starts until you have settled.</p>
+   <figure class="step__photo ph"><img src="https://images.unsplash.com/photo-1620733723572-11c53f73a416?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1620733723572-11c53f73a416?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1620733723572-11c53f73a416?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1620733723572-11c53f73a416?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w" sizes="(max-width: 760px) 30vw, 22vw" alt="Khăn cuộn, nến và tinh dầu khuếch tán trên chiếc bàn yên tĩnh" data-en-alt="A rolled towel, a candle and a reed diffuser on a calm table" loading="lazy" decoding="async"></figure>
+   <h3 class="step__title"><span class="step__main" data-en="Welcome">Chào đón</span><span class="step__sub" lang="en" data-en="Chào đón" data-swap>Welcome</span></h3>
+   <p class="step__text" data-en="A warm towel, herbal tea and a quiet chair. Nothing starts until you have settled.">Khăn ấm, trà thảo mộc và một chiếc ghế yên tĩnh. Chỉ bắt đầu khi bạn đã thật thoải mái.</p>
   </li>
   <li class="step">
-   <figure class="step__photo ph"><img src="https://images.unsplash.com/photo-1653129579760-4a1f5675f9d1?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1653129579760-4a1f5675f9d1?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1653129579760-4a1f5675f9d1?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1653129579760-4a1f5675f9d1?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w" sizes="(max-width: 760px) 30vw, 22vw" alt="A hand with a sheer blush manicure and a fine ring" loading="lazy" decoding="async"></figure>
-   <p class="step__n">02 / 04</p>
-   <h3 class="step__title">Consultation<span lang="vi">Tư vấn</span></h3>
-   <p class="step__text">We look at your nails and skin first, then plan shape, length and colour together.</p>
+   <figure class="step__photo ph"><img src="https://images.unsplash.com/photo-1653129579760-4a1f5675f9d1?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1653129579760-4a1f5675f9d1?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1653129579760-4a1f5675f9d1?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1653129579760-4a1f5675f9d1?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w" sizes="(max-width: 760px) 30vw, 22vw" alt="Bàn tay sơn hồng phấn trong và chiếc nhẫn mảnh" data-en-alt="A hand with a sheer blush manicure and a fine ring" loading="lazy" decoding="async"></figure>
+   <h3 class="step__title"><span class="step__main" data-en="Consultation">Tư vấn</span><span class="step__sub" lang="en" data-en="Tư vấn" data-swap>Consultation</span></h3>
+   <p class="step__text" data-en="We look at your nails and skin first, then plan shape, length and colour together.">Chúng tôi xem móng và da tay trước, rồi cùng bạn chọn dáng, độ dài và màu sắc.</p>
   </li>
   <li class="step">
-   <figure class="step__photo ph"><img src="https://images.unsplash.com/photo-1709839454771-704f7af2ce0c?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1709839454771-704f7af2ce0c?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1709839454771-704f7af2ce0c?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1709839454771-704f7af2ce0c?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w" sizes="(max-width: 760px) 30vw, 22vw" alt="Pink gel nails resting on a grey knit sleeve" loading="lazy" decoding="async"></figure>
-   <p class="step__n">03 / 04</p>
-   <h3 class="step__title">Treatment<span lang="vi">Chăm sóc</span></h3>
-   <p class="step__text">Unhurried, precise work with sterilised tools, checked at every stage.</p>
+   <figure class="step__photo ph"><img src="https://images.unsplash.com/photo-1709839454771-704f7af2ce0c?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1709839454771-704f7af2ce0c?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1709839454771-704f7af2ce0c?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1709839454771-704f7af2ce0c?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w" sizes="(max-width: 760px) 30vw, 22vw" alt="Móng gel hồng đặt trên tay áo len xám" data-en-alt="Pink gel nails resting on a grey knit sleeve" loading="lazy" decoding="async"></figure>
+   <h3 class="step__title"><span class="step__main" data-en="Treatment">Chăm sóc</span><span class="step__sub" lang="en" data-en="Chăm sóc" data-swap>Treatment</span></h3>
+   <p class="step__text" data-en="Unhurried, precise work with sterilised tools, checked at every stage.">Làm việc thong thả, tỉ mỉ với dụng cụ tiệt trùng, kiểm tra ở từng bước.</p>
   </li>
   <li class="step">
-   <figure class="step__photo ph"><img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w" sizes="(max-width: 760px) 30vw, 22vw" alt="A drop of cuticle oil falling onto a hand" loading="lazy" decoding="async"></figure>
-   <p class="step__n">04 / 04</p>
-   <h3 class="step__title">Finishing<span lang="vi">Hoàn thiện</span></h3>
-   <p class="step__text">Cuticle oil, a slow hand massage and care notes to take home.</p>
+   <figure class="step__photo ph"><img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w" sizes="(max-width: 760px) 30vw, 22vw" alt="Giọt dầu dưỡng biểu bì rơi trên bàn tay" data-en-alt="A drop of cuticle oil falling onto a hand" loading="lazy" decoding="async"></figure>
+   <h3 class="step__title"><span class="step__main" data-en="Finishing">Hoàn thiện</span><span class="step__sub" lang="en" data-en="Hoàn thiện" data-swap>Finishing</span></h3>
+   <p class="step__text" data-en="Cuticle oil, a slow hand massage and care notes to take home.">Dầu dưỡng biểu bì, massage tay chậm rãi và lời dặn chăm sóc mang về nhà.</p>
   </li>
  </ol>
 </section>
 
 <section class="menu" id="services" aria-labelledby="menu-title">
  <div class="menu__head">
-  <h2 id="menu-title" class="h2">The Menu</h2>
-  <p class="menu__note">Sample prices in SGD · to be confirmed by the salon</p>
+  <h2 id="menu-title" class="h2" data-en="The Menu">Bảng Dịch Vụ</h2>
+  <p class="menu__note" data-en="Sample prices in SGD · to be confirmed by the salon">Giá mẫu bằng SGD · salon sẽ xác nhận</p>
  </div>
  <div class="menu__list">
   <details class="svc" data-preview="https://images.unsplash.com/photo-1643648854897-7b5845b4c04c?auto=format&amp;fit=crop&amp;w=700&amp;q=78">
    <summary>
-    <span class="svc__name"><span class="roll"><span class="roll__a" lang="vi">Sơn Gel</span><span class="roll__b">Gel Manicure</span></span></span>
-    <span class="svc__time">60 min</span>
-    <span class="svc__price"><small>from</small> $48</span>
+    <span class="svc__name"><span class="roll"><span class="roll__a" lang="vi">Sơn Gel</span><span class="roll__b" lang="en">Gel Manicure</span></span></span>
+    <span class="svc__time" data-en="60 min">60 phút</span>
+    <span class="svc__price"><small data-en="from">từ</small> $48</span>
     <span class="svc__icon" aria-hidden="true"></span>
    </summary>
-   <div class="svc__body"><p>Cuticle care, shaping and a long-wear gel colour, finished with a warm hand towel and nourishing oil.</p></div>
+   <div class="svc__body"><p data-en="Cuticle care, shaping and a long-wear gel colour, finished with a warm hand towel and nourishing oil.">Chăm sóc biểu bì, tạo dáng và sơn gel bền màu, kết thúc bằng khăn ấm và dầu dưỡng.</p></div>
   </details>
   <details class="svc" data-preview="https://images.unsplash.com/photo-1769687209448-025548dfca8b?auto=format&amp;fit=crop&amp;w=700&amp;q=78">
    <summary>
-    <span class="svc__name"><span class="roll"><span class="roll__a" lang="vi">Vẽ Nghệ Thuật</span><span class="roll__b">Custom Nail Art</span></span></span>
-    <span class="svc__time">90 min</span>
-    <span class="svc__price"><small>from</small> $78</span>
+    <span class="svc__name"><span class="roll"><span class="roll__a" lang="vi">Vẽ Nghệ Thuật</span><span class="roll__b" lang="en">Custom Nail Art</span></span></span>
+    <span class="svc__time" data-en="90 min">90 phút</span>
+    <span class="svc__price"><small data-en="from">từ</small> $78</span>
     <span class="svc__icon" aria-hidden="true"></span>
    </summary>
-   <div class="svc__body"><p>Hand-painted motifs, chrome and fine line work, sketched with you before the first stroke.</p></div>
+   <div class="svc__body"><p data-en="Hand-painted motifs, chrome and fine line work, sketched with you before the first stroke.">Họa tiết vẽ tay, tráng gương và nét vẽ mảnh, phác thảo cùng bạn trước nét cọ đầu tiên.</p></div>
   </details>
   <details class="svc" data-preview="https://images.unsplash.com/photo-1653129579760-4a1f5675f9d1?auto=format&amp;fit=crop&amp;w=700&amp;q=78">
    <summary>
-    <span class="svc__name"><span class="roll"><span class="roll__a" lang="vi">Úp Móng Thiết Kế</span><span class="roll__b">Nail Extensions</span></span></span>
-    <span class="svc__time">120 min</span>
-    <span class="svc__price"><small>from</small> $98</span>
+    <span class="svc__name"><span class="roll"><span class="roll__a" lang="vi">Úp Móng Thiết Kế</span><span class="roll__b" lang="en">Nail Extensions</span></span></span>
+    <span class="svc__time" data-en="120 min">120 phút</span>
+    <span class="svc__price"><small data-en="from">từ</small> $98</span>
     <span class="svc__icon" aria-hidden="true"></span>
    </summary>
-   <div class="svc__body"><p>Sculpted gel or soft-gel tips, shaped to the proportions of your hand and finished in the colour you choose.</p></div>
+   <div class="svc__body"><p data-en="Sculpted gel or soft-gel tips, shaped to the proportions of your hand and finished in the colour you choose.">Móng đắp gel hoặc móng úp soft-gel, tạo dáng hài hòa với bàn tay và hoàn thiện bằng màu bạn chọn.</p></div>
   </details>
   <details class="svc" data-preview="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&amp;fit=crop&amp;w=700&amp;q=78">
    <summary>
-    <span class="svc__name"><span class="roll"><span class="roll__a" lang="vi">Chăm Sóc Chân</span><span class="roll__b">Relaxing Pedicure</span></span></span>
-    <span class="svc__time">75 min</span>
-    <span class="svc__price"><small>from</small> $58</span>
+    <span class="svc__name"><span class="roll"><span class="roll__a" lang="vi">Chăm Sóc Chân</span><span class="roll__b" lang="en">Relaxing Pedicure</span></span></span>
+    <span class="svc__time" data-en="75 min">75 phút</span>
+    <span class="svc__price"><small data-en="from">từ</small> $58</span>
     <span class="svc__icon" aria-hidden="true"></span>
    </summary>
-   <div class="svc__body"><p>A warm herbal soak, gentle exfoliation, callus care and a slow massage before colour.</p></div>
+   <div class="svc__body"><p data-en="A warm herbal soak, gentle exfoliation, callus care and a slow massage before colour.">Ngâm chân thảo mộc ấm, tẩy da chết nhẹ nhàng, chăm sóc vết chai và massage thư giãn trước khi sơn.</p></div>
   </details>
   <details class="svc" data-preview="https://images.unsplash.com/photo-1757689314932-bec6e9c39e51?auto=format&amp;fit=crop&amp;w=700&amp;q=78">
    <summary>
-    <span class="svc__name"><span class="roll"><span class="roll__a" lang="vi">Gội Đầu Dưỡng Sinh</span><span class="roll__b">Head Spa &amp; Scalp Therapy</span></span></span>
-    <span class="svc__time">60 min</span>
-    <span class="svc__price"><small>from</small> $68</span>
+    <span class="svc__name"><span class="roll"><span class="roll__a" lang="vi">Gội Đầu Dưỡng Sinh</span><span class="roll__b" lang="en">Head Spa &amp; Scalp Therapy</span></span></span>
+    <span class="svc__time" data-en="60 min">60 phút</span>
+    <span class="svc__price"><small data-en="from">từ</small> $68</span>
     <span class="svc__icon" aria-hidden="true"></span>
    </summary>
-   <div class="svc__body"><p>A Vietnamese-style head spa: herbal wash, pressure-point scalp massage and steamed towels.</p></div>
+   <div class="svc__body"><p data-en="A Vietnamese-style head spa: herbal wash, pressure-point scalp massage and steamed towels.">Gội đầu dưỡng sinh kiểu Việt: gội thảo mộc, bấm huyệt da đầu và khăn hấp nóng.</p></div>
   </details>
   <details class="svc" data-preview="https://images.unsplash.com/photo-1612887390768-fb02affea7a6?auto=format&amp;fit=crop&amp;w=700&amp;q=78">
    <summary>
-    <span class="svc__name"><span class="roll"><span class="roll__a" lang="vi">Chăm Sóc Đôi Tay</span><span class="roll__b">Hand &amp; Nail Care Ritual</span></span></span>
-    <span class="svc__time">45 min</span>
-    <span class="svc__price"><small>from</small> $38</span>
+    <span class="svc__name"><span class="roll"><span class="roll__a" lang="vi">Chăm Sóc Đôi Tay</span><span class="roll__b" lang="en">Hand &amp; Nail Care Ritual</span></span></span>
+    <span class="svc__time" data-en="45 min">45 phút</span>
+    <span class="svc__price"><small data-en="from">từ</small> $38</span>
     <span class="svc__icon" aria-hidden="true"></span>
    </summary>
-   <div class="svc__body"><p>Exfoliation, a softening mask and hand massage, for nails left bare, healthy and strong.</p></div>
+   <div class="svc__body"><p data-en="Exfoliation, a softening mask and hand massage, for nails left bare, healthy and strong.">Tẩy da chết, mặt nạ làm mềm và massage tay, cho móng để trần khỏe và chắc.</p></div>
   </details>
  </div>
  <figure class="menu__peek ph" aria-hidden="true"><img alt=""></figure>
@@ -165,69 +162,70 @@
 
 <section class="gallery" id="gallery" aria-labelledby="gallery-title">
  <div class="gallery__head">
-  <p class="kicker">Nail gallery</p>
-  <h2 id="gallery-title" class="h2">The Lookbook</h2>
-  <p class="gallery__note">Five finishes from the studio. Select one to view it larger.</p>
+  <p class="kicker" data-en="Nail gallery">Thư viện móng</p>
+  <h2 id="gallery-title" class="h2" data-en="The Lookbook">Bộ Sưu Tập</h2>
+  <p class="gallery__note" data-en="Five finishes from the studio. Select one to view it larger.">Năm phong cách từ studio. Chạm vào một ảnh để xem lớn hơn.</p>
  </div>
  <div class="gallery__grid">
-   <a class="look look--1" href="https://images.unsplash.com/photo-1690749072212-373daf1d58ca?auto=format&amp;fit=crop&amp;w=1800&amp;q=78" data-look="Pearlescent Jelly">
-    <span class="ph"><img crossorigin="anonymous" src="https://images.unsplash.com/photo-1690749072212-373daf1d58ca?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1690749072212-373daf1d58ca?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1690749072212-373daf1d58ca?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1690749072212-373daf1d58ca?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w, https://images.unsplash.com/photo-1690749072212-373daf1d58ca?auto=format&amp;fit=crop&amp;w=1600&amp;q=78 1600w" sizes="(max-width: 760px) 92vw, 40vw" alt="Hands with sheer pearlescent nails against a pale backdrop" loading="lazy" decoding="async"></span>
-    <span class="look__cap"><span class="look__n">01</span><span class="look__t">Pearlescent Jelly</span></span>
+   <a class="look look--1" href="https://images.unsplash.com/photo-1690749072212-373daf1d58ca?auto=format&amp;fit=crop&amp;w=1800&amp;q=78" data-look="Thạch Ánh Ngọc Trai" data-look-en="Pearlescent Jelly">
+    <span class="ph"><img crossorigin="anonymous" src="https://images.unsplash.com/photo-1690749072212-373daf1d58ca?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1690749072212-373daf1d58ca?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1690749072212-373daf1d58ca?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1690749072212-373daf1d58ca?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w, https://images.unsplash.com/photo-1690749072212-373daf1d58ca?auto=format&amp;fit=crop&amp;w=1600&amp;q=78 1600w" sizes="(max-width: 760px) 92vw, 40vw" alt="Đôi tay với móng thạch ánh ngọc trai trên nền sáng" data-en-alt="Hands with sheer pearlescent nails against a pale backdrop" loading="lazy" decoding="async"></span>
+    <span class="look__cap"><span class="look__t" data-en="Pearlescent Jelly">Thạch Ánh Ngọc Trai</span></span>
    </a>
-   <a class="look look--2" href="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&amp;fit=crop&amp;w=1800&amp;q=78" data-look="Blush Aura">
-    <span class="ph"><img crossorigin="anonymous" src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w, https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&amp;fit=crop&amp;w=1600&amp;q=78 1600w" sizes="(max-width: 760px) 92vw, 40vw" alt="Mauve and blush nails with a silver shimmer accent on a knit sleeve" loading="lazy" decoding="async"></span>
-    <span class="look__cap"><span class="look__n">02</span><span class="look__t">Blush Aura</span></span>
+   <a class="look look--2" href="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&amp;fit=crop&amp;w=1800&amp;q=78" data-look="Aura Hồng Phấn" data-look-en="Blush Aura">
+    <span class="ph"><img crossorigin="anonymous" src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w, https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&amp;fit=crop&amp;w=1600&amp;q=78 1600w" sizes="(max-width: 760px) 92vw, 40vw" alt="Móng tím hồng và hồng phấn với điểm nhũ bạc trên tay áo len" data-en-alt="Mauve and blush nails with a silver shimmer accent on a knit sleeve" loading="lazy" decoding="async"></span>
+    <span class="look__cap"><span class="look__t" data-en="Blush Aura">Aura Hồng Phấn</span></span>
    </a>
-   <a class="look look--3" href="https://images.unsplash.com/photo-1648844421727-cde6c4246b13?auto=format&amp;fit=crop&amp;w=1800&amp;q=78" data-look="Chrome Accents">
-    <span class="ph"><img crossorigin="anonymous" src="https://images.unsplash.com/photo-1648844421727-cde6c4246b13?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1648844421727-cde6c4246b13?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1648844421727-cde6c4246b13?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1648844421727-cde6c4246b13?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w, https://images.unsplash.com/photo-1648844421727-cde6c4246b13?auto=format&amp;fit=crop&amp;w=1600&amp;q=78 1600w" sizes="(max-width: 760px) 92vw, 40vw" alt="Nude nails with a single silver chrome accent and a ring" loading="lazy" decoding="async"></span>
-    <span class="look__cap"><span class="look__n">03</span><span class="look__t">Chrome Accents</span></span>
+   <a class="look look--3" href="https://images.unsplash.com/photo-1648844421727-cde6c4246b13?auto=format&amp;fit=crop&amp;w=1800&amp;q=78" data-look="Điểm Nhấn Tráng Gương" data-look-en="Chrome Accents">
+    <span class="ph"><img crossorigin="anonymous" src="https://images.unsplash.com/photo-1648844421727-cde6c4246b13?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1648844421727-cde6c4246b13?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1648844421727-cde6c4246b13?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1648844421727-cde6c4246b13?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w, https://images.unsplash.com/photo-1648844421727-cde6c4246b13?auto=format&amp;fit=crop&amp;w=1600&amp;q=78 1600w" sizes="(max-width: 760px) 92vw, 40vw" alt="Móng nude với một điểm tráng gương bạc và chiếc nhẫn" data-en-alt="Nude nails with a single silver chrome accent and a ring" loading="lazy" decoding="async"></span>
+    <span class="look__cap"><span class="look__t" data-en="Chrome Accents">Điểm Nhấn Tráng Gương</span></span>
    </a>
-   <a class="look look--4" href="https://images.unsplash.com/photo-1762373349045-c2decd4ec3f3?auto=format&amp;fit=crop&amp;w=1800&amp;q=78" data-look="Soft French">
-    <span class="ph"><img crossorigin="anonymous" src="https://images.unsplash.com/photo-1762373349045-c2decd4ec3f3?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1762373349045-c2decd4ec3f3?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1762373349045-c2decd4ec3f3?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1762373349045-c2decd4ec3f3?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w, https://images.unsplash.com/photo-1762373349045-c2decd4ec3f3?auto=format&amp;fit=crop&amp;w=1600&amp;q=78 1600w" sizes="(max-width: 760px) 92vw, 40vw" alt="Soft French manicure holding a small white flower" loading="lazy" decoding="async"></span>
-    <span class="look__cap"><span class="look__n">04</span><span class="look__t">Soft French</span></span>
+   <a class="look look--4" href="https://images.unsplash.com/photo-1762373349045-c2decd4ec3f3?auto=format&amp;fit=crop&amp;w=1800&amp;q=78" data-look="French Nhẹ Nhàng" data-look-en="Soft French">
+    <span class="ph"><img crossorigin="anonymous" src="https://images.unsplash.com/photo-1762373349045-c2decd4ec3f3?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1762373349045-c2decd4ec3f3?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1762373349045-c2decd4ec3f3?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1762373349045-c2decd4ec3f3?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w, https://images.unsplash.com/photo-1762373349045-c2decd4ec3f3?auto=format&amp;fit=crop&amp;w=1600&amp;q=78 1600w" sizes="(max-width: 760px) 92vw, 40vw" alt="Móng French nhẹ nhàng cầm một bông hoa trắng nhỏ" data-en-alt="Soft French manicure holding a small white flower" loading="lazy" decoding="async"></span>
+    <span class="look__cap"><span class="look__t" data-en="Soft French">French Nhẹ Nhàng</span></span>
    </a>
-   <a class="look look--5" href="https://images.unsplash.com/photo-1769687209448-025548dfca8b?auto=format&amp;fit=crop&amp;w=1800&amp;q=78" data-look="Hand-Painted Botanicals">
-    <span class="ph"><img crossorigin="anonymous" src="https://images.unsplash.com/photo-1769687209448-025548dfca8b?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1769687209448-025548dfca8b?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1769687209448-025548dfca8b?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1769687209448-025548dfca8b?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w, https://images.unsplash.com/photo-1769687209448-025548dfca8b?auto=format&amp;fit=crop&amp;w=1600&amp;q=78 1600w" sizes="(max-width: 760px) 92vw, 40vw" alt="Nails with hand-painted botanical details beside a sprig of eucalyptus" loading="lazy" decoding="async"></span>
-    <span class="look__cap"><span class="look__n">05</span><span class="look__t">Hand-Painted Botanicals</span></span>
+   <a class="look look--5" href="https://images.unsplash.com/photo-1769687209448-025548dfca8b?auto=format&amp;fit=crop&amp;w=1800&amp;q=78" data-look="Hoa Lá Vẽ Tay" data-look-en="Hand-Painted Botanicals">
+    <span class="ph"><img crossorigin="anonymous" src="https://images.unsplash.com/photo-1769687209448-025548dfca8b?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1769687209448-025548dfca8b?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1769687209448-025548dfca8b?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1769687209448-025548dfca8b?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w, https://images.unsplash.com/photo-1769687209448-025548dfca8b?auto=format&amp;fit=crop&amp;w=1600&amp;q=78 1600w" sizes="(max-width: 760px) 92vw, 40vw" alt="Móng vẽ tay họa tiết hoa lá bên nhành bạch đàn" data-en-alt="Nails with hand-painted botanical details beside a sprig of eucalyptus" loading="lazy" decoding="async"></span>
+    <span class="look__cap"><span class="look__t" data-en="Hand-Painted Botanicals">Hoa Lá Vẽ Tay</span></span>
    </a>
  </div>
 </section>
 
 <section class="sanct" id="sanctuary" aria-labelledby="sanct-title">
- <h2 id="sanct-title" class="sanct__title"><span>A Sanctuary</span><span>for the Senses</span></h2>
- <figure class="sanct__room ph"><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w, https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&amp;fit=crop&amp;w=1600&amp;q=78 1600w" sizes="(max-width: 760px) 92vw, 52vw" alt="A calm treatment table with folded towels, a soft-pump bottle and pink tulips" loading="lazy" decoding="async"></figure>
- <figure class="sanct__hand ph"><img src="https://images.unsplash.com/photo-1757689314932-bec6e9c39e51?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1757689314932-bec6e9c39e51?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1757689314932-bec6e9c39e51?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1757689314932-bec6e9c39e51?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w, https://images.unsplash.com/photo-1757689314932-bec6e9c39e51?auto=format&amp;fit=crop&amp;w=1600&amp;q=78 1600w" sizes="(max-width: 760px) 64vw, 26vw" alt="A therapist massaging a client’s forearm during a hand treatment" loading="lazy" decoding="async"></figure>
- <p class="sanct__text">Soft light, warm towels and a pace that lets you exhale. Each chair is set apart, so the hour stays yours.</p>
+ <h2 id="sanct-title" class="sanct__title"><span data-en="A Sanctuary">Chốn Bình Yên</span><span data-en="for the Senses">Cho Mọi Giác Quan</span></h2>
+ <figure class="sanct__room ph"><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w, https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&amp;fit=crop&amp;w=1600&amp;q=78 1600w" sizes="(max-width: 760px) 92vw, 52vw" alt="Bàn chăm sóc yên tĩnh với khăn gấp, chai dưỡng và hoa tulip hồng" data-en-alt="A calm treatment table with folded towels, a soft-pump bottle and pink tulips" loading="lazy" decoding="async"></figure>
+ <figure class="sanct__hand ph"><img src="https://images.unsplash.com/photo-1757689314932-bec6e9c39e51?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1757689314932-bec6e9c39e51?auto=format&amp;fit=crop&amp;w=480&amp;q=78 480w, https://images.unsplash.com/photo-1757689314932-bec6e9c39e51?auto=format&amp;fit=crop&amp;w=800&amp;q=78 800w, https://images.unsplash.com/photo-1757689314932-bec6e9c39e51?auto=format&amp;fit=crop&amp;w=1200&amp;q=78 1200w, https://images.unsplash.com/photo-1757689314932-bec6e9c39e51?auto=format&amp;fit=crop&amp;w=1600&amp;q=78 1600w" sizes="(max-width: 760px) 64vw, 26vw" alt="Kỹ thuật viên massage cánh tay khách trong liệu trình chăm sóc tay" data-en-alt="A therapist massaging a client’s forearm during a hand treatment" loading="lazy" decoding="async"></figure>
+ <p class="sanct__text" data-en="Soft light, warm towels and a pace that lets you exhale. Each chair is set apart, so the hour stays yours.">Ánh sáng dịu, khăn ấm và nhịp độ để bạn được thả lỏng. Mỗi ghế được đặt riêng biệt, để trọn một giờ là của bạn.</p>
 </section>
 
 <section class="book" id="book" aria-labelledby="book-title">
- <p class="book__en">Reserve your appointment</p>
+ <p class="book__en" data-en="Reserve your appointment">Đặt lịch hẹn của bạn</p>
  <h2 id="book-title" class="book__title" lang="vi"><span>DÀNH THỜI GIAN</span><span>CHO ĐÔI TAY BẠN</span></h2>
  <div class="book__row">
-  <div class="book__info"><h3>Find us</h3><p data-cfg="address">Sample address, Singapore</p></div>
-  <div class="book__info"><h3>Opening hours</h3><dl class="hours" data-cfg-hours><div><dt>Tue – Fri</dt><dd>11:00 – 20:00</dd></div><div><dt>Sat – Sun</dt><dd>10:00 – 19:00</dd></div><div><dt>Mon</dt><dd>Closed</dd></div></dl></div>
-  <a class="btn btn--light" href="#" data-book-final>Book Appointment</a>
+  <div class="book__info"><h3 data-en="Find us">Tìm chúng tôi</h3><p data-cfg="address">Địa chỉ mẫu, Singapore</p></div>
+  <div class="book__info"><h3 data-en="Opening hours">Giờ mở cửa</h3><dl class="hours" data-cfg-hours><div><dt>Thứ 3 – Thứ 6</dt><dd>11:00 – 20:00</dd></div><div><dt>Thứ 7 – CN</dt><dd>10:00 – 19:00</dd></div><div><dt>Thứ 2</dt><dd>Nghỉ</dd></div></dl></div>
+  <a class="btn btn--light" href="#" data-book-final data-en="Book Appointment">Đặt lịch hẹn</a>
  </div>
 </section>
 </main>
 <footer class="foot" id="contact">
  <div class="foot__in">
-  <div class="foot__col"><h3>Visit</h3><p data-cfg="address">Sample address, Singapore</p><dl class="hours" data-cfg-hours><div><dt>Tue – Fri</dt><dd>11:00 – 20:00</dd></div><div><dt>Sat – Sun</dt><dd>10:00 – 19:00</dd></div><div><dt>Mon</dt><dd>Closed</dd></div></dl></div>
-  <div class="foot__col"><h3>Contact</h3><p data-cfg="phone">Phone number</p><p data-cfg="email">hello@example.com</p></div>
-  <nav class="foot__col" aria-label="Footer"><h3>Explore</h3><a href="#services">Services</a><a href="#story">Our Story</a><a href="#gallery">Gallery</a><a href="#book">Book</a></nav>
-  <div class="foot__col"><h3>Follow</h3><a href="#" data-social="Instagram">Instagram</a><a href="#" data-social="TikTok">TikTok</a><a href="#" data-social="Facebook">Facebook</a></div>
+  <div class="foot__col"><h3 data-en="Visit">Ghé thăm</h3><p data-cfg="address">Địa chỉ mẫu, Singapore</p><dl class="hours" data-cfg-hours><div><dt>Thứ 3 – Thứ 6</dt><dd>11:00 – 20:00</dd></div><div><dt>Thứ 7 – CN</dt><dd>10:00 – 19:00</dd></div><div><dt>Thứ 2</dt><dd>Nghỉ</dd></div></dl></div>
+  <div class="foot__col"><h3 data-en="Contact">Liên hệ</h3><p data-cfg="phone">Số điện thoại</p><p data-cfg="email">hello@example.com</p></div>
+  <nav class="foot__col" aria-label="Chân trang" data-en-label="Footer"><h3 data-en="Explore">Khám phá</h3><a href="#services" data-en="Services">Dịch vụ</a><a href="#story" data-en="Our Story">Câu chuyện</a><a href="#gallery" data-en="Gallery">Bộ sưu tập</a><a href="#book" data-en="Book">Đặt lịch</a></nav>
+  <div class="foot__col"><h3 data-en="Follow">Theo dõi</h3><a href="#" data-social="Instagram">Instagram</a><a href="#" data-social="TikTok">TikTok</a><a href="#" data-social="Facebook">Facebook</a></div>
+  <div class="foot__act"><a class="act" href="#" data-call><span data-en="Call">Gọi điện</span></a><a class="act" href="#" data-map><span data-en="Directions">Chỉ đường</span></a></div>
  </div>
  <p class="foot__giant" aria-hidden="true"><span>NGÂN NAILS</span></p>
  <div class="foot__base">
-  <p>Sample homepage for NGÂN NAILS · designed and built by <a href="/concepts/">Noah</a></p>
-  <p class="credit">Prices, hours and contact details are placeholders. Photography is temporary (Unsplash) and will be replaced with the salon’s own.</p>
+  <p><span data-en="Sample homepage for NGÂN NAILS · designed and built by">Trang chủ mẫu cho NGÂN NAILS · thiết kế và xây dựng bởi</span> <a href="/concepts/">Noah</a></p>
+  <p class="credit" data-en="Prices, hours and contact details are placeholders. Photography is temporary and will be replaced with the salon’s own.">Giá, giờ mở cửa và thông tin liên hệ là dữ liệu mẫu. Hình ảnh là tạm thời và sẽ được thay bằng ảnh của salon.</p>
  </div>
 </footer>
-<dialog class="viewer" aria-label="Lookbook">
+<dialog class="viewer" aria-label="Bộ sưu tập" data-en-label="Lookbook">
  <img alt="">
  <div class="viewer__bar">
-  <p class="viewer__title"></p><span class="viewer__count"></span>
-  <button type="button" data-prev aria-label="Previous look">←</button><button type="button" data-next aria-label="Next look">→</button><button type="button" data-close>Close</button>
+  <p class="viewer__title"></p>
+  <button type="button" data-prev aria-label="Ảnh trước" data-en-label="Previous look">←</button><button type="button" data-next aria-label="Ảnh sau" data-en-label="Next look">→</button><button type="button" data-close data-en="Close">Đóng</button>
  </div>
 </dialog>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>

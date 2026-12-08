@@ -20,7 +20,8 @@
 
   const tag = document.createElement('span');
   tag.className = 'ba__tag';
-  tag.textContent = 'Before';
+  const vi = () => !NG.lang || NG.lang() === 'vi';
+  const words = () => { tag.textContent = vi() ? 'Trước' : 'Before'; hint.textContent = vi() ? 'Rê chuột · trước và sau' : 'Hover · before and after'; };
   const hint = document.createElement('span');
   hint.className = 'ba__hint';
   main.append(tag, hint);
@@ -28,7 +29,8 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   if (fine) {
-    hint.textContent = 'Hover · before and after';
+    words();
+    document.addEventListener('ng:lang', words);
     const s = { x: 0, y: 0, r: 0 };
     const paint = () => {
       ba.style.clipPath = `circle(${s.r}px at ${s.x}px ${s.y}px)`;

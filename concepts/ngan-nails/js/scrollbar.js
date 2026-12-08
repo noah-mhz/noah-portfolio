@@ -8,15 +8,16 @@
   const lenis = NG.lenis;
   if (!matchMedia('(min-width: 1025px) and (hover: hover) and (pointer: fine)').matches) return;
 
+  // [section id, title, finish, design, Vietnamese title, Vietnamese finish]
   const SECTIONS = [
-    ['top', 'Beauty in Bloom', 'Rose bloom', 'bloom'],
-    ['story', 'The Craft of Touch', 'Burgundy micro French', 'micro'],
-    ['ritual', 'The Ritual', 'Pearlescent jelly', 'pearl'],
-    ['services', 'The Menu', 'Blush aura', 'aura'],
-    ['gallery', 'The Lookbook', 'Velvet cat-eye', 'cateye'],
-    ['sanctuary', 'A Sanctuary', 'Hand-painted botanical', 'botanical'],
-    ['book', 'Book', 'Burgundy and gold', 'wine'],
-    ['contact', 'Contact', 'Gold half moon', 'moon'],
+    ['top', 'Beauty in Bloom', 'Rose bloom', 'bloom', 'Beauty in Bloom', 'Hoa hồng nở'],
+    ['story', 'The Craft of Touch', 'Burgundy micro French', 'micro', 'Nghệ Thuật Chăm Sóc', 'French mảnh đỏ rượu'],
+    ['ritual', 'The Ritual', 'Pearlescent jelly', 'pearl', 'Nghi Thức Chăm Sóc', 'Thạch ánh ngọc trai'],
+    ['services', 'The Menu', 'Blush aura', 'aura', 'Bảng Dịch Vụ', 'Aura hồng phấn'],
+    ['gallery', 'The Lookbook', 'Velvet cat-eye', 'cateye', 'Bộ Sưu Tập', 'Mắt mèo nhung'],
+    ['sanctuary', 'A Sanctuary', 'Hand-painted botanical', 'botanical', 'Chốn Bình Yên', 'Hoa lá vẽ tay'],
+    ['book', 'Book', 'Burgundy and gold', 'wine', 'Đặt lịch', 'Đỏ rượu và vàng'],
+    ['contact', 'Contact', 'Gold half moon', 'moon', 'Liên hệ', 'Bán nguyệt vàng'],
   ];
 
   // Almond nail, tip up, 24 × 54 units
@@ -148,8 +149,9 @@
   let here = -1;
   let hover = -1;
   const showLabel = (i) => {
-    label.querySelector('.nsb__sec').textContent = SECTIONS[i][1];
-    label.querySelector('.nsb__fin').textContent = SECTIONS[i][2];
+    const vi = !NG.lang || NG.lang() === 'vi';
+    label.querySelector('.nsb__sec').textContent = SECTIONS[i][vi ? 4 : 1];
+    label.querySelector('.nsb__fin').textContent = SECTIONS[i][vi ? 5 : 2];
     label.style.top = `${(i / last) * 100}%`;
   };
   const frame = () => {

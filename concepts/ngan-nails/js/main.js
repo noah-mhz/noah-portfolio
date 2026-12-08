@@ -1,5 +1,7 @@
 /* NGÂN NAILS — page motion: headline and wordmark fit, service name roll, hero intro,
-   menu photo preview, scroll-read paragraph, photo parallax, scroll reveals. */
+   menu photo preview, scroll-read paragraph, photo parallax, scroll reveals.
+   Phones and tablets also get: Ritual steps as cards that stack while you scroll, a burgundy
+   panel that lifts off the Craft photo, and Sanctuary photos that drift apart. */
 (() => {
   const NG = window.NG || {};
   const root = document.documentElement;
@@ -45,7 +47,16 @@
     roll.classList.add('is-split');
   });
 
-  if (!NG.motion) { root.classList.remove('pre'); return; }
+  // Phones and tablets
+  const touch = matchMedia('(max-width: 1024px), (hover: none)').matches;
+  const cards = matchMedia('(max-width: 1024px) and (min-height: 540px), (hover: none) and (min-height: 540px)').matches;
+  if (cards) root.classList.add('ritual-cards');
+
+  if (!NG.motion) {
+    root.classList.remove('pre');
+    document.addEventListener('ng:lang', () => { if (window.ScrollTrigger) ScrollTrigger.refresh(); });
+    return;
+  }
 
   const S = 'power3.out';
 
@@ -98,18 +109,35 @@
   const reveal = (targets, vars) => gsap.utils.toArray(targets).forEach((el) => {
     gsap.from(el, { autoAlpha: 0, y: 40, duration: 1.3, ease: S, ...vars, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
   });
-  gsap.utils.toArray('.craft .ph, .gallery .ph, .sanct .ph').forEach((ph) => {
+  gsap.utils.toArray(touch ? '.gallery .ph, .sanct .ph' : '.craft .ph, .gallery .ph, .sanct .ph').forEach((ph) => {
     const st = { trigger: ph, start: 'top 88%', once: true };
     gsap.from(ph, { clipPath: 'inset(0% 100% 0% 0%)', duration: 1.7, ease: 'expo.inOut', scrollTrigger: st });
     gsap.from(ph.querySelector('img'), { scale: 1.2, duration: 2.3, ease: 'power2.out', scrollTrigger: st });
   });
-  // The philosophy reads in, word by word, at scroll pace
+  // Touch: a burgundy panel lifts off the Craft photo from the bottom up as it scrolls in
+  if (touch) {
+    const ph = document.querySelector('.craft__photo');
+    const veil = document.createElement('span');
+    veil.className = 'ph__veil';
+    ph.append(veil);
+    const st = { trigger: ph, start: 'top 92%', end: 'top 38%', scrub: 0.6 };
+    gsap.fromTo(veil, { scaleY: 1 }, { scaleY: 0, ease: 'none', scrollTrigger: st });
+    gsap.fromTo(ph.querySelector('img'), { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: st });
+  }
+
+  // The philosophy reads in, word by word, at scroll pace (rebuilt when the language changes)
   const body = document.querySelector('.craft__body');
-  body.innerHTML = body.textContent.trim().split(/\s+/).map((w) => `<span class="wd">${w}</span>`).join(' ');
-  gsap.fromTo(body.querySelectorAll('.wd'), { opacity: 0.16 }, {
-    opacity: 1, ease: 'none', stagger: 0.1,
-    scrollTrigger: { trigger: body, start: 'top 82%', end: 'bottom 52%', scrub: 0.6 },
-  });
+  let readIn = null;
+  const buildReadIn = () => {
+    if (readIn) { readIn.scrollTrigger.kill(); readIn.kill(); }
+    body.innerHTML = body.textContent.trim().split(/\s+/).map((w) => `<span class="wd">${w}</span>`).join(' ');
+    readIn = gsap.fromTo(body.querySelectorAll('.wd'), { opacity: 0.16 }, {
+      opacity: 1, ease: 'none', stagger: 0.1,
+      scrollTrigger: { trigger: body, start: 'top 82%', end: 'bottom 52%', scrub: 0.6 },
+    });
+  };
+  buildReadIn();
+  document.addEventListener('ng:lang', () => { buildReadIn(); fitGiant(); ScrollTrigger.refresh(); });
 
   // Footer wordmark settles to full size as you arrive
   gsap.fromTo(giant, { scale: 0.88, yPercent: 8 }, { scale: 1, yPercent: 0, ease: 'none', scrollTrigger: { trigger: giant, start: 'top bottom', end: 'bottom bottom', scrub: 0.6 } });
@@ -120,14 +148,28 @@
   });
   gsap.from('.craft__facts > div', { autoAlpha: 0, y: 24, duration: 1.1, ease: S, stagger: 0.12, scrollTrigger: { trigger: '.craft__facts', start: 'top 90%', once: true } });
   gsap.from('.look__cap', { autoAlpha: 0, y: 14, duration: 1, ease: S, stagger: 0.1, scrollTrigger: { trigger: '.gallery__grid', start: 'top 75%', once: true } });
-  // The Ritual: the line draws across as the steps arrive
-  gsap.fromTo('.ritual__steps', { '--draw': 0 }, { '--draw': 1, ease: 'none', scrollTrigger: { trigger: '.ritual__steps', start: 'top 85%', end: 'top 35%', scrub: 0.6 } });
-  gsap.from('.step', { autoAlpha: 0, y: 40, duration: 1.3, ease: S, stagger: 0.14, scrollTrigger: { trigger: '.ritual__steps', start: 'top 80%', once: true } });
+  if (cards) {
+    // The Ritual as cards: each step slides up over the last, which settles back; the line along the
+    // top of each card fills a quarter more, and its photo eases into place
+    const steps = gsap.utils.toArray('.step');
+    steps.forEach((step, k) => {
+      const arrive = { trigger: step, start: 'top bottom', end: 'top 30%', scrub: 0.6 };
+      gsap.fromTo(step, { '--p': k }, { '--p': k + 1, ease: 'none', scrollTrigger: arrive });
+      gsap.fromTo(step.querySelector('.ph > img'), { scale: 1.16, yPercent: 8 }, { scale: 1, yPercent: 0, ease: 'none', scrollTrigger: arrive });
+      const next = steps[k + 1];
+      if (next) gsap.to(step, { scale: 0.94, '--fade': 0.45, ease: 'none', scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 30%', scrub: 0.6 } });
+    });
+  } else {
+    // The Ritual: the line draws across as the steps arrive
+    gsap.fromTo('.ritual__steps', { '--draw': 0 }, { '--draw': 1, ease: 'none', scrollTrigger: { trigger: '.ritual__steps', start: 'top 85%', end: 'top 35%', scrub: 0.6 } });
+    gsap.from('.step', { autoAlpha: 0, y: 40, duration: 1.3, ease: S, stagger: 0.14, scrollTrigger: { trigger: '.ritual__steps', start: 'top 80%', once: true } });
+  }
   gsap.from('.svc', { autoAlpha: 0, y: 24, duration: 1.1, ease: S, stagger: 0.08, scrollTrigger: { trigger: '.menu__list', start: 'top 85%', once: true } });
   // Photos drift slowly inside their frames (the pinned Sanctuary scene on desktop moves on its own)
   const pinnedSanct = matchMedia('(min-width: 1025px) and (hover: hover)').matches;
   gsap.utils.toArray('.craft .ph > img, .ritual .ph > img, .gallery .ph > img, .sanct .ph > img').forEach((img) => {
     if (pinnedSanct && img.closest('.sanct')) return;
+    if (cards && img.closest('.ritual')) return;
     img.classList.add('px');
     gsap.fromTo(img, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { id: 'parallax', trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
@@ -140,4 +182,15 @@
   });
 
   gsap.to('.sanct__hand', { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '.sanct', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  // Phones and tablets: a lighter Sanctuary scene without pinning. The two photos start close and
+  // drift apart, and the headline lines slide in from either side, as you scroll past.
+  if (!pinnedSanct) {
+    const st = { trigger: '.sanct', start: 'top 85%', end: 'center 40%', scrub: 0.8 };
+    gsap.fromTo('.sanct__room', { xPercent: 7 }, { xPercent: -3, ease: 'none', scrollTrigger: st });
+    gsap.fromTo('.sanct__hand', { xPercent: -14 }, { xPercent: 4, ease: 'none', scrollTrigger: st });
+    const [l1, l2] = gsap.utils.toArray('.sanct__title span');
+    gsap.fromTo(l1, { xPercent: -10 }, { xPercent: 0, ease: 'none', scrollTrigger: st });
+    gsap.fromTo(l2, { xPercent: 10 }, { xPercent: 0, ease: 'none', scrollTrigger: st });
+  }
 })();

@@ -1,7 +1,8 @@
 /*
  * NGÂN NAILS — page behaviour.
- * Settings, demo links, menu, current-section links, language switch, service accordion,
- * lookbook viewer, smooth scroll. Page motion lives in main.js and uses window.NG.
+ * Language (Vietnamese by default, English on request), settings, demo links, menu,
+ * current-section links, service accordion, lookbook viewer, smooth scroll, touch feedback.
+ * Page motion lives in main.js and uses window.NG.
  */
 (() => {
   const cfg = window.NGAN || {};
@@ -10,6 +11,65 @@
   const root = document.documentElement;
   root.classList.add('js');
   if (hasGsap && !reduced) root.classList.add('motion');
+
+  /* ---------- Language ----------
+     The markup is Vietnamese. Elements with data-en carry their English text (data-en-alt and data-en-label
+     for alt text and aria-label). Elements marked data-swap show the other language as a subtitle. */
+  const LANG_KEY = 'ngan-lang';
+  let lang = 'vi';
+  try { if (localStorage.getItem(LANG_KEY) === 'en') lang = 'en'; } catch (e) { /* storage blocked */ }
+  const tr = (pair) => (pair && typeof pair === 'object' ? pair[lang] || pair.vi : pair);
+  const T = {
+    book: { vi: 'Trang mẫu — đường dẫn đặt lịch được cài trong js/config.js', en: 'Sample homepage — the booking link is set in js/config.js' },
+    social: { vi: (n) => `Trang mẫu — thêm đường dẫn ${n} trong js/config.js`, en: (n) => `Sample homepage — add the ${n} link in js/config.js` },
+    call: { vi: 'Trang mẫu — thêm số điện thoại của salon trong js/config.js', en: 'Sample homepage — add the salon’s phone number in js/config.js' },
+    map: { vi: 'Trang mẫu — thêm đường dẫn Google Maps của salon trong js/config.js', en: 'Sample homepage — add the salon’s Google Maps link in js/config.js' },
+  };
+  const textEls = [...document.querySelectorAll('[data-en]')];
+  textEls.forEach((el) => { el.dataset.vi = el.textContent; });
+  const altEls = [...document.querySelectorAll('[data-en-alt]')];
+  altEls.forEach((el) => { el.dataset.viAlt = el.alt; });
+  const labelEls = [...document.querySelectorAll('[data-en-label]')];
+  labelEls.forEach((el) => { el.dataset.viLabel = el.getAttribute('aria-label'); });
+
+  const fillCfg = () => {
+    document.querySelectorAll('[data-cfg]').forEach((el) => {
+      const v = tr(cfg[el.dataset.cfg]);
+      if (typeof v === 'string' && v) el.textContent = v;
+    });
+    document.querySelectorAll('[data-cfg-hours]').forEach((list) => {
+      if (!Array.isArray(cfg.hours)) return;
+      list.replaceChildren(...cfg.hours.map(([days, time]) => {
+        const row = document.createElement('div');
+        const dt = document.createElement('dt');
+        const dd = document.createElement('dd');
+        dt.textContent = tr(days);
+        dd.textContent = tr(time);
+        row.append(dt, dd);
+        return row;
+      }));
+    });
+  };
+
+  const applyLang = (next, initial) => {
+    lang = next;
+    root.lang = lang;
+    textEls.forEach((el) => { el.textContent = lang === 'en' ? el.dataset.en : el.dataset.vi; });
+    altEls.forEach((el) => { el.alt = lang === 'en' ? el.dataset.enAlt : el.dataset.viAlt; });
+    labelEls.forEach((el) => el.setAttribute('aria-label', lang === 'en' ? el.dataset.enLabel : el.dataset.viLabel));
+    document.querySelectorAll('[data-swap]').forEach((el) => { el.lang = lang === 'en' ? 'vi' : 'en'; });
+    document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    fillCfg();
+    if (!initial) document.dispatchEvent(new CustomEvent('ng:lang', { detail: lang }));
+  };
+  applyLang(lang, true);
+  document.querySelectorAll('[data-lang]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.lang === lang) return;
+      try { localStorage.setItem(LANG_KEY, btn.dataset.lang); } catch (e) { /* storage blocked */ }
+      applyLang(btn.dataset.lang, false);
+    });
+  });
 
   /* ---------- Demo note ---------- */
   const note = document.createElement('p');
@@ -24,57 +84,42 @@
     noteTimer = setTimeout(() => note.classList.remove('is-on'), 3200);
   };
 
-  /* ---------- Settings into the page ---------- */
-  document.querySelectorAll('[data-cfg]').forEach((el) => {
-    const v = cfg[el.dataset.cfg];
-    if (typeof v === 'string' && v) el.textContent = v;
-  });
-  document.querySelectorAll('[data-cfg-hours]').forEach((list) => {
-    if (!Array.isArray(cfg.hours)) return;
-    list.replaceChildren(...cfg.hours.map(([days, time]) => {
-      const row = document.createElement('div');
-      const dt = document.createElement('dt');
-      const dd = document.createElement('dd');
-      dt.textContent = days;
-      dd.textContent = time;
-      row.append(dt, dd);
-      return row;
-    }));
-  });
-
+  /* ---------- Links from the settings ---------- */
+  const external = (a, url) => { a.href = url; a.target = '_blank'; a.rel = 'noopener'; };
   document.querySelectorAll('[data-book-final]').forEach((a) => {
-    if (cfg.bookingUrl) {
-      a.href = cfg.bookingUrl;
-      a.target = '_blank';
-      a.rel = 'noopener';
-    } else {
-      a.addEventListener('click', (e) => {
-        e.preventDefault();
-        say('Sample homepage — the booking link is set in js/config.js');
-      });
-    }
+    if (cfg.bookingUrl) external(a, cfg.bookingUrl);
+    else a.addEventListener('click', (e) => { e.preventDefault(); say(T.book[lang]); });
   });
   document.querySelectorAll('[data-social]').forEach((a) => {
     const url = cfg.social && cfg.social[a.dataset.social];
-    if (url) {
-      a.href = url;
-      a.target = '_blank';
-      a.rel = 'noopener';
-    } else {
-      a.addEventListener('click', (e) => {
-        e.preventDefault();
-        say(`Sample homepage — add the ${a.dataset.social} link in js/config.js`);
-      });
-    }
+    if (url) external(a, url);
+    else a.addEventListener('click', (e) => { e.preventDefault(); say(T.social[lang](a.dataset.social)); });
+  });
+  // Tap to call / tap for directions (shown on phones and tablets)
+  document.querySelectorAll('[data-call]').forEach((a) => {
+    if (cfg.phoneTel) a.href = `tel:${cfg.phoneTel.replace(/[^\d+]/g, '')}`;
+    else a.addEventListener('click', (e) => { e.preventDefault(); say(T.call[lang]); });
+  });
+  document.querySelectorAll('[data-map]').forEach((a) => {
+    if (cfg.mapsUrl) external(a, cfg.mapsUrl);
+    else a.addEventListener('click', (e) => { e.preventDefault(); say(T.map[lang]); });
   });
 
-  /* ---------- Language switch (visual only) ---------- */
-  document.querySelectorAll('[data-lang]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      btn.closest('.lang').querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      if (btn.dataset.lang === 'vi') say('Sample homepage — the Vietnamese version would follow');
-    });
-  });
+  /* ---------- Touch: pressed things give a little under the finger ---------- */
+  if (matchMedia('(hover: none)').matches) {
+    const PRESS = '.btn, .act, .svc summary, .look, .nav__links a, .foot__col a, .lang button, .viewer__bar button';
+    let pressed = null;
+    const release = () => { if (pressed) pressed.classList.remove('is-pressed'); pressed = null; };
+    addEventListener('pointerdown', (e) => {
+      const el = e.target.closest && e.target.closest(PRESS);
+      if (!el) return;
+      release();
+      pressed = el;
+      el.classList.add('is-pressed');
+    }, { passive: true });
+    ['pointerup', 'pointercancel', 'scroll'].forEach((t) => addEventListener(t, release, { passive: true }));
+  }
+  const buzz = (ms) => { if (navigator.vibrate && !reduced) navigator.vibrate(ms); };
 
   /* ---------- Smooth scroll ---------- */
   let lenis = null;
@@ -155,7 +200,9 @@
     item.querySelector('summary').addEventListener('click', (e) => {
       e.preventDefault();
       item.dataset.user = '1'; // a tap takes over from the scroll behaviour for this row
-      setSvc(item, !item.classList.contains('is-open'));
+      const opening = !item.classList.contains('is-open');
+      if (opening) buzz(10); // Android only; iOS ignores it
+      setSvc(item, opening);
     });
   });
 
@@ -176,7 +223,6 @@
   if (looks.length && dlg && dlg.showModal) {
     const img = dlg.querySelector('img');
     const title = dlg.querySelector('.viewer__title');
-    const count = dlg.querySelector('.viewer__count');
     const flip = hasGsap && !reduced;
     let at = 0;
     let busy = false;
@@ -190,8 +236,7 @@
       big.onload = () => { if (looks[at] === a) img.src = a.href; };
       big.src = a.href;
       img.alt = thumb.alt;
-      title.textContent = a.dataset.look;
-      count.textContent = `${String(at + 1).padStart(2, '0')} / ${String(looks.length).padStart(2, '0')}`;
+      title.textContent = lang === 'en' ? a.dataset.lookEn : a.dataset.look;
       if (fade && flip) gsap.fromTo(img, { opacity: 0, scale: 1.03 }, { opacity: 1, scale: 1, duration: 0.9, ease: 'power2.out' });
     };
 
@@ -274,5 +319,5 @@
     });
   }
 
-  window.NG = { lenis, reduced, motion: hasGsap && !reduced, say };
+  window.NG = { lenis, reduced, motion: hasGsap && !reduced, say, lang: () => lang };
 })();
