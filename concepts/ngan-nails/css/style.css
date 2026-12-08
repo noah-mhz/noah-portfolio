@@ -216,22 +216,18 @@ p { text-wrap: pretty; }
 /* ---------- Photo parallax: the photo is taller than its frame and drifts inside it (main.js) ---------- */
 .ph > img.px { position: relative; top: -8%; height: 116%; }
 
-/* ---------- Nail scrollbar (desktop with a mouse; js/scrollbar.js) ---------- */
+/* ---------- Nail swatch rail scrollbar (desktop with a mouse; js/scrollbar.js) ---------- */
 html.nsb-on { scrollbar-width: none; }
 html.nsb-on::-webkit-scrollbar { display: none; }
-.nsb { position: fixed; z-index: 60; right: 12px; top: calc(var(--nav-h) + 18px); bottom: 18px; width: 40px; touch-action: none; user-select: none; }
-.nsb__line { position: absolute; right: 19px; top: 0; bottom: 0; width: 1px; background: rgba(169, 120, 133, .4); }
-.nsb__tick { position: absolute; right: 14px; top: 0; width: 11px; height: 11px; margin-top: -5.5px; cursor: pointer; }
-.nsb__tick::before { content: ''; position: absolute; right: 0; top: 5px; width: 11px; height: 1px; background: rgba(169, 120, 133, .75); transition: width .5s var(--ease), background-color .5s var(--ease); }
-.nsb__tick:hover::before, .nsb__tick.is-here::before { width: 16px; background: var(--mauve); }
-.nsb__nail { position: absolute; right: 8px; top: 0; width: 23px; height: 46px; cursor: grab; transform-origin: 50% 70%; will-change: transform; }
-.nsb.is-drag .nsb__nail { cursor: grabbing; }
+.nsb { position: fixed; z-index: 60; right: 14px; top: calc(var(--nav-h) + 40px); bottom: 40px; width: 36px; touch-action: none; user-select: none; }
+.nsb__line { position: absolute; right: 17px; top: 0; bottom: 0; width: 1px; background: rgba(169, 120, 133, .35); }
+.nsb__fill { position: absolute; inset: 0; background: var(--mauve); transform-origin: top; transform: scaleY(0); }
+.nsb__nail { position: absolute; right: 6px; top: 0; width: 23px; height: 46px; margin-top: -23px; cursor: pointer; transform: scale(.46); transition: transform .8s var(--ease); }
+.nsb__nail:hover { transform: scale(.7); }
+.nsb__nail.is-here { transform: scale(1); }
 .nsb__nail svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.nsb__nail.is-swap svg { animation: nsb-swap .7s var(--ease); }
-@keyframes nsb-swap { 0% { transform: scale(.9); } 100% { transform: scale(1); } }
-.sbn { opacity: 0; transition: opacity .8s var(--ease); }
-.sbn.is-on { opacity: 1; }
-.nsb__label { position: absolute; right: 42px; top: 0; display: grid; justify-items: end; gap: 3px; padding: 7px 12px; background: var(--ivory); white-space: nowrap; pointer-events: none; opacity: 0; translate: 8px -50%; transition: opacity .45s var(--ease), translate .45s var(--ease); }
+.nsb.is-drag, .nsb.is-drag .nsb__nail { cursor: grabbing; }
+.nsb__label { position: absolute; right: 40px; top: 0; display: grid; justify-items: end; gap: 3px; padding: 7px 12px; background: var(--ivory); white-space: nowrap; pointer-events: none; opacity: 0; translate: 8px -50%; transition: opacity .45s var(--ease), translate .45s var(--ease); }
 .nsb:hover .nsb__label, .nsb.is-drag .nsb__label { opacity: 1; translate: 0 -50%; }
 .nsb__sec { font: italic 300 17px/1.1 var(--serif); color: var(--wine); }
 .nsb__fin { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--mauve); }

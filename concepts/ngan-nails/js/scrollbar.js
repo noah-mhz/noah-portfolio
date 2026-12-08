@@ -1,7 +1,8 @@
-/* NGÂN NAILS — the nail scrollbar (desktop with a mouse).
-   A drawn almond nail travels down a hairline rail with a tick for each section. Its manicure changes
-   with the section you're in, using the lookbook's own finishes. Drag the nail or the rail to scroll;
-   click a tick to jump. The native bar hides only once this is running; phones keep their own. */
+/* NGÂN NAILS — swatch rail scrollbar (desktop with a mouse).
+   One hand-drawn nail per section sits on a hairline rail, each wearing a lookbook finish. The nail for
+   the section you're in grows to full size; a fill along the rail shows how far you are towards the next.
+   Click a nail to jump to its section, or drag along the rail to scroll. The native bar hides only once
+   this is running; phones and tablets keep their own. */
 (() => {
   const NG = window.NG || {};
   const lenis = NG.lenis;
@@ -15,129 +16,159 @@
     ['gallery', 'The Lookbook', 'Chrome accent', 'chrome'],
     ['sanctuary', 'A Sanctuary', 'Hand-painted botanical', 'botanical'],
     ['book', 'Book', 'Burgundy and gold', 'wine'],
-    ['contact', 'Contact', 'Burgundy half moon', 'moon'],
+    ['contact', 'Contact', 'Gold half moon', 'moon'],
   ];
 
   // Almond nail, tip up, 24 × 54 units
   const NAIL = 'M12 0C19.2 0 24 8.6 24 20.5V47c0 3.9-3.1 7-7 7H7c-3.9 0-7-3.1-7-7V20.5C0 8.6 4.8 0 12 0Z';
-  const svg = `<svg viewBox="-3 -3 30 60" aria-hidden="true">
-  <defs>
-   <clipPath id="sbn-clip"><path d="${NAIL}"/></clipPath>
-   <linearGradient id="sbn-side" x1="0" x2="1"><stop offset="0" stop-color="#2a0a17" stop-opacity=".28"/><stop offset=".22" stop-color="#2a0a17" stop-opacity="0"/><stop offset=".78" stop-color="#2a0a17" stop-opacity="0"/><stop offset="1" stop-color="#2a0a17" stop-opacity=".32"/></linearGradient>
-   <linearGradient id="sbn-base" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a0a17" stop-opacity=".16"/></linearGradient>
-   <linearGradient id="sbn-pearl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E6EC"/><stop offset=".35" stop-color="#EAD9F0"/><stop offset=".6" stop-color="#F6E3D9"/><stop offset="1" stop-color="#E9D4DE"/></linearGradient>
-   <radialGradient id="sbn-aura" cx=".5" cy=".55" r=".62"><stop offset="0" stop-color="#C9607A"/><stop offset=".45" stop-color="#DE9AA9"/><stop offset="1" stop-color="#F0D5CF"/></radialGradient>
-   <linearGradient id="sbn-chrome" x1="0" x2="1"><stop offset="0" stop-color="#8E8A92"/><stop offset=".3" stop-color="#F4F2F6"/><stop offset=".55" stop-color="#A9A4AE"/><stop offset=".8" stop-color="#EDEAF0"/><stop offset="1" stop-color="#7F7A84"/></linearGradient>
-   <linearGradient id="sbn-gold" x1="0" x2="1"><stop offset="0" stop-color="#B58B4C"/><stop offset=".5" stop-color="#EBD39A"/><stop offset="1" stop-color="#A97B3E"/></linearGradient>
-  </defs>
-  <path d="${NAIL}" fill="none" stroke="#461428" stroke-opacity=".22" stroke-width="2.2" transform="translate(0 .6)"/>
-  <g clip-path="url(#sbn-clip)">
-   <g class="sbn" data-d="nude"><rect width="24" height="54" fill="#DDB3A4"/></g>
-   <g class="sbn" data-d="french"><rect width="24" height="54" fill="#EFD3C9"/><path d="M-1 17C5 10.5 19 10.5 25 17V-1H-1Z" fill="#FBF7F3"/></g>
-   <g class="sbn" data-d="pearl"><rect width="24" height="54" fill="url(#sbn-pearl)"/><circle cx="7" cy="16" r=".6" fill="#fff" opacity=".9"/><circle cx="15" cy="23" r=".5" fill="#fff" opacity=".8"/><circle cx="10" cy="33" r=".55" fill="#fff" opacity=".85"/><circle cx="17" cy="40" r=".45" fill="#fff" opacity=".8"/><circle cx="6" cy="44" r=".5" fill="#fff" opacity=".7"/></g>
-   <g class="sbn" data-d="aura"><rect width="24" height="54" fill="url(#sbn-aura)"/></g>
-   <g class="sbn" data-d="chrome"><rect width="24" height="54" fill="#E7C7BC"/><path d="M-1 15C5 8.5 19 8.5 25 15V-1H-1Z" fill="url(#sbn-chrome)"/><path d="M-1 15C5 8.5 19 8.5 25 15" fill="none" stroke="#fff" stroke-width=".7" opacity=".8"/></g>
-   <g class="sbn" data-d="botanical"><rect width="24" height="54" fill="#E9C3C6"/>
-    <path d="M7 41c3-6 6-12 10-19" stroke="#7E8B6E" stroke-width=".8" fill="none" stroke-linecap="round"/>
-    <path d="M10.6 33.2c-2.4-.3-3.6-1.9-3.4-3.6 2 .2 3.4 1.6 3.4 3.6Z" fill="#8E9A7E"/><path d="M13 29c2.3-.9 3.8 0 4.1 1.6-2 .6-3.4.1-4.1-1.6Z" fill="#8E9A7E"/>
-    <g transform="translate(16.6 20.4)" fill="#FBF6F2"><circle cx="0" cy="-2" r="1.5"/><circle cx="1.9" cy="-.6" r="1.5"/><circle cx="1.2" cy="1.6" r="1.5"/><circle cx="-1.2" cy="1.6" r="1.5"/><circle cx="-1.9" cy="-.6" r="1.5"/><circle r=".9" fill="#D9A646"/></g>
-    <g transform="translate(6.4 44.5) scale(.6)" fill="#FBF6F2"><circle cx="0" cy="-2" r="1.5"/><circle cx="1.9" cy="-.6" r="1.5"/><circle cx="1.2" cy="1.6" r="1.5"/><circle cx="-1.2" cy="1.6" r="1.5"/><circle cx="-1.9" cy="-.6" r="1.5"/><circle r=".9" fill="#D9A646"/></g></g>
-   <g class="sbn" data-d="wine"><rect width="24" height="54" fill="#5A1832"/><circle cx="12" cy="44.5" r="1.6" fill="url(#sbn-gold)"/></g>
-   <g class="sbn" data-d="moon"><rect width="24" height="54" fill="#4A1529"/><path d="M3.2 54C3.2 46 7 41.2 12 41.2S20.8 46 20.8 54Z" fill="url(#sbn-gold)"/><path d="M3.2 54C3.2 46 7 41.2 12 41.2S20.8 46 20.8 54" fill="none" stroke="#F3E2B8" stroke-width=".5" opacity=".7"/></g>
-   <rect width="24" height="54" fill="url(#sbn-base)"/>
-   <rect width="24" height="54" fill="url(#sbn-side)"/>
-   <path d="M5.2 37C4.4 27 5 16.5 8.6 8.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
-   <path d="M5.4 41.5v-1.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-   <ellipse cx="16.8" cy="12" rx="1.1" ry="2.2" fill="#fff" opacity=".35" transform="rotate(22 16.8 12)"/>
-   <path d="M2 53.2c2.6-2.4 5.9-3.4 10-3.4s7.4 1 10 3.4" fill="none" stroke="#2a0a17" stroke-opacity=".18" stroke-width="1.1"/>
-  </g>
-  <path d="${NAIL}" fill="none" stroke="#F5EAE3" stroke-opacity=".7" stroke-width=".8"/>
- </svg>`;
+  const TIP = 'M-1 17C5 10.5 19 10.5 25 17V-1H-1Z';
+  const flower = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><g fill="#FBF6F2"><ellipse cx="0" cy="-2.1" rx="1.2" ry="1.7"/><ellipse cx="0" cy="-2.1" rx="1.2" ry="1.7" transform="rotate(72)"/><ellipse cx="0" cy="-2.1" rx="1.2" ry="1.7" transform="rotate(144)"/><ellipse cx="0" cy="-2.1" rx="1.2" ry="1.7" transform="rotate(216)"/><ellipse cx="0" cy="-2.1" rx="1.2" ry="1.7" transform="rotate(288)"/></g><circle r=".85" fill="#D9A646"/><circle cx="-.25" cy="-.25" r=".3" fill="#F5E2A8"/></g>`;
+  const gem = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><circle r="1.5" fill="#fff"/><circle r="1.5" fill="none" stroke="#C9C2CC" stroke-width=".4"/><path d="M0-3V3M-3 0H3" stroke="#fff" stroke-width=".35" opacity=".9"/><circle cx="-.5" cy="-.5" r=".45" fill="#fff"/></g>`;
+
+  const DESIGNS = {
+    nude: () => `<rect width="24" height="54" fill="#D9AE9F"/>
+      <path d="M4.5 54C4.5 47.8 7.8 44.2 12 44.2S19.5 47.8 19.5 54Z" fill="#F1D9CF" opacity=".75"/>`,
+    french: (u) => `<rect width="24" height="54" fill="#EFD3C9"/><path d="${TIP}" fill="#FBF7F3"/>
+      <path d="M-1 17C5 10.5 19 10.5 25 17" fill="none" stroke="url(#g-gold-${u})" stroke-width=".55"/>`,
+    pearl: (u) => `<rect width="24" height="54" fill="url(#g-pearl-${u})"/>
+      <path d="M-2 30C6 25 16 33 26 26V36C16 42 6 34-2 40Z" fill="#fff" opacity=".22"/>
+      ${[[6, 14, .6], [15, 20, .45], [9, 27, .5], [18, 31, .4], [12, 37, .55], [5, 42, .45], [17, 45, .5], [11, 9, .4]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".9"/>`).join('')}`,
+    aura: (u) => `<rect width="24" height="54" fill="url(#g-aura-${u})"/>${gem(12, 45.5, .85)}`,
+    chrome: (u) => `<rect width="24" height="54" fill="#E7C7BC"/><path d="${TIP}" fill="url(#g-chrome-${u})"/>
+      <path d="M-1 17C5 10.5 19 10.5 25 17" fill="none" stroke="#fff" stroke-width=".7" opacity=".85"/>
+      <circle cx="12" cy="45" r="1.3" fill="url(#g-chrome-${u})"/><circle cx="11.6" cy="44.6" r=".4" fill="#fff"/>`,
+    botanical: () => `<rect width="24" height="54" fill="#E9C3C6"/>
+      <path d="M6.5 46c3-6.5 6.4-13.6 10.6-21.4" stroke="#7E8B6E" stroke-width=".8" fill="none" stroke-linecap="round"/>
+      <path d="M10.6 37.4c-2.6-.2-3.9-2-3.6-3.9 2.2.2 3.6 1.7 3.6 3.9Z" fill="#8E9A7E"/><path d="M13.3 32.4c2.5-1 4.1 0 4.4 1.8-2.2.6-3.7.1-4.4-1.8Z" fill="#8E9A7E"/><path d="M9 41.4c-2 .6-3.3-.2-3.6-1.6 1.8-.5 3 .1 3.6 1.6Z" fill="#9AA68A"/>
+      ${flower(17, 21.6, 1)}${flower(6, 47.5, .62)}<circle cx="19.5" cy="31" r=".5" fill="#FBF6F2"/><circle cx="4.5" cy="28" r=".4" fill="#FBF6F2"/>`,
+    wine: (u) => `<rect width="24" height="54" fill="#5A1832"/>
+      <path d="M15.5 6V40" stroke="url(#g-gold-${u})" stroke-width=".55" stroke-linecap="round"/>
+      <circle cx="15.5" cy="44" r="1.5" fill="url(#g-gold-${u})"/><circle cx="15.1" cy="43.6" r=".45" fill="#F8EAC4"/>`,
+    moon: (u) => `<rect width="24" height="54" fill="#4A1529"/>
+      <path d="M3.2 54C3.2 46 7 41.2 12 41.2S20.8 46 20.8 54Z" fill="url(#g-gold-${u})"/>
+      <path d="M3.2 54C3.2 46 7 41.2 12 41.2S20.8 46 20.8 54" fill="none" stroke="#F3E2B8" stroke-width=".5" opacity=".8"/>
+      <circle cx="12" cy="36.6" r=".7" fill="url(#g-gold-${u})"/><circle cx="9" cy="37.6" r=".45" fill="url(#g-gold-${u})"/><circle cx="15" cy="37.6" r=".45" fill="url(#g-gold-${u})"/>`,
+  };
+
+  const nailSvg = (design, u) => `<svg viewBox="-3 -3 30 60" aria-hidden="true">
+   <defs>
+    <clipPath id="c-${u}"><path d="${NAIL}"/></clipPath>
+    <linearGradient id="g-side-${u}" x1="0" x2="1"><stop offset="0" stop-color="#2a0a17" stop-opacity=".28"/><stop offset=".22" stop-color="#2a0a17" stop-opacity="0"/><stop offset=".78" stop-color="#2a0a17" stop-opacity="0"/><stop offset="1" stop-color="#2a0a17" stop-opacity=".32"/></linearGradient>
+    <linearGradient id="g-base-${u}" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a0a17" stop-opacity=".16"/></linearGradient>
+    <linearGradient id="g-pearl-${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E6EC"/><stop offset=".35" stop-color="#E7D6F0"/><stop offset=".6" stop-color="#F6E3D9"/><stop offset="1" stop-color="#E9D4DE"/></linearGradient>
+    <radialGradient id="g-aura-${u}" cx=".5" cy=".55" r=".62"><stop offset="0" stop-color="#C9607A"/><stop offset=".45" stop-color="#DE9AA9"/><stop offset="1" stop-color="#F0D5CF"/></radialGradient>
+    <linearGradient id="g-chrome-${u}" x1="0" x2="1"><stop offset="0" stop-color="#8E8A92"/><stop offset=".3" stop-color="#F4F2F6"/><stop offset=".55" stop-color="#A9A4AE"/><stop offset=".8" stop-color="#EDEAF0"/><stop offset="1" stop-color="#7F7A84"/></linearGradient>
+    <linearGradient id="g-gold-${u}" x1="0" x2="1"><stop offset="0" stop-color="#B58B4C"/><stop offset=".5" stop-color="#EBD39A"/><stop offset="1" stop-color="#A97B3E"/></linearGradient>
+   </defs>
+   <path d="${NAIL}" fill="none" stroke="#461428" stroke-opacity=".22" stroke-width="2.2" transform="translate(0 .6)"/>
+   <g clip-path="url(#c-${u})">
+    ${DESIGNS[design](u)}
+    <rect width="24" height="54" fill="url(#g-base-${u})"/>
+    <rect width="24" height="54" fill="url(#g-side-${u})"/>
+    <path d="M5.2 37C4.4 27 5 16.5 8.6 8.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+    <path d="M5.4 41.5v-1.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+    <ellipse cx="16.8" cy="12" rx="1.1" ry="2.2" fill="#fff" opacity=".35" transform="rotate(22 16.8 12)"/>
+    <path d="M2 53.2c2.6-2.4 5.9-3.4 10-3.4s7.4 1 10 3.4" fill="none" stroke="#2a0a17" stroke-opacity=".18" stroke-width="1.1"/>
+   </g>
+   <path d="${NAIL}" fill="none" stroke="#F5EAE3" stroke-opacity=".7" stroke-width=".8"/>
+  </svg>`;
 
   const rail = document.createElement('div');
   rail.className = 'nsb';
   rail.setAttribute('aria-hidden', 'true');
-  rail.innerHTML = `<span class="nsb__line"></span>${SECTIONS.map(() => '<span class="nsb__tick"></span>').join('')}
-   <span class="nsb__nail">${svg}</span><span class="nsb__label"><span class="nsb__sec"></span><span class="nsb__fin"></span></span>`;
+  rail.innerHTML = `<span class="nsb__line"><span class="nsb__fill"></span></span>
+   ${SECTIONS.map(([, , , d], i) => `<span class="nsb__nail" data-i="${i}">${nailSvg(d, `n${i}`)}</span>`).join('')}
+   <span class="nsb__label"><span class="nsb__sec"></span><span class="nsb__fin"></span></span>`;
   document.body.append(rail);
   document.documentElement.classList.add('nsb-on');
 
-  const nail = rail.querySelector('.nsb__nail');
+  const nails = [...rail.querySelectorAll('.nsb__nail')];
+  const fill = rail.querySelector('.nsb__fill');
   const label = rail.querySelector('.nsb__label');
-  const ticks = [...rail.querySelectorAll('.nsb__tick')];
-  const designs = Object.fromEntries([...rail.querySelectorAll('.sbn')].map((g) => [g.dataset.d, g]));
+  const last = SECTIONS.length - 1;
 
   const scrollTop = () => (lenis ? lenis.scroll : scrollY);
   const goTo = (y, immediate) => (lenis ? lenis.scrollTo(y, { immediate }) : scrollTo({ top: y, behavior: immediate ? 'auto' : 'smooth' }));
 
-  let max = 1;
-  let travel = 1;
+  // Section start positions (measured on refresh, never per frame), plus the end of the page
   let marks = [];
-  let nailH = 0;
   const measure = () => {
-    max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    nailH = nail.offsetHeight;
-    travel = rail.clientHeight - nailH;
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     const nav = (document.querySelector('.nav') || {}).offsetHeight || 0;
     marks = SECTIONS.map(([id]) => {
       const el = id === 'top' ? null : document.getElementById(id);
-      const y = el ? Math.min(max, Math.max(0, el.getBoundingClientRect().top + scrollTop() - nav)) : 0;
-      return y;
+      return el ? Math.min(max, Math.max(0, el.getBoundingClientRect().top + scrollTop() - nav)) : 0;
     });
-    ticks.forEach((t, i) => { t.style.transform = `translateY(${((marks[i] / max) * travel + nailH / 2).toFixed(1)}px)`; });
+    marks.push(max);
+  };
+  nails.forEach((n, i) => { n.style.top = `${(i / last) * 100}%`; });
+
+  // Scroll position ↔ position along the evenly spaced nails
+  const toIndex = (y) => {
+    for (let i = 0; i < last; i++) if (y < marks[i + 1]) return i + Math.max(0, (y - marks[i]) / Math.max(1, marks[i + 1] - marks[i]));
+    return last;
+  };
+  const fromIndex = (f) => {
+    const i = Math.max(0, Math.min(last - 1, Math.floor(f)));
+    return marks[i] + (marks[i + 1] - marks[i]) * Math.min(1, f - i);
   };
 
   let here = -1;
-  let tilt = 0;
-  const show = (i) => {
-    here = i;
-    Object.values(designs).forEach((g) => g.classList.toggle('is-on', g.dataset.d === SECTIONS[i][3]));
-    ticks.forEach((t, k) => t.classList.toggle('is-here', k === i));
+  let hover = -1;
+  const showLabel = (i) => {
     label.querySelector('.nsb__sec').textContent = SECTIONS[i][1];
     label.querySelector('.nsb__fin').textContent = SECTIONS[i][2];
-    nail.classList.remove('is-swap');
-    void nail.offsetWidth; // restart the little swap motion
-    nail.classList.add('is-swap');
+    label.style.top = `${(i / last) * 100}%`;
   };
-
   const frame = () => {
-    const y = scrollTop();
-    const p = Math.min(1, Math.max(0, y / max));
-    let i = 0;
-    marks.forEach((m, k) => { if (y >= m - 4) i = k; });
-    if (i !== here) show(i);
-    const v = lenis && !NG.reduced ? lenis.velocity : 0;
-    tilt += (Math.max(-9, Math.min(9, v * 0.35)) - tilt) * 0.18;
-    const top = p * travel;
-    nail.style.transform = `translateY(${top.toFixed(1)}px) rotate(${tilt.toFixed(2)}deg)`;
-    label.style.transform = `translateY(${(top + nailH / 2).toFixed(1)}px)`;
+    const f = toIndex(scrollTop() + 4);
+    fill.style.transform = `scaleY(${(f / last).toFixed(4)})`;
+    const i = Math.min(last, Math.floor(f));
+    if (i !== here) {
+      here = i;
+      nails.forEach((n, k) => n.classList.toggle('is-here', k === i));
+      if (hover < 0) showLabel(i);
+    }
   };
 
-  // Drag the nail (or press anywhere on the rail) to scroll; ticks jump to their section
-  let drag = null;
-  const toScroll = (clientY) => {
+  nails.forEach((n, i) => {
+    n.addEventListener('pointerenter', () => { hover = i; showLabel(i); });
+    n.addEventListener('pointerleave', () => { hover = -1; showLabel(here); });
+  });
+
+  // Click a nail to jump to its section; press and drag along the rail to scroll
+  let dragging = false;
+  let moved = false;
+  const fromPointer = (e) => {
     const r = rail.getBoundingClientRect();
-    const t = Math.min(1, Math.max(0, (clientY - r.top - drag) / travel));
-    goTo(t * max, true);
+    goTo(fromIndex(Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)) * last), true);
   };
   rail.addEventListener('pointerdown', (e) => {
-    const tick = ticks.indexOf(e.target);
-    if (tick > -1) { goTo(marks[tick]); return; }
-    const nr = nail.getBoundingClientRect();
-    drag = e.target.closest('.nsb__nail') ? e.clientY - nr.top : nailH / 2;
-    rail.classList.add('is-drag');
+    dragging = true;
+    moved = false;
     rail.setPointerCapture(e.pointerId);
-    toScroll(e.clientY);
   });
-  rail.addEventListener('pointermove', (e) => { if (drag !== null) toScroll(e.clientY); });
-  const end = () => { drag = null; rail.classList.remove('is-drag'); };
-  rail.addEventListener('pointerup', end);
-  rail.addEventListener('pointercancel', end);
+  rail.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    if (!moved) { moved = true; rail.classList.add('is-drag'); }
+    fromPointer(e);
+  });
+  rail.addEventListener('pointerup', (e) => {
+    if (dragging && !moved) {
+      const n = document.elementFromPoint(e.clientX, e.clientY);
+      const hit = n && n.closest('.nsb__nail');
+      if (hit) goTo(marks[Number(hit.dataset.i)]);
+      else fromPointer(e);
+    }
+    dragging = false;
+    rail.classList.remove('is-drag');
+  });
+  rail.addEventListener('pointercancel', () => { dragging = false; rail.classList.remove('is-drag'); });
 
   measure();
-  show(0);
-  if (window.gsap) gsap.ticker.add(frame); else { const loop = () => { frame(); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
-  if (window.ScrollTrigger) ScrollTrigger.addEventListener('refresh', measure);
-  addEventListener('resize', measure);
-  document.fonts.ready.then(measure);
+  frame();
+  if (lenis) lenis.on('scroll', frame); else addEventListener('scroll', frame, { passive: true });
+  if (window.ScrollTrigger) ScrollTrigger.addEventListener('refresh', () => { measure(); frame(); });
+  addEventListener('resize', () => { measure(); frame(); });
+  document.fonts.ready.then(() => { measure(); frame(); });
 })();
