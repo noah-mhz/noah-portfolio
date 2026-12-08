@@ -1,5 +1,5 @@
 /* NGÂN NAILS — page motion: headline and wordmark fit, service name roll, hero intro,
-   menu photo preview, scroll-read paragraph, scroll reveals. */
+   menu photo preview, scroll-read paragraph, photo parallax, scroll reveals. */
 (() => {
   const NG = window.NG || {};
   const root = document.documentElement;
@@ -124,5 +124,13 @@
   gsap.fromTo('.ritual__steps', { '--draw': 0 }, { '--draw': 1, ease: 'none', scrollTrigger: { trigger: '.ritual__steps', start: 'top 85%', end: 'top 35%', scrub: 0.6 } });
   gsap.from('.step', { autoAlpha: 0, y: 40, duration: 1.3, ease: S, stagger: 0.14, scrollTrigger: { trigger: '.ritual__steps', start: 'top 80%', once: true } });
   gsap.from('.svc', { autoAlpha: 0, y: 24, duration: 1.1, ease: S, stagger: 0.08, scrollTrigger: { trigger: '.menu__list', start: 'top 85%', once: true } });
+  // Photos drift slowly inside their frames (the pinned Sanctuary scene on desktop moves on its own)
+  const pinnedSanct = matchMedia('(min-width: 1025px)').matches;
+  gsap.utils.toArray('.craft .ph > img, .ritual .ph > img, .gallery .ph > img, .sanct .ph > img').forEach((img) => {
+    if (pinnedSanct && img.closest('.sanct')) return;
+    img.classList.add('px');
+    gsap.fromTo(img, { '--py': '-6%' }, { '--py': '6%', ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
   gsap.to('.sanct__hand', { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '.sanct', start: 'top bottom', end: 'bottom top', scrub: true } });
 })();
