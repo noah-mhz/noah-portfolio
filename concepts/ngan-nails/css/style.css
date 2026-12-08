@@ -290,8 +290,9 @@ body::after {
     height: auto; min-height: 0;
   }
   .hero__vn { left: 4cqw; top: 2.4cqw; }
-  .hero__side { display: none; }
-  .hero__detail { left: 4cqw; top: 38cqw; width: 28cqw; height: 34cqw; }
+  /* Phones and tablets show the two salon photos: the side photo takes the small slot */
+  .hero__detail { display: none; }
+  .hero__side { left: 4cqw; top: 38cqw; width: 28cqw; height: 34cqw; }
   .hero__intro { position: relative; left: 0; top: 0; width: auto; display: grid; grid-template-columns: 1.2fr 1fr; align-items: end; gap: 24px 40px; margin-top: 90cqw; padding: 0 4cqw 56px; }
   .hero__cta { margin: 0; }
   .hero__scroll { display: none; }
@@ -318,7 +319,7 @@ body::after {
   }
   .hero__title, .hero__echo { white-space: normal; line-height: .82; }
   .hero__vn { top: 4cqw; right: 4cqw; letter-spacing: .2em; font-size: 11px; }
-  .hero__detail { left: 4cqw; top: 101cqw; width: 34cqw; height: 40cqw; z-index: 3; }
+  .hero__side { left: 4cqw; top: 101cqw; width: 34cqw; height: 40cqw; z-index: 3; }
   .hero__intro { display: block; margin-top: 149cqw; }
   .hero__cta { margin-top: 28px; }
   .hero__cta .btn { flex: 1 1 100%; }
