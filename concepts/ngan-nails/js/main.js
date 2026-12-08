@@ -1,4 +1,5 @@
-/* NGÂN NAILS — page motion: headline fit, hero intro, menu photo preview, scroll reveals. */
+/* NGÂN NAILS — page motion: headline and wordmark fit, service name roll, hero intro,
+   menu photo preview, scroll-read paragraph, scroll reveals. */
 (() => {
   const NG = window.NG || {};
   const root = document.documentElement;
@@ -15,8 +16,34 @@
     const tw = parseFloat(getComputedStyle(stage).getPropertyValue('--tw'));
     stage.style.setProperty('--fs', `${((fs * tw) / (line.getBoundingClientRect().width / cqw)).toFixed(3)}cqw`);
   };
-  document.fonts.ready.then(() => { fit(); if (window.ScrollTrigger) ScrollTrigger.refresh(); });
+  // Fit the footer wordmark edge to edge
+  const foot = document.querySelector('.foot');
+  const giant = document.querySelector('.foot__giant');
+  const giantText = giant.querySelector('span');
+  const fitGiant = () => {
+    giant.style.removeProperty('font-size');
+    const inner = foot.clientWidth - parseFloat(getComputedStyle(foot).paddingLeft) * 2;
+    const fs = parseFloat(getComputedStyle(giant).fontSize);
+    giant.style.fontSize = `${((fs * inner) / giantText.offsetWidth).toFixed(2)}px`;
+  };
+  document.fonts.ready.then(() => { fit(); fitGiant(); if (window.ScrollTrigger) ScrollTrigger.refresh(); });
   oneLine.addEventListener('change', fit);
+  addEventListener('resize', () => { clearTimeout(fitGiant.t); fitGiant.t = setTimeout(fitGiant, 150); });
+
+  // Split text into spans. Graphemes keep Vietnamese letters and their marks together.
+  const seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter('vi', { granularity: 'grapheme' }) : null;
+  const chars = (str) => (seg ? [...seg.segment(str)].map((s) => s.segment) : [...str]);
+  const splitChars = (el, cls = 'c', start = 0) => {
+    let i = start;
+    el.innerHTML = el.textContent.split(' ').map((word) => `<span class="wd">${chars(word).map((ch) => `<span class="${cls}" style="--i:${i++}">${ch}</span>`).join('')}</span>`).join(' ');
+    return i;
+  };
+
+  // Service names: Vietnamese rolls to English on hover, letter by letter
+  document.querySelectorAll('.roll').forEach((roll) => {
+    roll.querySelectorAll(':scope > span').forEach((part) => splitChars(part));
+    roll.classList.add('is-split');
+  });
 
   if (!NG.motion) { root.classList.remove('pre'); return; }
 
@@ -25,17 +52,23 @@
   /* ---------- Hero intro ---------- */
   if (root.classList.contains('pre')) {
     const lines = gsap.utils.toArray('.hero__line');
+    lines.forEach((l) => splitChars(l, 'ch'));
+    const letters = lines.map((l) => l.querySelectorAll('.ch'));
     const main = document.querySelector('.hero__main');
     const rest = gsap.utils.toArray('.hero__vn, .hero__intro, .hero__scroll');
     gsap.set(main, { clipPath: 'inset(0% 100% 0% 0%)' });
     gsap.set(main.querySelector('img'), { scale: 1.25, xPercent: -6 });
-    gsap.set(lines, { clipPath: 'inset(0% 0% 100% 0%)', yPercent: 18 });
+    gsap.set(lines, { clipPath: 'inset(-25% -4% 0% -4%)' });
+    letters.forEach((set) => gsap.set(set, { yPercent: 105 }));
     gsap.set('.hero__side, .hero__detail', { autoAlpha: 0, y: 40 });
     gsap.set(rest, { autoAlpha: 0, y: 18 });
     root.classList.remove('pre');
 
     gsap.timeline({ delay: 0.15 })
-      .to(lines, { clipPath: 'inset(0% 0% 0% 0%)', yPercent: 0, duration: 1.9, ease: 'expo.out' }, 0)
+      // Title and its ivory echo rise letter by letter, in step
+      .to(letters[0], { yPercent: 0, duration: 1.5, ease: 'expo.out', stagger: 0.045 }, 0)
+      .to(letters[1], { yPercent: 0, duration: 1.5, ease: 'expo.out', stagger: 0.045 }, 0)
+      .set(lines, { clearProps: 'clipPath' })
       .to(main, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.9, ease: 'expo.inOut' }, 0.5)
       .to(main.querySelector('img'), { scale: 1, xPercent: 0, duration: 2.6, ease: 'power2.out' }, 0.6)
       .to('.hero__side, .hero__detail', { autoAlpha: 1, y: 0, duration: 1.5, ease: S, stagger: 0.18 }, 1.2)
@@ -70,7 +103,18 @@
     gsap.from(ph, { clipPath: 'inset(0% 100% 0% 0%)', duration: 1.7, ease: 'expo.inOut', scrollTrigger: st });
     gsap.from(ph.querySelector('img'), { scale: 1.2, duration: 2.3, ease: 'power2.out', scrollTrigger: st });
   });
-  reveal('.kicker, .h2, .craft__vn, .craft__body, .menu__note, .gallery__note, .sanct__text, .book__en, .book__row');
+  // The philosophy reads in, word by word, at scroll pace
+  const body = document.querySelector('.craft__body');
+  body.innerHTML = body.textContent.trim().split(/\s+/).map((w) => `<span class="wd">${w}</span>`).join(' ');
+  gsap.fromTo(body.querySelectorAll('.wd'), { opacity: 0.16 }, {
+    opacity: 1, ease: 'none', stagger: 0.1,
+    scrollTrigger: { trigger: body, start: 'top 82%', end: 'bottom 52%', scrub: 0.6 },
+  });
+
+  // Footer wordmark settles to full size as you arrive
+  gsap.fromTo(giant, { scale: 0.88, yPercent: 8 }, { scale: 1, yPercent: 0, ease: 'none', scrollTrigger: { trigger: giant, start: 'top bottom', end: 'bottom bottom', scrub: 0.6 } });
+
+  reveal('.kicker, .h2, .craft__vn, .menu__note, .gallery__note, .sanct__text, .book__en, .book__row');
   gsap.utils.toArray('.sanct__title span, .book__title span').forEach((el) => {
     gsap.from(el, { yPercent: 60, autoAlpha: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
   });

@@ -152,37 +152,106 @@
     item.addEventListener('toggle', () => item.classList.toggle('is-open', item.open));
   });
 
-  /* ---------- Lookbook viewer ---------- */
+  /* ---------- Lookbook viewer: the photo grows from its place in the grid ---------- */
   const looks = [...document.querySelectorAll('[data-look]')];
   const dlg = document.querySelector('.viewer');
   if (looks.length && dlg && dlg.showModal) {
     const img = dlg.querySelector('img');
     const title = dlg.querySelector('.viewer__title');
     const count = dlg.querySelector('.viewer__count');
+    const flip = hasGsap && !reduced;
     let at = 0;
-    const show = (i) => {
+    let busy = false;
+
+    const show = (i, fade) => {
       at = (i + looks.length) % looks.length;
       const a = looks[at];
-      img.src = a.href;
-      img.alt = a.querySelector('img').alt;
+      const thumb = a.querySelector('img');
+      img.src = thumb.currentSrc || thumb.src;
+      const big = new Image();
+      big.onload = () => { if (looks[at] === a) img.src = a.href; };
+      big.src = a.href;
+      img.alt = thumb.alt;
       title.textContent = a.dataset.look;
       count.textContent = `${String(at + 1).padStart(2, '0')} / ${String(looks.length).padStart(2, '0')}`;
-      if (hasGsap && !reduced) gsap.fromTo(img, { opacity: 0, scale: 1.03 }, { opacity: 1, scale: 1, duration: 0.9, ease: 'power2.out' });
+      if (fade && flip) gsap.fromTo(img, { opacity: 0, scale: 1.03 }, { opacity: 1, scale: 1, duration: 0.9, ease: 'power2.out' });
     };
-    looks.forEach((a, i) => a.addEventListener('click', (e) => {
-      e.preventDefault();
-      show(i);
+
+    // Where the photo sits inside the viewer (object-fit: contain inside the padded box)
+    const fitted = (thumb) => {
+      const r = img.getBoundingClientRect();
+      const cs = getComputedStyle(img);
+      const box = {
+        left: r.left + parseFloat(cs.paddingLeft), top: r.top + parseFloat(cs.paddingTop),
+        width: r.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
+        height: r.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom),
+      };
+      const ratio = (thumb.naturalWidth || 4) / (thumb.naturalHeight || 5);
+      const width = Math.min(box.width, box.height * ratio);
+      const height = width / ratio;
+      return { left: box.left + (box.width - width) / 2, top: box.top + (box.height - height) / 2, width, height };
+    };
+    const ghost = (thumb, from) => {
+      const g = thumb.cloneNode();
+      g.removeAttribute('srcset');
+      g.src = thumb.currentSrc || thumb.src;
+      g.className = 'viewer__ghost';
+      Object.assign(g.style, { left: `${from.left}px`, top: `${from.top}px`, width: `${from.width}px`, height: `${from.height}px` });
+      dlg.append(g);
+      return g;
+    };
+    const rectOf = (el) => { const r = el.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; };
+    const visible = (r) => r.top + r.height > 0 && r.top < innerHeight;
+
+    const open = (i) => {
+      show(i, false);
       dlg.showModal();
       if (lenis) lenis.stop();
-    }));
+      if (!flip) return;
+      busy = true;
+      const thumb = looks[at].querySelector('img');
+      const g = ghost(thumb, rectOf(thumb.parentElement));
+      gsap.set(img, { opacity: 0 });
+      gsap.fromTo(dlg, { backgroundColor: 'rgba(36, 9, 20, 0)' }, { backgroundColor: 'rgba(36, 9, 20, .94)', duration: 0.9, ease: 'power2.out', clearProps: 'backgroundColor' });
+      gsap.fromTo(dlg.querySelector('.viewer__bar'), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.7, delay: 0.5, ease: 'power3.out' });
+      gsap.to(g, {
+        ...fitted(thumb), duration: 1.05, ease: 'expo.inOut',
+        onComplete: () => { gsap.set(img, { opacity: 1 }); g.remove(); busy = false; },
+      });
+    };
+
+    const close = () => {
+      if (!flip) { dlg.close(); return; }
+      if (busy) return;
+      busy = true;
+      const thumb = looks[at].querySelector('img');
+      const target = rectOf(thumb.parentElement);
+      const onScreen = visible(target);
+      const g = ghost(thumb, fitted(thumb));
+      gsap.set(img, { opacity: 0 });
+      gsap.to(dlg.querySelector('.viewer__bar'), { opacity: 0, duration: 0.3 });
+      gsap.to(dlg, { backgroundColor: 'rgba(36, 9, 20, 0)', duration: 0.8, ease: 'power2.inOut' });
+      gsap.to(g, {
+        ...(onScreen ? target : { opacity: 0 }), duration: 0.9, ease: 'expo.inOut',
+        onComplete: () => {
+          dlg.close();
+          g.remove();
+          gsap.set([dlg, img, dlg.querySelector('.viewer__bar')], { clearProps: 'all' });
+          busy = false;
+        },
+      });
+    };
+
+    looks.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); open(i); }));
     dlg.addEventListener('close', () => { if (lenis) lenis.start(); });
-    dlg.querySelector('[data-prev]').addEventListener('click', () => show(at - 1));
-    dlg.querySelector('[data-next]').addEventListener('click', () => show(at + 1));
-    dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
-    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+    dlg.querySelector('[data-prev]').addEventListener('click', () => show(at - 1, true));
+    dlg.querySelector('[data-next]').addEventListener('click', () => show(at + 1, true));
+    dlg.querySelector('[data-close]').addEventListener('click', close);
+    dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target === img) close(); });
     dlg.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') show(at - 1);
-      if (e.key === 'ArrowRight') show(at + 1);
+      if (e.key === 'ArrowLeft') show(at - 1, true);
+      if (e.key === 'ArrowRight') show(at + 1, true);
     });
   }
 

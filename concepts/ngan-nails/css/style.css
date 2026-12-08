@@ -97,13 +97,29 @@ body { font: 300 16px/1.65 var(--sans); }
 .menu__note { font-size: 12px; letter-spacing: .08em; color: var(--mauve); }
 .svc { border-top: 1px solid var(--wine); }
 .svc:last-child { border-bottom: 1px solid var(--wine); }
-.svc summary { position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 100px 110px 44px; align-items: center; gap: 20px; padding: 22px 0; isolation: isolate; }
+.svc summary { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 100px 110px 44px; align-items: center; gap: 20px; padding: 22px 0; isolation: isolate; }
 .svc summary::before { content: ''; position: absolute; inset: 0 calc(var(--pad) * -1); z-index: -1; background: var(--wine); transform: scaleY(0); transform-origin: bottom; transition: transform .7s var(--ease); }
 .svc summary:hover::before { transform: scaleY(1); }
 .svc summary > * { transition: color .5s var(--ease); }
 .svc summary:hover > * { color: var(--ivory); }
-.svc__name { font: 300 clamp(32px, 3.6vw, 60px)/1 var(--serif); font-stretch: 62.5%; text-transform: uppercase; }
-.svc__vi { font-size: 14px; color: var(--mauve); }
+.svc__name { font: 300 clamp(32px, 3.6vw, 60px)/1.2 var(--serif); font-stretch: 62.5%; text-transform: uppercase; }
+/* Vietnamese name first; the English rolls in on hover, letter by letter */
+.roll { position: relative; display: inline-grid; overflow: hidden; padding-top: .14em; vertical-align: top; }
+.roll > span { grid-area: 1 / 1; white-space: nowrap; }
+.roll .c { display: inline-block; transition: transform .7s var(--ease); transition-delay: calc(var(--i) * 16ms); }
+.roll__a .c { transform: translateY(0); }
+.roll__b .c { transform: translateY(115%); }
+.roll:not(.is-split) > span { transition: transform .8s var(--ease); }
+.roll:not(.is-split) .roll__b { transform: translateY(115%); }
+@media (hover: hover) {
+  .svc summary:hover .roll__a .c, .svc summary:hover .roll:not(.is-split) .roll__a { transform: translateY(-115%); }
+  .svc summary:hover .roll__b .c, .svc summary:hover .roll:not(.is-split) .roll__b { transform: translateY(0); }
+}
+@media (hover: none) {
+  .roll { display: grid; overflow: visible; }
+  .roll > span { grid-area: auto; }
+  .roll__b, .roll:not(.is-split) .roll__b, .roll__b .c { transform: none; font: 300 14px/1.4 var(--sans); text-transform: none; color: var(--mauve); }
+}
 .svc__time, .svc__price { font-size: 15px; white-space: nowrap; }
 .svc__price small { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
 .svc__icon { position: relative; justify-self: end; width: 44px; height: 44px; }
@@ -161,13 +177,25 @@ body { font: 300 16px/1.65 var(--sans); }
 
 /* ---------- Footer ---------- */
 .foot { padding: clamp(72px, 8vw, 120px) var(--pad) 32px; }
-.foot__in { display: grid; grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr)); gap: 32px; font-size: 14px; }
-.foot__mark { font: 400 clamp(40px, 5vw, 80px)/.9 var(--serif); font-stretch: 62.5%; letter-spacing: .06em; }
-.foot__mark span { font-weight: 300; color: var(--mauve); }
+.foot { container-type: inline-size; overflow: hidden; }
+.foot__in { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; font-size: 14px; }
+.foot__giant { margin: clamp(56px, 7vw, 112px) 0 0; font: 300 24.4cqw/.8 var(--serif); font-stretch: 62.5%; letter-spacing: -.01em; white-space: nowrap; text-align: center; padding-top: .12em; transform-origin: 50% 100%; }
+.foot__giant span { display: inline-block; }
 .foot__col h3 { margin: 0 0 14px; font-size: 11px; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; color: var(--mauve); }
 .foot__col a { display: block; width: fit-content; padding: 3px 0; text-decoration: none; }
 .foot__col a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.foot__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--wine); font-size: 12px; }
+.foot__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--wine); font-size: 12px; }
+
+/* ---------- Film grain (static, generated once) ---------- */
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: .07;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .27 0 0 0 0 .08 0 0 0 0 .16 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Split text (added by main.js when motion is on) ---------- */
+.hero__line .wd { display: inline-block; white-space: nowrap; }
+.hero__line .ch { display: inline-block; }
+.craft__body .wd { display: inline; }
 
 /* ---------- Motion start states (only while the intro is pending) ---------- */
 .pre .hero__line, .pre .hero__main, .pre .hero__side, .pre .hero__detail, .pre .hero__intro, .pre .hero__vn, .pre .hero__scroll { visibility: hidden; }
@@ -210,11 +238,8 @@ body { font: 300 16px/1.65 var(--sans); }
   .craft__text { grid-column: 7 / 13; }
   .craft__facts { grid-template-columns: 1fr; gap: 16px; }
   .svc summary { grid-template-columns: minmax(0, 1fr) 90px 100px 44px; }
-  .svc__vi { display: none; }
   .book__row { grid-template-columns: 1fr 1fr; }
   .book__row .btn { grid-column: 1 / -1; justify-self: stretch; }
-  .foot__in { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .foot__mark { grid-column: 1 / -1; }
 }
 
 /* ---------- Mobile ---------- */

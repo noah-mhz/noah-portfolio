@@ -54,3 +54,4 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.viewer__ghost { position: fixed; z-index: 2; object-fit: cover; pointer-events: none; }
