@@ -1,0 +1,19 @@
+/* S1 · Before / after spotlight on the main hero photograph */
+.ba { position: absolute; inset: 0; z-index: 1; pointer-events: none; clip-path: circle(0 at 50% 50%); }
+.ba img { width: 100%; height: 100%; object-fit: cover; }
+/* Demo only: until the salon's matched "before" shot exists, the same photo is shown bare and colourless */
+.ba--demo img { filter: grayscale(1) contrast(.92) brightness(1.08); }
+.hero__echo { z-index: 2; }
+.ba__tag {
+  position: absolute; left: 0; top: 0; z-index: 3; padding: 6px 10px; background: var(--ivory); color: var(--wine);
+  font-size: 10px; letter-spacing: .2em; text-transform: uppercase; pointer-events: none; opacity: 0; white-space: nowrap;
+}
+.ba__hint { position: absolute; right: 14px; bottom: 14px; z-index: 3; color: var(--ivory); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; pointer-events: none; transition: opacity .6s var(--ease); }
+.hero__main.is-on .ba__hint { opacity: 0; }
+.hero__main { cursor: none; }
+
+/* Touch: a split you drag sideways */
+.ba--split { clip-path: inset(0 50% 0 0); }
+.ba__handle { position: absolute; top: 0; bottom: 0; left: 50%; z-index: 3; width: 44px; margin-left: -22px; touch-action: pan-y; cursor: ew-resize; }
+.ba__handle::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--ivory); }
+.ba__handle::after { content: '‹ ›'; position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: var(--ivory); color: var(--wine); font-size: 14px; letter-spacing: .1em; }
