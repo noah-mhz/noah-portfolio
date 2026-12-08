@@ -271,16 +271,16 @@ body::after {
   .menu-open .nav__menu i::before { transform: rotate(-90deg); }
 
   .hero__rules i:nth-child(2), .hero__rules i:nth-child(3) { display: none; }
-  .hero__rules i:nth-child(1) { top: 5.4%; }
+  .hero__rules i:nth-child(1) { display: none; }
   .hero__stage {
-    --fs: 17.4cqw; --tx: 4cqw; --ty: 8cqw; --tw: 92cqw;
-    --mx: 38cqw; --my: 14cqw; --mw: 50cqw; --mh: 66cqw;
+    --fs: 17.4cqw; --tx: 4cqw; --ty: 12cqw; --tw: 92cqw;
+    --mx: 38cqw; --my: 18cqw; --mw: 50cqw; --mh: 66cqw;
     height: auto; min-height: 0;
   }
   .hero__vn { left: 4cqw; top: 2.4cqw; }
   .hero__side { display: none; }
-  .hero__detail { left: 4cqw; top: 34cqw; width: 28cqw; height: 34cqw; }
-  .hero__intro { position: relative; left: 0; top: 0; width: auto; display: grid; grid-template-columns: 1.2fr 1fr; align-items: end; gap: 24px 40px; margin-top: 86cqw; padding: 0 4cqw 56px; }
+  .hero__detail { left: 4cqw; top: 38cqw; width: 28cqw; height: 34cqw; }
+  .hero__intro { position: relative; left: 0; top: 0; width: auto; display: grid; grid-template-columns: 1.2fr 1fr; align-items: end; gap: 24px 40px; margin-top: 90cqw; padding: 0 4cqw 56px; }
   .hero__cta { margin: 0; }
   .hero__scroll { display: none; }
 
@@ -301,13 +301,13 @@ body::after {
   .nav__in { gap: 12px; }
   .logo { font-size: 22px; }
   .hero__stage {
-    --fs: 25cqw; --tx: 4cqw; --ty: 10cqw; --tw: 92cqw;
-    --mx: 26cqw; --my: 27cqw; --mw: 70cqw; --mh: 94cqw;
+    --fs: 25cqw; --tx: 4cqw; --ty: 19cqw; --tw: 92cqw;
+    --mx: 26cqw; --my: 36cqw; --mw: 70cqw; --mh: 94cqw;
   }
   .hero__title, .hero__echo { white-space: normal; line-height: .82; }
-  .hero__vn { top: 3cqw; letter-spacing: .2em; font-size: 11px; }
-  .hero__detail { left: 4cqw; top: 92cqw; width: 34cqw; height: 40cqw; z-index: 3; }
-  .hero__intro { display: block; margin-top: 140cqw; }
+  .hero__vn { top: 4cqw; right: 4cqw; letter-spacing: .2em; font-size: 11px; }
+  .hero__detail { left: 4cqw; top: 101cqw; width: 34cqw; height: 40cqw; z-index: 3; }
+  .hero__intro { display: block; margin-top: 149cqw; }
   .hero__cta { margin-top: 28px; }
   .hero__cta .btn { flex: 1 1 100%; }
 
