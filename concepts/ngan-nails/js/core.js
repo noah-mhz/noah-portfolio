@@ -134,23 +134,40 @@
   document.querySelectorAll('main > section[id], footer[id]').forEach((s) => spy.observe(s));
 
   /* ---------- Service accordion ---------- */
-  document.querySelectorAll('.svc').forEach((item) => {
-    const summary = item.querySelector('summary');
+  const setSvc = (item, open) => {
+    if (open === item.open && !item.classList.contains('is-closing')) return;
     const body = item.querySelector('.svc__body');
-    summary.addEventListener('click', (e) => {
-      if (!hasGsap || reduced) return;
+    item.classList.toggle('is-open', open);
+    if (!hasGsap || reduced) { item.open = open; return; }
+    gsap.killTweensOf(body);
+    if (open) {
+      item.classList.remove('is-closing');
+      item.open = true;
+      gsap.fromTo(body, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1, duration: 0.7, ease: 'power3.out', clearProps: 'height,opacity' });
+    } else {
+      item.classList.add('is-closing');
+      gsap.to(body, { height: 0, opacity: 0, duration: 0.5, ease: 'power3.inOut', onComplete: () => { item.open = false; item.classList.remove('is-closing'); gsap.set(body, { clearProps: 'height,opacity' }); } });
+    }
+  };
+  const services = [...document.querySelectorAll('.svc')];
+  services.forEach((item) => {
+    item.querySelector('summary').addEventListener('click', (e) => {
       e.preventDefault();
-      const opening = !item.open;
-      if (opening) {
-        item.open = true;
-        gsap.fromTo(body, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1, duration: 0.7, ease: 'power3.out', clearProps: 'height,opacity' });
-      } else {
-        gsap.to(body, { height: 0, opacity: 0, duration: 0.5, ease: 'power3.inOut', onComplete: () => { item.open = false; gsap.set(body, { clearProps: 'height,opacity' }); } });
-      }
-      item.classList.toggle('is-open', opening);
+      item.dataset.user = '1'; // a tap takes over from the scroll behaviour for this row
+      setSvc(item, !item.classList.contains('is-open'));
     });
-    item.addEventListener('toggle', () => item.classList.toggle('is-open', item.open));
   });
+
+  // Phones and tablets: a row opens as it reaches the middle of the screen and closes as it leaves,
+  // until that row has been tapped
+  if (services.length && 'IntersectionObserver' in window && matchMedia('(max-width: 1024px), (hover: none)').matches) {
+    const band = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.target.dataset.user) return;
+      if (en.isIntersecting) services.forEach((s) => { if (s !== en.target && !s.dataset.user) setSvc(s, false); });
+      setSvc(en.target, en.isIntersecting);
+    }), { rootMargin: '-42% 0px -48% 0px' });
+    services.forEach((item) => band.observe(item));
+  }
 
   /* ---------- Lookbook viewer: the photo grows from its place in the grid ---------- */
   const looks = [...document.querySelectorAll('[data-look]')];
