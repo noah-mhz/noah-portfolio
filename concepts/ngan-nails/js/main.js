@@ -125,7 +125,7 @@
   gsap.from('.step', { autoAlpha: 0, y: 40, duration: 1.3, ease: S, stagger: 0.14, scrollTrigger: { trigger: '.ritual__steps', start: 'top 80%', once: true } });
   gsap.from('.svc', { autoAlpha: 0, y: 24, duration: 1.1, ease: S, stagger: 0.08, scrollTrigger: { trigger: '.menu__list', start: 'top 85%', once: true } });
   // Photos drift slowly inside their frames (the pinned Sanctuary scene on desktop moves on its own)
-  const pinnedSanct = matchMedia('(min-width: 1025px)').matches;
+  const pinnedSanct = matchMedia('(min-width: 1025px) and (hover: hover)').matches;
   gsap.utils.toArray('.craft .ph > img, .ritual .ph > img, .gallery .ph > img, .sanct .ph > img').forEach((img) => {
     if (pinnedSanct && img.closest('.sanct')) return;
     img.classList.add('px');

@@ -92,7 +92,7 @@
    normal layout. */
 (() => {
   const NG = window.NG || {};
-  if (!NG.motion || !matchMedia('(min-width: 1025px)').matches) return;
+  if (!NG.motion || !matchMedia('(min-width: 1025px) and (hover: hover)').matches) return;
 
   const sec = document.querySelector('.sanct');
   sec.classList.add('sanct--stage');
