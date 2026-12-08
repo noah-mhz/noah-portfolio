@@ -1,6 +1,6 @@
 /* NGÂN NAILS — swatch rail scrollbar (desktop with a mouse).
-   One hand-drawn nail per section sits on a hairline rail, each wearing a lookbook finish. The nail for
-   the section you're in grows to full size; a fill along the rail shows how far you are towards the next.
+   Each section is a small polish swatch on a hairline rail. The section you're in turns into a nail and
+   its manicure is drawn on: outline, base coat, details, gloss. A fill along the rail shows how far you are.
    Click a nail to jump to its section, or drag along the rail to scroll. The native bar hides only once
    this is running; phones and tablets keep their own. */
 (() => {
@@ -25,34 +25,37 @@
   const flower = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><g fill="#FBF6F2"><ellipse cx="0" cy="-2.1" rx="1.2" ry="1.7"/><ellipse cx="0" cy="-2.1" rx="1.2" ry="1.7" transform="rotate(72)"/><ellipse cx="0" cy="-2.1" rx="1.2" ry="1.7" transform="rotate(144)"/><ellipse cx="0" cy="-2.1" rx="1.2" ry="1.7" transform="rotate(216)"/><ellipse cx="0" cy="-2.1" rx="1.2" ry="1.7" transform="rotate(288)"/></g><circle r=".85" fill="#D9A646"/><circle cx="-.25" cy="-.25" r=".3" fill="#F5E2A8"/></g>`;
   const gem = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><circle r="1.5" fill="#fff"/><circle r="1.5" fill="none" stroke="#C9C2CC" stroke-width=".4"/><path d="M0-3V3M-3 0H3" stroke="#fff" stroke-width=".35" opacity=".9"/><circle cx="-.5" cy="-.5" r=".45" fill="#fff"/></g>`;
 
+  // Each finish: the swatch colour, the base coat (painted on from the cuticle up) and its details
   const DESIGNS = {
-    nude: () => `<rect width="24" height="54" fill="#D9AE9F"/>
-      <path d="M4.5 54C4.5 47.8 7.8 44.2 12 44.2S19.5 47.8 19.5 54Z" fill="#F1D9CF" opacity=".75"/>`,
-    french: (u) => `<rect width="24" height="54" fill="#EFD3C9"/><path d="${TIP}" fill="#FBF7F3"/>
-      <path d="M-1 17C5 10.5 19 10.5 25 17" fill="none" stroke="url(#g-gold-${u})" stroke-width=".55"/>`,
-    pearl: (u) => `<rect width="24" height="54" fill="url(#g-pearl-${u})"/>
-      <path d="M-2 30C6 25 16 33 26 26V36C16 42 6 34-2 40Z" fill="#fff" opacity=".22"/>
-      ${[[6, 14, .6], [15, 20, .45], [9, 27, .5], [18, 31, .4], [12, 37, .55], [5, 42, .45], [17, 45, .5], [11, 9, .4]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".9"/>`).join('')}`,
-    aura: (u) => `<rect width="24" height="54" fill="url(#g-aura-${u})"/>${gem(12, 45.5, .85)}`,
-    chrome: (u) => `<rect width="24" height="54" fill="#E7C7BC"/><path d="${TIP}" fill="url(#g-chrome-${u})"/>
-      <path d="M-1 17C5 10.5 19 10.5 25 17" fill="none" stroke="#fff" stroke-width=".7" opacity=".85"/>
-      <circle cx="12" cy="45" r="1.3" fill="url(#g-chrome-${u})"/><circle cx="11.6" cy="44.6" r=".4" fill="#fff"/>`,
-    botanical: () => `<rect width="24" height="54" fill="#E9C3C6"/>
-      <path d="M6.5 46c3-6.5 6.4-13.6 10.6-21.4" stroke="#7E8B6E" stroke-width=".8" fill="none" stroke-linecap="round"/>
+    nude: { dot: '#D9AE9F', base: () => '<rect width="24" height="54" fill="#D9AE9F"/>',
+      detail: () => '<path d="M4.5 54C4.5 47.8 7.8 44.2 12 44.2S19.5 47.8 19.5 54Z" fill="#F1D9CF" opacity=".75"/>' },
+    french: { dot: '#EBCFC4', base: () => '<rect width="24" height="54" fill="#EFD3C9"/>',
+      detail: (u) => `<path d="${TIP}" fill="#FBF7F3"/><path class="draw" d="M-1 17C5 10.5 19 10.5 25 17" fill="none" stroke="url(#g-gold-${u})" stroke-width=".55"/>` },
+    pearl: { dot: '#E4D3EC', base: (u) => `<rect width="24" height="54" fill="url(#g-pearl-${u})"/>`,
+      detail: () => `<path d="M-2 30C6 25 16 33 26 26V36C16 42 6 34-2 40Z" fill="#fff" opacity=".22"/>
+      ${[[6, 14, .6], [15, 20, .45], [9, 27, .5], [18, 31, .4], [12, 37, .55], [5, 42, .45], [17, 45, .5], [11, 9, .4]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".9"/>`).join('')}` },
+    aura: { dot: '#DE9AA9', base: () => '<rect width="24" height="54" fill="#F0D5CF"/>',
+      detail: (u) => `<rect class="bloom" width="24" height="54" fill="url(#g-aura-${u})"/>${gem(12, 45.5, .85)}` },
+    chrome: { dot: '#B9B3BD', base: () => '<rect width="24" height="54" fill="#E7C7BC"/>',
+      detail: (u) => `<path d="${TIP}" fill="url(#g-chrome-${u})"/><path class="draw" d="M-1 17C5 10.5 19 10.5 25 17" fill="none" stroke="#fff" stroke-width=".7" opacity=".85"/>
+      <circle cx="12" cy="45" r="1.3" fill="url(#g-chrome-${u})"/><circle cx="11.6" cy="44.6" r=".4" fill="#fff"/>` },
+    botanical: { dot: '#E3B8BC', base: () => '<rect width="24" height="54" fill="#E9C3C6"/>',
+      detail: () => `<path class="draw" d="M6.5 46c3-6.5 6.4-13.6 10.6-21.4" stroke="#7E8B6E" stroke-width=".8" fill="none" stroke-linecap="round"/>
       <path d="M10.6 37.4c-2.6-.2-3.9-2-3.6-3.9 2.2.2 3.6 1.7 3.6 3.9Z" fill="#8E9A7E"/><path d="M13.3 32.4c2.5-1 4.1 0 4.4 1.8-2.2.6-3.7.1-4.4-1.8Z" fill="#8E9A7E"/><path d="M9 41.4c-2 .6-3.3-.2-3.6-1.6 1.8-.5 3 .1 3.6 1.6Z" fill="#9AA68A"/>
-      ${flower(17, 21.6, 1)}${flower(6, 47.5, .62)}<circle cx="19.5" cy="31" r=".5" fill="#FBF6F2"/><circle cx="4.5" cy="28" r=".4" fill="#FBF6F2"/>`,
-    wine: (u) => `<rect width="24" height="54" fill="#5A1832"/>
-      <path d="M15.5 6V40" stroke="url(#g-gold-${u})" stroke-width=".55" stroke-linecap="round"/>
-      <circle cx="15.5" cy="44" r="1.5" fill="url(#g-gold-${u})"/><circle cx="15.1" cy="43.6" r=".45" fill="#F8EAC4"/>`,
-    moon: (u) => `<rect width="24" height="54" fill="#4A1529"/>
-      <path d="M3.2 54C3.2 46 7 41.2 12 41.2S20.8 46 20.8 54Z" fill="url(#g-gold-${u})"/>
-      <path d="M3.2 54C3.2 46 7 41.2 12 41.2S20.8 46 20.8 54" fill="none" stroke="#F3E2B8" stroke-width=".5" opacity=".8"/>
-      <circle cx="12" cy="36.6" r=".7" fill="url(#g-gold-${u})"/><circle cx="9" cy="37.6" r=".45" fill="url(#g-gold-${u})"/><circle cx="15" cy="37.6" r=".45" fill="url(#g-gold-${u})"/>`,
+      ${flower(17, 21.6, 1)}${flower(6, 47.5, .62)}<circle cx="19.5" cy="31" r=".5" fill="#FBF6F2"/><circle cx="4.5" cy="28" r=".4" fill="#FBF6F2"/>` },
+    wine: { dot: '#5A1832', base: () => '<rect width="24" height="54" fill="#5A1832"/>',
+      detail: (u) => `<path class="draw" d="M15.5 6V40" stroke="url(#g-gold-${u})" stroke-width=".55" stroke-linecap="round"/>
+      <circle cx="15.5" cy="44" r="1.5" fill="url(#g-gold-${u})"/><circle cx="15.1" cy="43.6" r=".45" fill="#F8EAC4"/>` },
+    moon: { dot: '#461428', base: () => '<rect width="24" height="54" fill="#4A1529"/>',
+      detail: (u) => `<path d="M3.2 54C3.2 46 7 41.2 12 41.2S20.8 46 20.8 54Z" fill="url(#g-gold-${u})"/>
+      <path class="draw" d="M3.2 54C3.2 46 7 41.2 12 41.2S20.8 46 20.8 54" fill="none" stroke="#F3E2B8" stroke-width=".5" opacity=".8"/>
+      <circle cx="12" cy="36.6" r=".7" fill="url(#g-gold-${u})"/><circle cx="9" cy="37.6" r=".45" fill="url(#g-gold-${u})"/><circle cx="15" cy="37.6" r=".45" fill="url(#g-gold-${u})"/>` },
   };
 
   const nailSvg = (design, u) => `<svg viewBox="-3 -3 30 60" aria-hidden="true">
    <defs>
     <clipPath id="c-${u}"><path d="${NAIL}"/></clipPath>
+    <clipPath id="p-${u}"><rect class="paint" x="-2" y="-2" width="28" height="58"/></clipPath>
     <linearGradient id="g-side-${u}" x1="0" x2="1"><stop offset="0" stop-color="#2a0a17" stop-opacity=".28"/><stop offset=".22" stop-color="#2a0a17" stop-opacity="0"/><stop offset=".78" stop-color="#2a0a17" stop-opacity="0"/><stop offset="1" stop-color="#2a0a17" stop-opacity=".32"/></linearGradient>
     <linearGradient id="g-base-${u}" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a0a17" stop-opacity=".16"/></linearGradient>
     <linearGradient id="g-pearl-${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E6EC"/><stop offset=".35" stop-color="#E7D6F0"/><stop offset=".6" stop-color="#F6E3D9"/><stop offset="1" stop-color="#E9D4DE"/></linearGradient>
@@ -62,27 +65,28 @@
    </defs>
    <path d="${NAIL}" fill="none" stroke="#461428" stroke-opacity=".22" stroke-width="2.2" transform="translate(0 .6)"/>
    <g clip-path="url(#c-${u})">
-    ${DESIGNS[design](u)}
-    <rect width="24" height="54" fill="url(#g-base-${u})"/>
-    <rect width="24" height="54" fill="url(#g-side-${u})"/>
-    <path d="M5.2 37C4.4 27 5 16.5 8.6 8.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
-    <path d="M5.4 41.5v-1.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-    <ellipse cx="16.8" cy="12" rx="1.1" ry="2.2" fill="#fff" opacity=".35" transform="rotate(22 16.8 12)"/>
-    <path d="M2 53.2c2.6-2.4 5.9-3.4 10-3.4s7.4 1 10 3.4" fill="none" stroke="#2a0a17" stroke-opacity=".18" stroke-width="1.1"/>
+    <rect width="24" height="54" fill="#F3E4DE"/>
+    <g clip-path="url(#p-${u})">${DESIGNS[design].base(u)}</g>
+    <g class="detail">${DESIGNS[design].detail(u)}</g>
+    <g class="shade"><rect width="24" height="54" fill="url(#g-base-${u})"/><rect width="24" height="54" fill="url(#g-side-${u})"/>
+     <path d="M2 53.2c2.6-2.4 5.9-3.4 10-3.4s7.4 1 10 3.4" fill="none" stroke="#2a0a17" stroke-opacity=".18" stroke-width="1.1"/></g>
+    <g class="gloss"><path d="M5.2 37C4.4 27 5 16.5 8.6 8.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+     <path d="M5.4 41.5v-1.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+     <ellipse cx="16.8" cy="12" rx="1.1" ry="2.2" fill="#fff" opacity=".35" transform="rotate(22 16.8 12)"/></g>
    </g>
-   <path d="${NAIL}" fill="none" stroke="#F5EAE3" stroke-opacity=".7" stroke-width=".8"/>
+   <path class="edge" d="${NAIL}" fill="none" stroke="#A97885" stroke-opacity=".7" stroke-width=".7"/>
   </svg>`;
 
   const rail = document.createElement('div');
   rail.className = 'nsb';
   rail.setAttribute('aria-hidden', 'true');
   rail.innerHTML = `<span class="nsb__line"><span class="nsb__fill"></span></span>
-   ${SECTIONS.map(([, , , d], i) => `<span class="nsb__nail" data-i="${i}">${nailSvg(d, `n${i}`)}</span>`).join('')}
+   ${SECTIONS.map(([, , , d], i) => `<span class="nsb__item" data-i="${i}"><span class="nsb__dot" style="background:${DESIGNS[d].dot}"></span><span class="nsb__nail">${nailSvg(d, `n${i}`)}</span></span>`).join('')}
    <span class="nsb__label"><span class="nsb__sec"></span><span class="nsb__fin"></span></span>`;
   document.body.append(rail);
   document.documentElement.classList.add('nsb-on');
 
-  const nails = [...rail.querySelectorAll('.nsb__nail')];
+  const nails = [...rail.querySelectorAll('.nsb__item')];
   const fill = rail.querySelector('.nsb__fill');
   const label = rail.querySelector('.nsb__label');
   const last = SECTIONS.length - 1;
@@ -113,6 +117,28 @@
     return marks[i] + (marks[i + 1] - marks[i]) * Math.min(1, f - i);
   };
 
+  // The polish goes on: outline traced, base coat painted from the cuticle to the tip,
+  // then the details, then the gloss. Without motion the finished nail simply appears.
+  const paint = (item) => {
+    if (!window.gsap || NG.reduced) return;
+    const s = item.querySelector('svg');
+    const edge = s.querySelector('.edge');
+    const len = edge.getTotalLength();
+    const draws = s.querySelectorAll('.detail .draw');
+    const bits = [...s.querySelectorAll('.detail > *:not(.draw)')];
+    gsap.killTweensOf([edge, s.querySelector('.paint'), draws, bits, s.querySelector('.gloss'), s.querySelector('.shade')]);
+    const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' } });
+    tl.fromTo(edge, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.6 }, 0)
+      .fromTo(s.querySelector('.paint'), { attr: { y: 56 } }, { attr: { y: -2 }, duration: 0.7, ease: 'power3.inOut' }, 0.25)
+      .fromTo(s.querySelector('.shade'), { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.6)
+      .fromTo(bits, { opacity: 0, scale: 0.4, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.45, ease: 'power3.out', stagger: 0.05 }, 0.85);
+    draws.forEach((d) => {
+      const l = d.getTotalLength();
+      tl.fromTo(d, { strokeDasharray: l, strokeDashoffset: l }, { strokeDashoffset: 0, duration: 0.6 }, 0.85);
+    });
+    tl.fromTo(s.querySelector('.gloss'), { opacity: 0, x: -3 }, { opacity: 1, x: 0, duration: 0.5, ease: 'power2.out' }, 1.15);
+  };
+
   let here = -1;
   let hover = -1;
   const showLabel = (i) => {
@@ -127,6 +153,7 @@
     if (i !== here) {
       here = i;
       nails.forEach((n, k) => n.classList.toggle('is-here', k === i));
+      paint(nails[i]);
       if (hover < 0) showLabel(i);
     }
   };
@@ -156,7 +183,7 @@
   rail.addEventListener('pointerup', (e) => {
     if (dragging && !moved) {
       const n = document.elementFromPoint(e.clientX, e.clientY);
-      const hit = n && n.closest('.nsb__nail');
+      const hit = n && n.closest('.nsb__item');
       if (hit) goTo(marks[Number(hit.dataset.i)]);
       else fromPointer(e);
     }
