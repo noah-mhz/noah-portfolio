@@ -114,12 +114,15 @@
   // Footer wordmark settles to full size as you arrive
   gsap.fromTo(giant, { scale: 0.88, yPercent: 8 }, { scale: 1, yPercent: 0, ease: 'none', scrollTrigger: { trigger: giant, start: 'top bottom', end: 'bottom bottom', scrub: 0.6 } });
 
-  reveal('.kicker, .h2, .craft__vn, .menu__note, .gallery__note, .sanct__text, .book__en, .book__row');
+  reveal('.kicker, .h2, .craft__vn, .ritual__vn, .ritual__lede, .menu__note, .gallery__note, .sanct__text, .book__en, .book__row');
   gsap.utils.toArray('.sanct__title span, .book__title span').forEach((el) => {
     gsap.from(el, { yPercent: 60, autoAlpha: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
   });
   gsap.from('.craft__facts > div', { autoAlpha: 0, y: 24, duration: 1.1, ease: S, stagger: 0.12, scrollTrigger: { trigger: '.craft__facts', start: 'top 90%', once: true } });
   gsap.from('.look__cap', { autoAlpha: 0, y: 14, duration: 1, ease: S, stagger: 0.1, scrollTrigger: { trigger: '.gallery__grid', start: 'top 75%', once: true } });
+  // The Ritual: the line draws across as the steps arrive
+  gsap.fromTo('.ritual__steps', { '--draw': 0 }, { '--draw': 1, ease: 'none', scrollTrigger: { trigger: '.ritual__steps', start: 'top 85%', end: 'top 35%', scrub: 0.6 } });
+  gsap.from('.step', { autoAlpha: 0, y: 40, duration: 1.3, ease: S, stagger: 0.14, scrollTrigger: { trigger: '.ritual__steps', start: 'top 80%', once: true } });
   gsap.from('.svc', { autoAlpha: 0, y: 24, duration: 1.1, ease: S, stagger: 0.08, scrollTrigger: { trigger: '.menu__list', start: 'top 85%', once: true } });
   gsap.to('.sanct__hand', { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '.sanct', start: 'top bottom', end: 'bottom top', scrub: true } });
 })();
