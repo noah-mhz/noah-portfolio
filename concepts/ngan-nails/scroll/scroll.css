@@ -67,7 +67,7 @@ html.sb-d::-webkit-scrollbar-thumb:hover { background: var(--wine); }
 /* Preview bar */
 .sbx { position: fixed; left: 16px; bottom: 16px; z-index: 95; display: flex; flex-wrap: wrap; align-items: center; gap: 3px; max-width: calc(100vw - 120px); padding: 4px; background: var(--wine); color: var(--ivory); font: 400 11px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
 .sbx b { padding: 0 10px 0 8px; font-weight: 400; }
-.sbx button, .sbx a { display: grid; place-items: center; min-width: 34px; min-height: 34px; padding: 0 9px; border: 1px solid rgba(245, 234, 227, .3); color: inherit; text-decoration: none; letter-spacing: inherit; }
+.sbx button, .sbx a { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; min-width: 34px; min-height: 34px; padding: 0 9px; border: 1px solid rgba(245, 234, 227, .3); color: inherit; text-decoration: none; letter-spacing: inherit; }
 .sbx button span { display: none; }
 .sbx button[aria-pressed='true'] { background: var(--ivory); color: var(--wine); }
 .sbx button[aria-pressed='true'] span { display: inline; }
