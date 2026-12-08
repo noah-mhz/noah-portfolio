@@ -52,3 +52,6 @@
 
 /concepts/crumb-and-kin/*
   X-Robots-Tag: noindex
+
+/concepts/ngan-nails/*
+  X-Robots-Tag: noindex
