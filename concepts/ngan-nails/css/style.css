@@ -290,3 +290,41 @@ body::after {
   .btn__more { display: none; }
   .btn--nav { padding: 0 18px; }
 }
+
+/* ---------- Signature effects ---------- */
+/* S1 · Before / after spotlight on the main hero photograph */
+.ba { position: absolute; inset: 0; z-index: 1; pointer-events: none; clip-path: circle(0 at 50% 50%); }
+.ba img { width: 100%; height: 100%; object-fit: cover; }
+/* Demo only: until the salon's matched "before" shot exists, the same photo is shown bare and colourless */
+.ba--demo img { filter: grayscale(1) contrast(.92) brightness(1.08); }
+.hero__echo { z-index: 2; }
+.ba__tag {
+  position: absolute; left: 0; top: 0; z-index: 3; padding: 6px 10px; background: var(--ivory); color: var(--wine);
+  font-size: 10px; letter-spacing: .2em; text-transform: uppercase; pointer-events: none; opacity: 0; white-space: nowrap;
+}
+.ba__hint { position: absolute; right: 14px; bottom: 14px; z-index: 3; color: var(--ivory); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; pointer-events: none; transition: opacity .6s var(--ease); }
+.hero__main.is-on .ba__hint { opacity: 0; }
+.hero__main { cursor: none; }
+
+/* Touch: a split you drag sideways */
+.ba--split { clip-path: inset(0 50% 0 0); }
+.ba__handle { position: absolute; top: 0; bottom: 0; left: 50%; z-index: 3; width: 44px; margin-left: -22px; touch-action: pan-y; cursor: ew-resize; }
+.ba__handle::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--ivory); }
+.ba__handle::after { content: '‹ ›'; position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: var(--ivory); color: var(--wine); font-size: 14px; letter-spacing: .1em; }
+
+/* S2 · Pinned sanctuary scene (desktop with motion; everyone else keeps the normal layout) */
+.sanct--stage { display: block; position: relative; height: 100vh; height: 100svh; min-height: 640px; padding: 0; overflow: hidden; }
+.sanct--stage .sanct__title {
+  position: absolute; left: 0; right: 0; top: 50%; z-index: 3; display: grid; justify-items: center; gap: .04em;
+  transform: translateY(-50%); text-align: center; font-size: clamp(60px, 9.6vw, 180px);
+}
+.sanct--stage .sanct__title span:last-child { justify-self: center; }
+.sanct--stage .sanct__room, .sanct--stage .sanct__hand { position: absolute; left: 50%; top: 50%; margin: 0; }
+.sanct--stage .sanct__room { width: 40vw; height: 64vh; aspect-ratio: auto; margin: -32vh 0 0 -20vw; z-index: 1; }
+.sanct--stage .sanct__hand { width: 18vw; height: 46vh; aspect-ratio: auto; margin: -23vh 0 0 -9vw; z-index: 2; }
+.sanct--stage .sanct__text { position: absolute; left: 50%; bottom: 7vh; z-index: 3; width: min(34em, 80vw); margin: 0; transform: translateX(-50%); text-align: center; }
+.sanct__veil { position: absolute; inset: 0; z-index: 0; background: var(--wine); opacity: 0; pointer-events: none; }
+
+/* S3 · Halftone lookbook: each photo starts as burgundy print dots and resolves as it scrolls in */
+.ht { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+
