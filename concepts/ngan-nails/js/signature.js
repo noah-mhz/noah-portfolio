@@ -223,6 +223,7 @@
 
   // The halftone replaces the plain wipe-in that main.js gives these photos
   ScrollTrigger.getAll().forEach((st) => {
+    if (st.vars.id === 'parallax') return;
     if (st.trigger && st.trigger.closest && st.trigger.closest('.gallery__grid') && st.animation) { st.animation.progress(1); st.kill(); }
   });
 })();

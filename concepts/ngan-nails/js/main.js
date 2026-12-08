@@ -129,7 +129,14 @@
   gsap.utils.toArray('.craft .ph > img, .ritual .ph > img, .gallery .ph > img, .sanct .ph > img').forEach((img) => {
     if (pinnedSanct && img.closest('.sanct')) return;
     img.classList.add('px');
-    gsap.fromTo(img, { '--py': '-6%' }, { '--py': '6%', ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.fromTo(img, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { id: 'parallax', trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  // Lookbook hover zoom through GSAP, so it combines with the parallax on the same photo
+  document.querySelectorAll('.look').forEach((look) => {
+    const img = look.querySelector('.ph > img');
+    look.addEventListener('pointerenter', () => gsap.to(img, { scale: 1.05, duration: 1.4, ease: 'power3.out', overwrite: 'auto' }));
+    look.addEventListener('pointerleave', () => gsap.to(img, { scale: 1, duration: 1.2, ease: 'power3.out', overwrite: 'auto' }));
   });
 
   gsap.to('.sanct__hand', { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '.sanct', start: 'top bottom', end: 'bottom top', scrub: true } });

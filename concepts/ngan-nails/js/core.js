@@ -194,6 +194,7 @@
     const ghost = (thumb, from) => {
       const g = thumb.cloneNode();
       g.removeAttribute('srcset');
+      g.removeAttribute('style');
       g.src = thumb.currentSrc || thumb.src;
       g.className = 'viewer__ghost';
       Object.assign(g.style, { left: `${from.left}px`, top: `${from.top}px`, width: `${from.width}px`, height: `${from.height}px` });

@@ -213,8 +213,8 @@ p { text-wrap: pretty; }
 .kicker, .step__n, .craft__facts dt { font: italic 300 17px/1.2 var(--serif); letter-spacing: .02em; text-transform: none; }
 .book__en { font: italic 300 22px/1.2 var(--serif); letter-spacing: .04em; text-transform: none; }
 
-/* ---------- Photo parallax: the photo drifts inside its frame (main.js sets --py) ---------- */
-.ph > img.px { position: relative; top: -8%; height: 116%; translate: 0 var(--py, 0); }
+/* ---------- Photo parallax: the photo is taller than its frame and drifts inside it (main.js) ---------- */
+.ph > img.px { position: relative; top: -8%; height: 116%; }
 
 /* ---------- Film grain (static, generated once) ---------- */
 body::after {
