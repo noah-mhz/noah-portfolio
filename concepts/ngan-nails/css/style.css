@@ -144,6 +144,16 @@ html { background: var(--ivory); }
 .svc__icon::after { transform: rotate(90deg); }
 .svc.is-open .svc__icon::after { transform: rotate(0); }
 .svc__body p { max-width: 38em; padding: 4px 0 28px; margin-left: 0; font-size: 16px; }
+/* Phones and tablets: an open row (opened by scrolling or a tap) is lit, details included */
+@media (max-width: 1024px), (hover: none) {
+  .svc { position: relative; isolation: isolate; }
+  .svc::before { content: ''; position: absolute; inset: 0 calc(var(--pad) * -1); z-index: -1; background: var(--wine); transform: scaleY(0); transform-origin: 50% 0; transition: transform 1.2s var(--ease); }
+  .svc.is-open::before { transform: scaleY(1); }
+  .svc summary::before { display: none; }
+  .svc summary > *, .svc__body p { transition: color 1s var(--ease); }
+  .svc.is-open summary > *, .svc.is-open .svc__body p { color: var(--ivory); }
+  .svc.is-open .roll__b, .svc.is-open .roll__b .c, .svc.is-open .svc__price small { color: var(--rose); }
+}
 .menu__peek { position: fixed; left: 0; top: 0; z-index: 30; width: 220px; aspect-ratio: 3 / 4; pointer-events: none; opacity: 0; visibility: hidden; }
 .menu__peek.is-on { visibility: visible; }
 

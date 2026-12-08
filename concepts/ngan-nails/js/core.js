@@ -134,6 +134,7 @@
   document.querySelectorAll('main > section[id], footer[id]').forEach((s) => spy.observe(s));
 
   /* ---------- Service accordion ---------- */
+  const touchMenu = matchMedia('(max-width: 1024px), (hover: none)').matches;
   const setSvc = (item, open) => {
     if (open === item.open && !item.classList.contains('is-closing')) return;
     const body = item.querySelector('.svc__body');
@@ -143,10 +144,10 @@
     if (open) {
       item.classList.remove('is-closing');
       item.open = true;
-      gsap.fromTo(body, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1, duration: 0.7, ease: 'power3.out', clearProps: 'height,opacity' });
+      gsap.fromTo(body, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1, duration: touchMenu ? 1.3 : 0.7, ease: touchMenu ? 'power2.inOut' : 'power3.out', clearProps: 'height,opacity' });
     } else {
       item.classList.add('is-closing');
-      gsap.to(body, { height: 0, opacity: 0, duration: 0.5, ease: 'power3.inOut', onComplete: () => { item.open = false; item.classList.remove('is-closing'); gsap.set(body, { clearProps: 'height,opacity' }); } });
+      gsap.to(body, { height: 0, opacity: 0, duration: touchMenu ? 1.1 : 0.5, ease: touchMenu ? 'power2.inOut' : 'power3.inOut', onComplete: () => { item.open = false; item.classList.remove('is-closing'); gsap.set(body, { clearProps: 'height,opacity' }); } });
     }
   };
   const services = [...document.querySelectorAll('.svc')];
@@ -160,7 +161,7 @@
 
   // Phones and tablets: a row opens as it reaches the middle of the screen and closes as it leaves,
   // until that row has been tapped
-  if (services.length && 'IntersectionObserver' in window && matchMedia('(max-width: 1024px), (hover: none)').matches) {
+  if (services.length && 'IntersectionObserver' in window && touchMenu) {
     const band = new IntersectionObserver((entries) => entries.forEach((en) => {
       if (en.target.dataset.user) return;
       if (en.isIntersecting) services.forEach((s) => { if (s !== en.target && !s.dataset.user) setSvc(s, false); });
