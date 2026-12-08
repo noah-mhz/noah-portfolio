@@ -8,6 +8,7 @@ GSAP 3.15.1 + ScrollTrigger and Lenis 1.1.13 from jsdelivr.
 - `js/core.js` menu, current-section links, accordion, lookbook viewer, smooth scroll
 - `js/signature.js` before/after spotlight on the hero photo (set `data-before` on `.hero__main` to the salon's matched
   before shot), pinned Sanctuary scene (desktop), halftone lookbook (photos need CORS)
+- `js/scrollbar.js` desktop scrollbar: a drawn nail on a section rail whose manicure changes per section
 - `js/main.js` headline and wordmark fit, letter-by-letter hero intro, Vietnamese→English service name roll,
   menu photo preview, scroll-read paragraph, scroll reveals; `js/core.js` also grows lookbook photos into the viewer
 
