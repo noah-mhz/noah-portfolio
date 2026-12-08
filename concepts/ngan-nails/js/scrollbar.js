@@ -9,11 +9,11 @@
   if (!matchMedia('(min-width: 1025px) and (hover: hover) and (pointer: fine)').matches) return;
 
   const SECTIONS = [
-    ['top', 'Beauty in Bloom', 'Glossy nude', 'nude'],
-    ['story', 'The Craft of Touch', 'Soft French', 'french'],
+    ['top', 'Beauty in Bloom', 'Rose bloom', 'bloom'],
+    ['story', 'The Craft of Touch', 'Burgundy micro French', 'micro'],
     ['ritual', 'The Ritual', 'Pearlescent jelly', 'pearl'],
     ['services', 'The Menu', 'Blush aura', 'aura'],
-    ['gallery', 'The Lookbook', 'Chrome accent', 'chrome'],
+    ['gallery', 'The Lookbook', 'Velvet cat-eye', 'cateye'],
     ['sanctuary', 'A Sanctuary', 'Hand-painted botanical', 'botanical'],
     ['book', 'Book', 'Burgundy and gold', 'wine'],
     ['contact', 'Contact', 'Gold half moon', 'moon'],
@@ -21,24 +21,29 @@
 
   // Almond nail, tip up, 24 × 54 units
   const NAIL = 'M12 0C19.2 0 24 8.6 24 20.5V47c0 3.9-3.1 7-7 7H7c-3.9 0-7-3.1-7-7V20.5C0 8.6 4.8 0 12 0Z';
-  const TIP = 'M-1 17C5 10.5 19 10.5 25 17V-1H-1Z';
-  const flower = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><g fill="#FBF6F2"><ellipse cx="0" cy="-2.1" rx="1.2" ry="1.7"/><ellipse cx="0" cy="-2.1" rx="1.2" ry="1.7" transform="rotate(72)"/><ellipse cx="0" cy="-2.1" rx="1.2" ry="1.7" transform="rotate(144)"/><ellipse cx="0" cy="-2.1" rx="1.2" ry="1.7" transform="rotate(216)"/><ellipse cx="0" cy="-2.1" rx="1.2" ry="1.7" transform="rotate(288)"/></g><circle r=".85" fill="#D9A646"/><circle cx="-.25" cy="-.25" r=".3" fill="#F5E2A8"/></g>`;
+    const flower = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><g fill="#FBF6F2"><ellipse cx="0" cy="-2.1" rx="1.2" ry="1.7"/><ellipse cx="0" cy="-2.1" rx="1.2" ry="1.7" transform="rotate(72)"/><ellipse cx="0" cy="-2.1" rx="1.2" ry="1.7" transform="rotate(144)"/><ellipse cx="0" cy="-2.1" rx="1.2" ry="1.7" transform="rotate(216)"/><ellipse cx="0" cy="-2.1" rx="1.2" ry="1.7" transform="rotate(288)"/></g><circle r=".85" fill="#D9A646"/><circle cx="-.25" cy="-.25" r=".3" fill="#F5E2A8"/></g>`;
+  const rose = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">${[0, 72, 144, 216, 288].map((r) => `<ellipse cx="0" cy="-2.6" rx="2.3" ry="2.9" fill="#D7768C" transform="rotate(${r})"/>`).join('')}${[36, 108, 180, 252, 324].map((r) => `<ellipse cx="0" cy="-1.5" rx="1.3" ry="1.7" fill="#B94F6A" transform="rotate(${r})"/>`).join('')}<circle r="1" fill="#E0B25C"/><circle cx="-.3" cy="-.3" r=".35" fill="#F7E3A6"/></g>`;
   const gem = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><circle r="1.5" fill="#fff"/><circle r="1.5" fill="none" stroke="#C9C2CC" stroke-width=".4"/><path d="M0-3V3M-3 0H3" stroke="#fff" stroke-width=".35" opacity=".9"/><circle cx="-.5" cy="-.5" r=".45" fill="#fff"/></g>`;
 
   // Each finish: the swatch colour, the base coat (painted on from the cuticle up) and its details
   const DESIGNS = {
-    nude: { dot: '#D9AE9F', base: () => '<rect width="24" height="54" fill="#D9AE9F"/>',
-      detail: () => '<path d="M4.5 54C4.5 47.8 7.8 44.2 12 44.2S19.5 47.8 19.5 54Z" fill="#F1D9CF" opacity=".75"/>' },
-    french: { dot: '#EBCFC4', base: () => '<rect width="24" height="54" fill="#EFD3C9"/>',
-      detail: (u) => `<path d="${TIP}" fill="#FBF7F3"/><path class="draw" d="M-1 17C5 10.5 19 10.5 25 17" fill="none" stroke="url(#g-gold-${u})" stroke-width=".55"/>` },
+    bloom: { dot: '#E7A9B5', base: () => '<rect width="24" height="54" fill="#F3DADB"/>',
+      detail: (u) => `<path class="draw" d="M12 31c-.6 4-2.4 7.6-5.6 10.6" stroke="#7E8B6E" stroke-width=".7" fill="none" stroke-linecap="round"/>
+      <path d="M8.6 38.6c-2.4-.1-3.6-1.6-3.5-3.3 2 .1 3.4 1.4 3.5 3.3Z" fill="#8E9A7E"/><path d="M10.4 35.8c2.2-.9 3.7-.1 4 1.5-2 .5-3.3.1-4-1.5Z" fill="#9AA68A"/>
+      ${rose(12, 24, 1.3)}<circle cx="5.6" cy="15" r=".55" fill="url(#g-gold-${u})"/><circle cx="18.6" cy="33" r=".5" fill="url(#g-gold-${u})"/><circle cx="17.4" cy="12.4" r=".4" fill="url(#g-gold-${u})"/>` },
+    micro: { dot: '#7A2440', base: () => '<rect width="24" height="54" fill="#F3DCD6"/>',
+      detail: (u) => `<path class="draw" d="M1.1 15C2.6 5.2 6.8 1 12 1s9.4 4.2 10.9 14" fill="none" stroke="#6A1D38" stroke-width="2.6" stroke-linecap="round"/>
+      <path class="draw" d="M2.6 17C4 8.6 7.6 4.6 12 4.6S20 8.6 21.4 17" fill="none" stroke="url(#g-gold-${u})" stroke-width=".45" stroke-linecap="round"/>
+      <circle cx="12" cy="45" r="1.1" fill="url(#g-gold-${u})"/><circle cx="11.7" cy="44.7" r=".35" fill="#F8EAC4"/>` },
+    cateye: { dot: '#6E3A57', base: () => '<rect width="24" height="54" fill="#5E2F4A"/>',
+      detail: (u) => `<rect class="bloom" x="-14" y="18" width="52" height="11" fill="url(#g-eye-${u})" transform="rotate(-28 12 24)"/>
+      <rect class="bloom" x="-14" y="26" width="52" height="4" fill="url(#g-eye-${u})" opacity=".5" transform="rotate(-28 12 24)"/>
+      ${[[7, 30, .35], [14, 22, .3], [17, 18, .35], [10, 27, .25], [5, 35, .3], [19, 14, .25]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#F6ECF4"/>`).join('')}` },
     pearl: { dot: '#E4D3EC', base: (u) => `<rect width="24" height="54" fill="url(#g-pearl-${u})"/>`,
       detail: () => `<path d="M-2 30C6 25 16 33 26 26V36C16 42 6 34-2 40Z" fill="#fff" opacity=".22"/>
       ${[[6, 14, .6], [15, 20, .45], [9, 27, .5], [18, 31, .4], [12, 37, .55], [5, 42, .45], [17, 45, .5], [11, 9, .4]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".9"/>`).join('')}` },
     aura: { dot: '#DE9AA9', base: () => '<rect width="24" height="54" fill="#F0D5CF"/>',
       detail: (u) => `<rect class="bloom" width="24" height="54" fill="url(#g-aura-${u})"/>${gem(12, 45.5, .85)}` },
-    chrome: { dot: '#B9B3BD', base: () => '<rect width="24" height="54" fill="#E7C7BC"/>',
-      detail: (u) => `<path d="${TIP}" fill="url(#g-chrome-${u})"/><path class="draw" d="M-1 17C5 10.5 19 10.5 25 17" fill="none" stroke="#fff" stroke-width=".7" opacity=".85"/>
-      <circle cx="12" cy="45" r="1.3" fill="url(#g-chrome-${u})"/><circle cx="11.6" cy="44.6" r=".4" fill="#fff"/>` },
     botanical: { dot: '#E3B8BC', base: () => '<rect width="24" height="54" fill="#E9C3C6"/>',
       detail: () => `<path class="draw" d="M6.5 46c3-6.5 6.4-13.6 10.6-21.4" stroke="#7E8B6E" stroke-width=".8" fill="none" stroke-linecap="round"/>
       <path d="M10.6 37.4c-2.6-.2-3.9-2-3.6-3.9 2.2.2 3.6 1.7 3.6 3.9Z" fill="#8E9A7E"/><path d="M13.3 32.4c2.5-1 4.1 0 4.4 1.8-2.2.6-3.7.1-4.4-1.8Z" fill="#8E9A7E"/><path d="M9 41.4c-2 .6-3.3-.2-3.6-1.6 1.8-.5 3 .1 3.6 1.6Z" fill="#9AA68A"/>
@@ -61,6 +66,7 @@
     <linearGradient id="g-pearl-${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E6EC"/><stop offset=".35" stop-color="#E7D6F0"/><stop offset=".6" stop-color="#F6E3D9"/><stop offset="1" stop-color="#E9D4DE"/></linearGradient>
     <radialGradient id="g-aura-${u}" cx=".5" cy=".55" r=".62"><stop offset="0" stop-color="#C9607A"/><stop offset=".45" stop-color="#DE9AA9"/><stop offset="1" stop-color="#F0D5CF"/></radialGradient>
     <linearGradient id="g-chrome-${u}" x1="0" x2="1"><stop offset="0" stop-color="#8E8A92"/><stop offset=".3" stop-color="#F4F2F6"/><stop offset=".55" stop-color="#A9A4AE"/><stop offset=".8" stop-color="#EDEAF0"/><stop offset="1" stop-color="#7F7A84"/></linearGradient>
+    <linearGradient id="g-eye-${u}" y1="0" y2="1"><stop offset="0" stop-color="#E9D6E6" stop-opacity="0"/><stop offset=".5" stop-color="#F2E4EF" stop-opacity=".85"/><stop offset="1" stop-color="#E9D6E6" stop-opacity="0"/></linearGradient>
     <linearGradient id="g-gold-${u}" x1="0" x2="1"><stop offset="0" stop-color="#B58B4C"/><stop offset=".5" stop-color="#EBD39A"/><stop offset="1" stop-color="#A97B3E"/></linearGradient>
    </defs>
    <path d="${NAIL}" fill="none" stroke="#461428" stroke-opacity=".22" stroke-width="2.2" transform="translate(0 .6)"/>
