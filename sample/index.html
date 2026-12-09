@@ -580,7 +580,7 @@ a.Dnum{text-decoration:none}
 .experience{padding:clamp(96px,10vw,160px) 0}
 .experience__intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,80px);align-items:end;margin-bottom:clamp(56px,6vw,96px)}
 .experience__statement{margin:0;font:700 clamp(34px,4.4vw,72px)/.95 var(--sans);letter-spacing:-.035em;text-transform:uppercase;text-wrap:balance}
-.experience__statement div:has(>div){padding-bottom:.2em;margin-bottom:-.2em}
+.sxm{padding:.08em .12em .24em;margin:-.08em -.12em -.24em}
 .experience__statement em{display:block;margin-top:.06em;font:400 italic 1.1em/1 var(--serif);letter-spacing:-.01em;text-transform:none;color:var(--copper-ink)}
 .experience__copy{margin:0;color:var(--soft);max-width:32em}
 .exp-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -818,9 +818,10 @@ addEventListener('DOMContentLoaded', () => {
   root.classList.add('gs');
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   /* spans can't carry aria-label: name their heading once and split without ARIA */
+  const SX = (el, o) => { const r = SplitText.create(el, o); (r.masks || []).forEach((m) => m.classList.add('sxm')); return r; };
   const split = (el, type, mask) => { if (!hasSplit) return [el];
-    if (el.tagName === 'SPAN') { const h = el.closest('h1,h2,h3,h4,h5,h6'); if (h && !h.hasAttribute('aria-label')) h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim()); return SplitText.create(el, { type, mask, aria: 'none' })[type.split(',').pop()]; }
-    return SplitText.create(el, { type, mask, aria: 'auto' })[type.split(',').pop()]; };
+    if (el.tagName === 'SPAN') { const h = el.closest('h1,h2,h3,h4,h5,h6'); if (h && !h.hasAttribute('aria-label')) h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim()); return SX(el, { type, mask, aria: 'none' })[type.split(',').pop()]; }
+    return SX(el, { type, mask, aria: 'auto' })[type.split(',').pop()]; };
 
   /* Smooth scroll */
   let lenis = null;
@@ -864,9 +865,9 @@ addEventListener('DOMContentLoaded', () => {
   const mast = document.querySelector('.masthead');
   {
     const P = document.querySelector('.dh'), G = gsap, $ = (q) => [...P.querySelectorAll(q)];
-    const lines = $('h1 .Dline').map((l) => hasSplit ? SplitText.create(l, { type: 'lines,chars', mask: 'lines', aria: 'none' }).chars : [l]);
+    const lines = $('h1 .Dline').map((l) => hasSplit ? SX(l, { type: 'lines,chars', mask: 'lines', aria: 'none' }).chars : [l]);
     if (innerWidth <= 760) P.querySelectorAll('.Dlede br').forEach((b) => b.replaceWith(' '));
-    const lede = hasSplit ? SplitText.create(P.querySelector('.Dlede'), { type: 'lines', mask: 'lines', aria: 'none' }).lines : [P.querySelector('.Dlede')];
+    const lede = hasSplit ? SX(P.querySelector('.Dlede'), { type: 'lines', mask: 'lines', aria: 'none' }).lines : [P.querySelector('.Dlede')];
     const draw = $('.Dsv path, .Dsv circle').filter((e) => !e.closest('.spin') && !e.closest('marker'));
     draw.forEach((e) => e.setAttribute('pathLength', 1));
     const tiles = $('.Dt'), labels = $('.Dst .dm').filter((m) => !m.querySelector('br'));
