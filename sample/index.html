@@ -132,7 +132,7 @@ a{color:inherit}
 .Dst .vl{width:1px;background:var(--line)}.Dst .hl{height:1px;background:var(--line)}
 .Dline{white-space:nowrap;transform-origin:0 0;color:var(--ink);font:700 106px/1 var(--sans);letter-spacing:-.035em;text-transform:uppercase}
 .Dser{font:400 italic 114px/1 var(--serif);color:var(--copper-ink);letter-spacing:-.01em;text-transform:none}
-.Dnum{font:700 90px/1 var(--sans);color:var(--num-fill);-webkit-text-stroke:1px var(--num-stroke);letter-spacing:-.05em}
+.Dnum{font:700 90px/1 var(--sans);color:var(--num-fill);-webkit-text-stroke:calc(2px / var(--s,1)) var(--num-stroke);letter-spacing:-.05em}
 .Dlede{left:72px;top:544px;margin:0;font:400 17px/26px var(--sans);color:var(--soft)}
 .Dcta{left:72px;top:647px;width:302px;height:48px;display:flex;align-items:center;gap:12px;padding-left:25px;background:var(--cta);border:1px solid var(--line);color:var(--ink);text-decoration:none;font:500 13px/1 var(--mono);letter-spacing:.08em;transition:background-color .3s}
 .Dcta b{color:var(--copper-ink);font-weight:500;font-family:var(--mono)}
@@ -249,7 +249,7 @@ a.Dnum{text-decoration:none}
 .section-lead{margin:0;max-width:24em;color:var(--muted)}
 .work{padding:clamp(72px,9vw,140px) 0 0;overflow-x:clip}
 .project{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,1.6vw,28px);padding:clamp(64px,8vw,128px) 0;border-bottom:1px solid var(--line)}
-.project__num{display:block;font:700 clamp(5rem,13vw,13rem)/.8 var(--sans);letter-spacing:-.05em;color:var(--num-fill);-webkit-text-stroke:1px var(--num-stroke)}
+.project__num{display:block;font:700 clamp(5rem,13vw,13rem)/.8 var(--sans);letter-spacing:-.05em;color:var(--num-fill);-webkit-text-stroke:2px var(--num-stroke)}
 .project__title{margin:18px 0 18px;font:700 clamp(2.6rem,6.4vw,7rem)/.88 var(--sans);letter-spacing:-.04em;text-transform:uppercase}
 .project__meta{display:flex;flex-direction:column;gap:6px;padding:14px 0;border-block:1px solid var(--line)}
 .project__desc{margin:22px 0 28px;max-width:30em;color:var(--soft)}
@@ -386,7 +386,8 @@ a.Dnum{text-decoration:none}
 .is-drawn-num{position:relative;color:transparent!important;-webkit-text-stroke:0!important}
 .Dst .is-drawn-num{position:absolute}
 .numsvg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.numsvg text{fill:none;stroke:var(--num-stroke);stroke-width:1px;font:inherit;letter-spacing:inherit}
+.numsvg text{fill:none;stroke:var(--num-stroke);stroke-width:2px;stroke-linejoin:round;font:inherit;letter-spacing:inherit}
+.Dst .numsvg text{stroke-width:calc(2px / var(--s,1))}
 
 /* Service cards: each card acts out its service in a small browser window (ported from the main homepage). */
 .svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.2vw,20px)}
