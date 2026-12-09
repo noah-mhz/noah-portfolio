@@ -888,10 +888,19 @@ addEventListener('DOMContentLoaded', () => {
     /* hover: the screenshot, its number and its drawing light up; its lines redraw; its dashed connectors start moving */
     const link = (k, on) => {
       $(`[data-k="${k}"]`).forEach((e) => e.classList.toggle('on', on));
-      $('.Dsv [data-t]').filter((p) => p.dataset.t.split(' ').includes(k)).forEach((p) => {
+      if (on) $(`[data-meas="${k}"]`).forEach((m) => decode(m, .15));
+      $('.Dsv [data-t]').filter((p) => p.dataset.t.split(' ').includes(k)).forEach((p, i) => {
         p.classList.toggle('on', on);
-        if (p._march) { on ? p._march.play() : p._march.pause(); return; }
-        if (on) { p.setAttribute('pathLength', 1); G.fromTo(p, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .8, ease: 'power2.inOut', overwrite: true, onComplete: () => G.set(p, { strokeDasharray: 'none' }) }); }
+        if (!on) { if (p._march) p._march.pause(); return; }
+        /* draw the line (arrowheads appear when it lands), then dashed connectors start moving */
+        const ms = ['marker-start', 'marker-end'].map((n) => [n, p.getAttribute(n)]).filter(([, v]) => v);
+        ms.forEach(([n]) => p.removeAttribute(n));
+        if (p._march) p._march.pause();
+        p.setAttribute('pathLength', 1);
+        G.fromTo(p, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .75, delay: i * .12, ease: 'power2.inOut', overwrite: true,
+          onComplete: () => { ms.forEach(([n, v]) => p.setAttribute(n, v));
+            if (p._march) { p.removeAttribute('pathLength'); G.set(p, { strokeDasharray: '5 5', strokeDashoffset: 0 }); if (p.classList.contains('on')) p._march.restart(); }
+            else G.set(p, { strokeDasharray: 'none' }); } });
       });
     };
     $('[data-k]').forEach((e) => { e.addEventListener('pointerenter', () => link(e.dataset.k, true)); e.addEventListener('pointerleave', () => link(e.dataset.k, false));
