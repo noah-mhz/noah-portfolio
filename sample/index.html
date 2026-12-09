@@ -6,6 +6,7 @@
 <title>Homepage sample · Noah Zaw Min Htut</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="claude:search" content="A sample homepage for a web designer and developer's portfolio, built from a supplied editorial design. Light mode in warm white and ultramarine, dark mode in near-black and acid lime, with oversized grotesk headlines, serif italics, monospace metadata and layered project screenshots. Sections cover selected work, services, concepts, experience and contact.">
+<link rel="preload" as="image" href="/sample/img/ganko-a-800.webp" imagesrcset="/sample/img/ganko-a-800.webp 800w, /sample/img/ganko-a.webp 1200w" imagesizes="(max-width: 760px) 100vw, 28vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -84,7 +85,7 @@ a{color:inherit}
 </style>
 <header class="masthead" id="top">
   <div class="container masthead__inner">
-    <a href="#top" class="brand" aria-label="Noah, back to top"><span class="brand__name">NOAH<b>.</b></span><span class="brand__tag">[SG]</span></a>
+    <a href="#top" class="brand" title="Back to top"><span class="brand__name">NOAH<b>.</b></span><span class="brand__tag">[SG]</span></a>
     <nav class="nav-desktop" aria-label="Primary navigation">
       <a href="#work" class="nav-link">WORK</a><span class="nav-sep" aria-hidden="true">/</span>
       <a href="#services" class="nav-link">SERVICES</a><span class="nav-sep" aria-hidden="true">/</span>
@@ -147,6 +148,23 @@ a{color:inherit}
 .Dsv text,.Dsv .spin circle[r="2.5"]{fill:var(--d-stroke)}
 .Dsv .tri{fill:var(--bg)}
 .Dvt{writing-mode:vertical-rl;rotate:180deg}
+.Dcta b{display:inline-block;transition:translate .5s var(--ease)}
+.Dcta:hover b,.Dcta:focus-visible b{translate:6px 0}
+.Dcta s{transition:translate .5s var(--ease)}
+.Dcta:hover s:nth-of-type(1){translate:-4px -4px}.Dcta:hover s:nth-of-type(2){translate:4px -4px}.Dcta:hover s:nth-of-type(3){translate:-4px 4px}.Dcta:hover s:nth-of-type(4){translate:4px 4px}
+@media (max-width:760px){
+  .Dst{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;row-gap:10px}
+  .Dst>h1,.Dlede,.Dcta{grid-column:1/-1}
+  .Dcta{margin:6px 0 28px}
+  .Dst .Dt{translate:none}
+  .Dst [data-k="a"].Dt,.Dst [data-cap="a"]{grid-column:1/-1;order:10}
+  .Dst [data-cap="a"]{order:11;text-align:left!important;width:auto!important;margin-bottom:12px}
+  .Dst [data-k="b"].Dt,.Dst [data-k="d"].Dt{order:20;aspect-ratio:4/5!important}
+  .Dst [data-cap="b"],.Dst [data-cap="d"]{order:21;margin-bottom:12px}
+  .Dst [data-cap="c"]{grid-column:1/-1;order:30}
+  .Dst [data-k="c"].Dt{grid-column:1/-1;order:31;aspect-ratio:16/8!important}
+}
+
 .Dt__a{position:absolute;inset:0;z-index:2}
 .Dt__a:focus-visible{outline:2px solid var(--copper);outline-offset:4px}
 .Dt{translate:var(--ex,0px) var(--ey,0px)}
@@ -173,45 +191,44 @@ a.Dnum{text-decoration:none}
 </style>
 <section class="hero dh" id="hero" aria-label="Introduction">
  <div class="Dfit" id="Dfit"><div class="Dst" id="Dst">
-  <span class="hl deco" style="left:36px;top:58px;width:1208px"></span>
 
-  <a class="Dline Dnum" data-k="g" href="/work/ganko/" aria-label="Case 01: Ganko" style="left:74px;top:126px">01</a>
-  <h1 id="hero-title" style="margin:0;position:static" aria-label="Digital experiences. Independent design and engineering."><span class="Dline" style="position:absolute;left:188px;top:113px">Digital</span><span class="Dline" style="position:absolute;left:72px;top:207px">Experiences</span><span class="Dline Dser" style="position:absolute;left:70px;top:304px">Independent DESIGN</span><span class="Dline" style="position:absolute;left:72px;top:421px">&amp; Engineering.</span></h1>
-  <a class="Dline Dnum" data-k="l" href="/work/luumens/" aria-label="Case 02: Luumens" style="left:830px;top:431px">02</a>
+  <a class="Dline Dnum" data-k="a" href="/work/ganko/" aria-label="Case 01: Ganko" style="left:74px;top:126px">01</a>
+  <h1 id="hero-title" style="margin:0;position:static" aria-label="Digital experiences. Independent design &amp; engineering."><span class="Dline" id="Ddig" style="position:absolute;left:188px;top:113px">Digital</span><span class="Dline" style="position:absolute;left:72px;top:207px">Experiences</span><span class="Dline Dser" style="position:absolute;left:70px;top:304px">Independent DESIGN</span><span class="Dline" style="position:absolute;left:72px;top:421px">&amp; Engineering.</span></h1>
+  <a class="Dline Dnum" data-k="b" href="/work/luumens/" aria-label="Case 02: Luumens" style="left:830px;top:431px">02</a>
 
   <p class="Dlede">Independent web designer &amp; developer based in Singapore.<br>I design and build websites end to end, combining<br>thoughtful design, engineering and interaction.</p>
   <a class="Dcta" href="#work"><s style="left:-4px;top:-4px"></s><s style="right:-4px;top:-4px"></s><s style="left:-4px;bottom:-4px"></s><s style="right:-4px;bottom:-4px"></s>EXPLORE SELECTED WORK <b>[→]</b></a>
 
-  <span class="m dm" data-meas="g" style="left:747px;top:97px">W: — | H: —</span>
-  <span class="m dm" data-meas="l" style="left:1038px;top:214px">W: — | H: —</span>
-  <span class="m dm" data-type="sans" data-tpl="Space Grotesk Bold · {fs}px · tracking −3.5%" style="left:72px;top:523px"></span>
-  <span class="m dm" data-type="serif" data-tpl="Instrument Serif Italic · {fs}px" style="left:600px;top:404px;width:296px;text-align:right"></span>
+  <span class="m dm" data-meas="a" aria-hidden="true" style="left:747px;top:97px">W: — | H: —</span>
+  <span class="m dm" data-meas="b" aria-hidden="true" style="left:1038px;top:214px">W: — | H: —</span>
+  <span class="m dm" data-type="sans" aria-hidden="true" data-tpl="Space Grotesk Bold · {fs}px · tracking −3.5%" style="left:72px;top:523px"></span>
+  <span class="m dm" data-type="serif" aria-hidden="true" data-tpl="Instrument Serif Italic · {fs}px" style="left:600px;top:404px;width:296px;text-align:right"></span>
 
-  <figure data-k="g" class="Dt" style="left:747px;top:125px;width:238px;height:137px;margin:0"><img src="/sample/img/ganko-a.webp" alt="Ganko.sg homepage" width="1200" height="800" fetchpriority="high" style="transform:scale(1.5);transform-origin:50% 0"><a class="Dt__a" href="/work/ganko/" aria-label="Ganko case study"></a></figure>
-  <span class="m Dcap" style="left:747px;top:269px;width:238px;text-align:right">Case 01 // Ganko<br><span>GoDaddy + custom HTML</span></span>
-  <figure data-k="l" class="Dt" style="left:1038px;top:245px;width:171px;height:160px;margin:0"><img src="/sample/img/luumens-a.webp" alt="Luumens homepage hero" width="1200" height="750" style="object-position:18% 50%"><a class="Dt__a" href="/work/luumens/" aria-label="Luumens case study"></a></figure>
-  <span class="m Dcap" style="left:1038px;top:413px">Case 02 // Luumens<br><span>Elementor · custom widgets</span></span>
-  <span class="m Dcap" style="left:746px;top:562px">Case 03 // Voyagaer <span>· in progress</span></span>
-  <figure data-k="v" class="Dt" style="left:747px;top:580px;width:214px;height:131px;margin:0"><img src="/sample/img/voyagaer-a.webp" alt="Harbour at dusk, from the Voyagaer site" width="1200" height="511"><a class="Dt__a" href="/work/voyagaer/" aria-label="Voyagaer case study (in progress)"></a></figure>
-  <figure data-k="i" class="Dt Dstruct" style="left:1006px;top:466px;width:145px;height:187px;margin:0"><img src="/sample/img/industmarine.webp" alt="Industmarine homepage" width="1200" height="750" style="object-position:22% 50%"><a class="Dt__a" href="/work/industmarine/" aria-label="Industmarine case study"></a></figure>
-  <span class="m Dcap" style="left:1006px;top:661px">Case 04 // Industmarine<br><span>Rail · 4 col · rail</span></span>
+  <figure data-k="a" class="Dt" style="left:747px;top:125px;width:238px;height:137px;margin:0"><img src="/sample/img/ganko-a-800.webp" srcset="/sample/img/ganko-a-800.webp 800w, /sample/img/ganko-a.webp 1200w" sizes="(max-width: 760px) 100vw, 28vw" alt="Ganko.sg homepage" width="1200" height="800" fetchpriority="high" style="object-position:50% 0;transform:scale(1.5);transform-origin:50% 0"><a class="Dt__a" href="/work/ganko/" aria-label="Ganko case study"></a></figure>
+  <span class="m Dcap" data-cap="a" style="left:747px;top:269px;width:238px;text-align:right">Case 01 // Ganko<br><span>GoDaddy + custom HTML</span></span>
+  <figure data-k="b" class="Dt" style="left:1038px;top:245px;width:171px;height:160px;margin:0"><img src="/sample/img/luumens-a-800.webp" srcset="/sample/img/luumens-a-800.webp 800w, /sample/img/luumens-a.webp 1200w" sizes="(max-width: 760px) 100vw, 28vw" alt="Luumens homepage hero" width="1200" height="750" loading="eager" style="object-position:18% 50%"><a class="Dt__a" href="/work/luumens/" aria-label="Luumens case study"></a></figure>
+  <span class="m Dcap" data-cap="b" style="left:1038px;top:413px">Case 02 // Luumens<br><span>Elementor · custom widgets</span></span>
+  <span class="m Dcap" data-cap="c" style="left:746px;top:562px">Case 03 // Voyagaer <span>· in progress</span></span>
+  <figure data-k="c" class="Dt" style="left:747px;top:580px;width:214px;height:131px;margin:0"><img src="/sample/img/voyagaer-a-800.webp" srcset="/sample/img/voyagaer-a-800.webp 800w, /sample/img/voyagaer-a.webp 1200w" sizes="(max-width: 760px) 100vw, 28vw" alt="Harbour at dusk, from the Voyagaer site" width="1200" height="511" loading="eager" style="object-position:50% 50%"><a class="Dt__a" href="/work/voyagaer/" aria-label="Voyagaer case study (in progress)"></a></figure>
+  <figure data-k="d" class="Dt" style="left:1006px;top:466px;width:145px;height:187px;margin:0"><img src="/sample/img/industmarine-800.webp" srcset="/sample/img/industmarine-800.webp 800w, /sample/img/industmarine.webp 1200w" sizes="(max-width: 760px) 100vw, 28vw" alt="Industmarine homepage" width="1200" height="750" loading="eager" style="object-position:22% 50%"><a class="Dt__a" href="/work/industmarine/" aria-label="Industmarine case study"></a></figure>
+  <span class="m Dcap" data-cap="d" style="left:1006px;top:661px">Case 04 // Industmarine<br><span>Rail · 4 col · rail</span></span>
 
   <svg class="Dsv deco" viewBox="0 0 1280 800" aria-hidden="true">
     <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="mk" d="M0 0 L8 4 L0 8" fill="none"/></marker></defs>
     <!-- axis glyph (x / y / z) beside the L of DIGITAL -->
-    <path class="k" d="M556 196 V164" marker-end="url(#ah)"/><path class="k" d="M556 196 H588" marker-end="url(#ah)"/><path class="k" d="M556 196 L580 172" marker-end="url(#ah)" opacity=".7"/>
+    <g id="Daxis"><path class="k" d="M556 196 V164" marker-end="url(#ah)"/><path class="k" d="M556 196 H588" marker-end="url(#ah)"/><path class="k" d="M556 196 L580 172" marker-end="url(#ah)" opacity=".7"/></g>
     <!-- Ganko dims + flow to Luumens -->
-    <path class="k" data-t="g" d="M747 114 H865 M747 110 V118 M865 110 V118 M993 125 V213 M989 125 H997 M989 213 H997"/>
-    <path class="k flow" data-t="g l" d="M1124 215 V181 H1006" marker-end="url(#ah)" marker-start="url(#ah)"/>
+    <path class="k" data-t="a" d="M747 114 H865 M747 110 V118 M865 110 V118 M993 125 V213 M989 125 H997 M989 213 H997"/>
+    <path class="k flow" data-t="a b" d="M1186 241 V181 H1006" marker-end="url(#ah)" marker-start="url(#ah)"/>
     <!-- Luumens dims -->
-    <path class="k" data-t="l" d="M1124 233 H1209" marker-end="url(#ah)" marker-start="url(#ah)"/><path class="k" data-t="l" d="M1124 229 V237 M1209 229 V237"/>
-    <path class="k" data-t="l" d="M1018 325 H1034" marker-end="url(#ah)"/>
+    <path class="k" data-t="b" d="M1038 233 H1150" marker-end="url(#ah)" marker-start="url(#ah)"/><path class="k" data-t="b" d="M1038 229 V237 M1150 229 V237"/>
+    <path class="k" data-t="b" d="M1018 325 H1034" marker-end="url(#ah)"/>
     <!-- Industmarine ruler + flow to Voyagaer -->
-    <path class="k" data-t="i" d="M1162 575 V655 M1159 575 h6 M1159 655 h6 M1160 585 h4 M1160 595 h4 M1160 605 h4 M1160 615 h4 M1160 625 h4 M1160 635 h4 M1160 645 h4" opacity=".7"/>
-    <path class="k flow" data-t="v i" d="M966 600 H1002" marker-end="url(#ah)" marker-start="url(#ah)"/>
+    <path class="k" data-t="d" d="M1162 575 V655 M1159 575 h6 M1159 655 h6 M1160 585 h4 M1160 595 h4 M1160 605 h4 M1160 615 h4 M1160 625 h4 M1160 635 h4 M1160 645 h4" opacity=".7"/>
+    <path class="k flow" data-t="c d" d="M966 600 H1002" marker-end="url(#ah)" marker-start="url(#ah)"/>
     <!-- Voyagaer guides + dims -->
-    <path class="k" data-t="v" d="M740 645 H971" marker-end="url(#ah)" opacity=".8"/><path class="k" data-t="v" d="M854 578 V714" opacity=".8"/>
-    <path class="k" data-t="v" d="M854 722 H961 M854 718 V726 M961 718 V726"/>
+    <path class="k" data-t="c" d="M731 645 H744 M964 645 H977 M854 569 V577" opacity=".8"/>
+    <path class="k" data-t="c" d="M854 722 H961 M854 718 V726 M961 718 V726"/>
   </svg>
  </div></div>
 </section>
@@ -647,6 +664,25 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   const y = document.getElementById('copyright-year'); if (y) y.textContent = `© ${Math.max(2026, new Date().getFullYear())} Noah Zaw Min Htut`;
 
 
+  /* The hero's lead project changes each session: slots keep their places; projects rotate through slots a, b and d (Voyagaer, in progress, stays in c). */
+  {
+    const IMG = '/sample/img/', P = {
+      ganko: { n: '01', name: 'Ganko', build: 'GoDaddy + custom HTML', src: 'ganko-a', w: 1200, h: 800, alt: 'Ganko.sg homepage', pos: '50% 0', zoom: 1.5 },
+      luumens: { n: '02', name: 'Luumens', build: 'Elementor · custom widgets', src: 'luumens-a', w: 1200, h: 750, alt: 'Luumens homepage hero', pos: '18% 50%' },
+      industmarine: { n: '04', name: 'Industmarine', build: 'Rail · 4 col · rail', src: 'industmarine', w: 1200, h: 750, alt: 'Industmarine homepage', pos: '22% 50%' },
+    };
+    const ORDERS = [['ganko', 'luumens', 'industmarine'], ['luumens', 'industmarine', 'ganko'], ['industmarine', 'ganko', 'luumens']];
+    let k = 0;
+    try { const v = sessionStorage.getItem('sample-lead'); if (v === null) { k = (+localStorage.getItem('sample-lead-n') || 0) % 3; localStorage.setItem('sample-lead-n', k + 1); sessionStorage.setItem('sample-lead', k); } else k = +v || 0; } catch (e) { k = 0; }
+    if (k) ['a', 'b', 'd'].forEach((slot, i) => {
+      const p = P[ORDERS[k][i]], fig = document.querySelector(`.Dt[data-k="${slot}"]`), im = fig.querySelector('img'), a = fig.querySelector('a'), cap = document.querySelector(`[data-cap="${slot}"]`);
+      im.src = `${IMG}${p.src}-800.webp`; im.srcset = `${IMG}${p.src}-800.webp 800w, ${IMG}${p.src}.webp 1200w`; im.alt = p.alt; im.width = p.w; im.height = p.h;
+      im.style.objectPosition = p.pos; im.style.transform = p.zoom && slot === 'a' ? `scale(${p.zoom})` : ''; im.style.transformOrigin = '50% 0';
+      a.href = `/work/${ORDERS[k][i]}/`; a.setAttribute('aria-label', `${p.name} case study`);
+      cap.innerHTML = `Case ${p.n} // ${p.name}<br><span>${p.build}</span>`;
+      const num = document.querySelector(`.Dnum[data-k="${slot}"]`); if (num) { num.textContent = p.n; num.href = a.href; num.setAttribute('aria-label', `Case ${p.n}: ${p.name}`); }
+    });
+  }
   /* Hero: the 1280 × 800 drawing scales to the window; each headline line is condensed to its drawn width. */
   const Dfit = document.getElementById('Dfit'), Dst = document.getElementById('Dst');
   /* live design notes: rendered size of each screenshot, the type at its rendered size, and the drawing's scale */
@@ -657,6 +693,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   const fitD = () => { if (!Dst) return; const small = innerWidth <= 760;
     /* the hero fills the screen under the header; the 1280 × 710 drawing fits inside it and sits centred */
     const W = Dfit.clientWidth, H = Dfit.clientHeight, sc = small ? 1 : Math.min(W / 1280, H / 710);
+    const n1 = Dst.querySelector('.Dnum[data-k="a"]'), dig = document.getElementById('Ddig'), ax = document.getElementById('Daxis');
+    if (n1 && dig && !small) { const r = n1.getBoundingClientRect(), nr = 74 + (r.width / (Dst.getBoundingClientRect().width / 1280 || 1)); const L = Math.round(nr + 22); dig.style.left = L + 'px'; if (ax) ax.setAttribute('transform', `translate(${L - 188} 0)`); }
     Dst.style.setProperty('--s', sc); Dst.style.left = small ? '' : ((W - 1280 * sc) / 2).toFixed(1) + 'px'; Dst.style.top = small ? '' : ((H - 710 * sc) / 2).toFixed(1) + 'px'; requestAnimationFrame(notes);
     Dst.querySelectorAll('[data-w]').forEach((el) => { el.style.transform = 'none'; if (small) return; el.style.transform = `scaleX(${(+el.dataset.w / el.scrollWidth).toFixed(4)})`; }); };
   fitD(); addEventListener('resize', fitD); document.fonts && document.fonts.ready.then(fitD);
@@ -746,7 +784,10 @@ addEventListener('DOMContentLoaded', () => {
   gsap.registerPlugin(ScrollTrigger, ...(hasSplit ? [SplitText] : []));
   root.classList.add('gs');
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const split = (el, type, mask) => hasSplit ? SplitText.create(el, { type, mask, aria: 'auto' })[type.split(',').pop()] : [el];
+  /* spans can't carry aria-label: name their heading once and split without ARIA */
+  const split = (el, type, mask) => { if (!hasSplit) return [el];
+    if (el.tagName === 'SPAN') { const h = el.closest('h1,h2,h3,h4,h5,h6'); if (h && !h.hasAttribute('aria-label')) h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim()); return SplitText.create(el, { type, mask, aria: 'none' })[type.split(',').pop()]; }
+    return SplitText.create(el, { type, mask, aria: 'auto' })[type.split(',').pop()]; };
 
   /* Smooth scroll */
   let lenis = null;
@@ -782,11 +823,12 @@ addEventListener('DOMContentLoaded', () => {
   const mast = document.querySelector('.masthead');
   {
     const P = document.querySelector('.dh'), G = gsap, $ = (q) => [...P.querySelectorAll(q)];
-    const lines = $('h1 .Dline').map((l) => hasSplit ? SplitText.create(l, { type: 'lines,chars', mask: 'lines' }).chars : [l]);
-    const lede = hasSplit ? SplitText.create(P.querySelector('.Dlede'), { type: 'lines', mask: 'lines' }).lines : [P.querySelector('.Dlede')];
+    const lines = $('h1 .Dline').map((l) => hasSplit ? SplitText.create(l, { type: 'lines,chars', mask: 'lines', aria: 'none' }).chars : [l]);
+    if (innerWidth <= 760) P.querySelectorAll('.Dlede br').forEach((b) => b.replaceWith(' '));
+    const lede = hasSplit ? SplitText.create(P.querySelector('.Dlede'), { type: 'lines', mask: 'lines', aria: 'none' }).lines : [P.querySelector('.Dlede')];
     const draw = $('.Dsv path, .Dsv circle').filter((e) => !e.closest('.spin') && !e.closest('marker'));
     draw.forEach((e) => e.setAttribute('pathLength', 1));
-    const tiles = $('.Dt'), labels = $('.Dst .m').filter((m) => !m.querySelector('a, br'));
+    const tiles = $('.Dt'), labels = $('.Dst .dm').filter((m) => !m.querySelector('br'));
     /* first visit per session plays in full (a little brisker than before); later visits play quickly */
     let seen = false; try { seen = !!sessionStorage.getItem('sample-intro'); sessionStorage.setItem('sample-intro', '1'); } catch (e) {}
     const TS = seen ? 3 : 1.45;
@@ -826,7 +868,7 @@ addEventListener('DOMContentLoaded', () => {
     /* leaving the hero: the work drifts apart, the headline lines slide, the drawing fades */
     G.matchMedia().add('(min-width: 761px)', () => {
       const st = { trigger: P, start: 'top top', end: 'bottom top', scrub: .6 };
-      const out = { g: [-70, -130], l: [110, -90], v: [-60, 60], i: [90, 40] };
+      const out = { a: [-70, -130], b: [110, -90], c: [-60, 60], d: [90, 40] };
       tiles.forEach((t) => { const [x, y] = out[t.dataset.k] || [0, -60]; G.fromTo(t, { '--ex': '0px', '--ey': '0px' }, { '--ex': x + 'px', '--ey': y + 'px', ease: 'none', scrollTrigger: st }); });
       $('h1 .Dline').forEach((l, i) => G.to(l, { x: [-50, 40, -30, 35][i], ease: 'none', scrollTrigger: st }));
       G.to([P.querySelector('.Dsv'), ...$('.Dst .m')], { opacity: 0, ease: 'none', scrollTrigger: { trigger: P, start: 'top top', end: '60% top', scrub: .6 } });
@@ -836,7 +878,7 @@ addEventListener('DOMContentLoaded', () => {
     $('[data-k]').forEach((e) => { e.addEventListener('pointerenter', () => link(e.dataset.k, true)); e.addEventListener('pointerleave', () => link(e.dataset.k, false));
       e.addEventListener('focusin', () => link(e.dataset.k, true)); e.addEventListener('focusout', () => link(e.dataset.k, false)); });
     if (fine) {
-      const depth = { g: 1.1, l: .8, v: 1.3, i: .6 };
+      const depth = { a: 1.1, b: .8, c: 1.3, d: .6 };
       const qt = tiles.map((t) => [G.quickTo(t, 'x', { duration: 1, ease: 'power3.out' }), G.quickTo(t, 'y', { duration: 1, ease: 'power3.out' }), depth[t.dataset.k] || 1]);
       const svg = P.querySelector('.Dsv'), qs = [G.quickTo(svg, 'x', { duration: 1.2, ease: 'power3.out' }), G.quickTo(svg, 'y', { duration: 1.2, ease: 'power3.out' })];
       P.addEventListener('pointermove', (e) => { if (innerWidth <= 760) return; const r = P.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5;
