@@ -126,7 +126,7 @@ a{color:inherit}
 [data-parallax]{will-change:transform}
 
 .dh{position:relative;overflow-x:clip;border-bottom:1px solid var(--line)}
-.Dfit{position:relative;width:100%;aspect-ratio:1280/710;overflow:hidden}
+.Dfit{position:relative;width:100%;height:calc(100vh - 73px);height:calc(100svh - 73px);min-height:420px;overflow:hidden}
 .Dst{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;transform:scale(var(--s,1)) translateY(-40px)}
 .Dst>*{position:absolute}
 .Dst .m{font:400 10px/1 var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
@@ -155,7 +155,7 @@ a{color:inherit}
 .gsw .dh .Dline,.gsw .dh .Dlede,.gsw .dh .Dcta,.gsw .dh .Dt,.gsw .dh .Dsv,.gsw .dh .m,.gsw .masthead{opacity:0;animation:gsfail .01s 2.5s forwards}
 @keyframes gsfail{to{opacity:1}}
 @media (max-width:760px){
-  .Dfit{aspect-ratio:auto;overflow:visible}
+  .Dfit{height:auto;min-height:0;overflow:visible}
   .Dst{position:static;width:auto;height:auto;transform:none;padding:24px var(--pad) 48px;display:flex;flex-direction:column;gap:14px}
   .Dst>*,.Dst h1 .Dline{position:static!important}.Dst h1 .Dline{display:block;white-space:normal}.Dst .m{white-space:normal}
   .Dsv,.Dst .deco,.Dst .Dvt,.Dnum,.Dstruct,.Dst .dm{display:none}
@@ -667,12 +667,15 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   /* Hero: the 1280 × 800 drawing scales to the window; each headline line is condensed to its drawn width. */
   const Dfit = document.getElementById('Dfit'), Dst = document.getElementById('Dst');
   /* live design notes: rendered size of each screenshot, the type at its rendered size, and the drawing's scale */
-  const notes = () => { if (!Dst) return; const sc = innerWidth <= 760 ? 1 : Dfit.clientWidth / 1280;
+  const notes = () => { if (!Dst) return; const sc = innerWidth <= 760 ? 1 : +Dst.style.getPropertyValue('--s') || 1;
     Dst.querySelectorAll('[data-meas]').forEach((m) => { const t = Dst.querySelector(`.Dt[data-k="${m.dataset.meas}"]`); if (!t) return; const r = t.getBoundingClientRect(); m.textContent = `W: ${Math.round(r.width)}px | H: ${Math.round(r.height)}px`; m.dataset.final = m.textContent; });
     Dst.querySelectorAll('[data-type]').forEach((m) => { const el = Dst.querySelector(m.dataset.type === 'serif' ? '.Dser' : 'h1 .Dline:not(.Dser)'); const fs = Math.round(parseFloat(getComputedStyle(el).fontSize) * sc);
       m.innerHTML = m.dataset.tpl.replace('{fs}', fs).split('|').join('<br>'); m.dataset.final = m.textContent; });
     const sl = Dst.querySelector('[data-scale]'); if (sl) { sl.textContent = `1:1 // ${Math.round(sc * 100)}%`; sl.dataset.final = sl.textContent; } };
-  const fitD = () => { if (!Dst) return; const small = innerWidth <= 760; Dst.style.setProperty('--s', small ? 1 : Dfit.clientWidth / 1280); requestAnimationFrame(notes);
+  const fitD = () => { if (!Dst) return; const small = innerWidth <= 760;
+    /* the hero fills the screen under the header; the 1280 × 710 drawing fits inside it and sits centred */
+    const W = Dfit.clientWidth, H = Dfit.clientHeight, sc = small ? 1 : Math.min(W / 1280, H / 710);
+    Dst.style.setProperty('--s', sc); Dst.style.left = small ? '' : ((W - 1280 * sc) / 2).toFixed(1) + 'px'; Dst.style.top = small ? '' : ((H - 710 * sc) / 2).toFixed(1) + 'px'; requestAnimationFrame(notes);
     Dst.querySelectorAll('[data-w]').forEach((el) => { el.style.transform = 'none'; if (small) return; el.style.transform = `scaleX(${(+el.dataset.w / el.scrollWidth).toFixed(4)})`; }); };
   fitD(); addEventListener('resize', fitD); document.fonts && document.fonts.ready.then(fitD);
   /* Service scenes: markup always; motion attached by the motion layer. */
