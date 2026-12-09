@@ -279,7 +279,11 @@ a.Dnum{text-decoration:none}
 .project__bottom-row{grid-column:1/8;display:flex;flex-direction:column;align-items:flex-start;margin-top:72px}
 .plate--stagger-a .plate__frame{aspect-ratio:1200/511}
 
-.blueprint-grid{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;background-position:-1px -1px}
+.blueprint-grid{position:relative;isolation:isolate}
+/* the grid as two drawable layers: verticals grow down, horizontals grow across; edges closed on every side */
+.blueprint-grid::before,.blueprint-grid::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none}
+.blueprint-grid::before{background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/56px 100%;box-shadow:inset -1px 0 var(--line);clip-path:inset(0 0 calc((1 - var(--gv,1)) * 100%) 0)}
+.blueprint-grid::after{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 56px;box-shadow:inset 0 -1px var(--line);clip-path:inset(0 calc((1 - var(--gh,1)) * 100%) 0 0)}
 .project--industmarine .project__title{font-size:clamp(2.4rem,4.4vw,5rem)}
 .project--industmarine .project__left{grid-column:1/6;background:var(--bg);padding:24px 24px 8px 0;align-self:start}
 .project--industmarine .project__right{grid-column:6/13;align-self:center}
@@ -827,6 +831,14 @@ addEventListener('DOMContentLoaded', () => {
     return { draw: (d = 0) => gsap.to(t, { strokeDashoffset: 0, duration: 2.2, delay: d, ease: 'power2.inOut', overwrite: true }),
              erase: () => gsap.to(t, { strokeDashoffset: L, duration: 1.1, ease: 'power2.in', overwrite: true }) };
   };
+  /* Industmarine's drawing-sheet grid draws in as the section comes up the screen and undraws as it leaves; reversible */
+  $$('.blueprint-grid').forEach((g) => {
+    gsap.set(g, { '--gv': 0, '--gh': 0 });
+    gsap.timeline({ scrollTrigger: { trigger: g, start: 'top 90%', end: 'bottom 10%', scrub: .6 } })
+      .to(g, { '--gv': 1, duration: .3, ease: 'power1.inOut' }, 0).to(g, { '--gh': 1, duration: .3, ease: 'power1.inOut' }, .08)
+      .to(g, { '--gv': 1, duration: .32 }, .38)
+      .to(g, { '--gh': 0, duration: .3, ease: 'power1.inOut' }, .7).to(g, { '--gv': 0, duration: .3, ease: 'power1.inOut' }, .78);
+  });
   $$('.project__num').forEach((el) => { const n = drawable(el);
     ScrollTrigger.create({ trigger: el, start: 'top 88%', end: 'bottom 8%', onEnter: () => n.draw(), onEnterBack: () => n.draw(), onLeave: n.erase, onLeaveBack: n.erase }); });
 
