@@ -63,25 +63,19 @@ README.md has the file-by-file structure and the motion tiers; read it before la
 
 ## Versions
 
-- **v2 (live)**: the current design (peach / deep teal / apricot). Built on branch `redesign`, launched 2026-11-23.
+- **v3 (live, 2026-12-09)**: homepage (`index.html`) and the four case studies (`work/<slug>/`) in the editorial system
+  built on /sample/: light = warm white `#F4F1E9` + ultramarine `#3449D8`, dark = near-black `#11130F` + acid lime `#C5F36A`;
+  Space Grotesk (variable 300–700), Instrument Serif italic accents, JetBrains Mono labels (Google Fonts). Theme key `noah-theme`
+  (light/dark, falls back to the system preference). Homepage CSS/JS are inline in index.html; homepage images in `assets/images/home/`.
+  Case studies share `css/cs.css` + `js/cs.js` (bento layout: hero cell, facts, proudest part, decisions, screens with a lightbox,
+  hard part + phones, outcome + drawn PageSpeed scores; Luumens has the before/after slider). Contact form: contact.js + contact.css,
+  restyled by the alias tokens at the end of cs.css / inline in index.html (`--pink` etc. map to the accent).
+  Still in the v2 design: /concepts/, /colophon/, /404.html (base.css/site.css).
+- **v2**: the peach / deep teal / apricot design, kept on branch `v2`. Its notes below (Design system (v2), hero, travelling stop,
+  page transitions, gallery engine) describe that branch and the pages still on it.
 - **v1**: the previous site (Darkroom / Daylight, mint accent) is kept on branch `v1`. To revert the live
-  site, reset `main` to `v1` (or redeploy that commit from Cloudflare Pages → Deployments). Never delete `v1`.
-
-## Design system (v2)
-
-- Palette, 60 / 30 / 10. Light: peach `#F8DBC1` ground, deep teal `#0E1718` ink and bands, apricot
-  `#F2A65A` for buttons and fills; burnt apricot `#944810` for accent text and thin marks (apricot is too
-  faint on peach). Dark: deep teal ground, peach ink, apricot accent; panels `#15292B`. No pink anywhere.
-- Use the tokens in `css/base.css` (`--bg`, `--bg-2`, `--ink`, `--muted`, `--line`, `--pink` = apricot
-  fill, `--pink-ink` / `--mark` = accent text and marks, `--teal` = small labels, `--on-pink`), never literal
-  colours, except inside illustrations (service scenes) and the blinds (`theme.js` GROUND).
-- Type: Archivo variable (width 62–125, weight 100–900) for everything; Geist Mono 400 for labels.
-  Self-hosted in `assets/fonts/`.
-- Wordmark: lowercase "noah" + square full stop; folds to "n." on scroll (homepage). Favicon unchanged.
-- Theme: dark by default; the choice is stored in localStorage `noah-theme` and applied by the inline
-  `<head>` script before paint. Switching runs the blinds transition (`js/theme.js`).
-- Motion: expo / power curves; small springs only on arrows and dots. Every effect has a touch version and
-  a reduced-motion path (instant theme switch, no gallery animation, video posters).
+  site, reset `main` to `v2` or `v1` (or redeploy that commit from Cloudflare Pages → Deployments). Never delete `v1` or `v2`.
+- /sample/ (noindex, unlinked) keeps the working copy of the v3 homepage and the three Luumens layout options (`/sample/work/luumens/a|b|c/`).
 
 ## Stack and conventions
 
