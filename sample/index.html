@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('noah-sample-theme');if(/^(forest|oxblood|espresso|midnight|aubergine)$/.test(t))document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 /* VOICE: editorial exhibition catalogue, quiet and exact.
    IDEA: a printed portfolio spread — plates, captions, a ledger.
@@ -19,12 +19,13 @@
 :root{--bg:#0e0e0d;--forest:#13221b;--ink:#ece6d8;--muted:#9d978a;--copper:#c8743f;--copper-ink:#e08a52;--on:#0e0e0d;
   --line:color-mix(in srgb,var(--ink) 14%,transparent);--soft:color-mix(in srgb,var(--ink) 84%,var(--bg));
   --sans:'Space Grotesk',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace;--ease:cubic-bezier(.77,0,.18,1);--pad:clamp(16px,4vw,56px);color-scheme:dark}
-[data-palette=teal]{--bg:#0E1718;--forest:#15292B;--ink:#F8DBC1;--muted:#a99b8b;--copper:#F2A65A;--copper-ink:#F2A65A;--on:#0E1718}
-[data-palette=paper]{--bg:#F1ECE2;--forest:#E3DACA;--ink:#17140F;--muted:#6b6458;--copper:#D2401E;--copper-ink:#B3341A;--on:#F8F4EC;color-scheme:light}
-[data-palette=oxblood]{--bg:#150B0B;--forest:#2B1513;--ink:#EFE3CF;--muted:#a8977f;--copper:#C9973F;--copper-ink:#DDAE5A;--on:#150B0B}
-[data-palette=ink]{--bg:#0B1220;--forest:#15213A;--ink:#E8E4DA;--muted:#8f97a8;--copper:#E2683C;--copper-ink:#F07A4E;--on:#0B1220}
-[data-palette=stone]{--bg:#E6E4DC;--forest:#D3D6C8;--ink:#1B1F1A;--muted:#5d6459;--copper:#46683A;--copper-ink:#3C5A31;--on:#F3F2EC;color-scheme:light}
-body,.masthead,.surface-forest,.contact-footer,.drawer{transition:background-color .6s,color .6s,box-shadow .6s}
+/* Themes: --bg background, --forest surface, --ink text, --muted secondary text, --copper accent fill, --copper-ink accent text, --line border, --on text on accent. */
+[data-theme=forest]{--bg:#101B17;--forest:#1C3028;--ink:#E9E3D5;--muted:#A9A18F;--copper:#B6A078;--copper-ink:#B6A078;--line:#2B3932;--on:#101B17}
+[data-theme=oxblood]{--bg:#1A1113;--forest:#351B22;--ink:#F1E9DF;--muted:#B9A99B;--copper:#A85C58;--copper-ink:#C48A84;--line:#3A292D;--on:#F1E9DF}
+[data-theme=espresso]{--bg:#171513;--forest:#29231E;--ink:#EAE0CF;--muted:#B5A58E;--copper:#C49A67;--copper-ink:#C49A67;--line:#393128;--on:#171513}
+[data-theme=midnight]{--bg:#0C121A;--forest:#172333;--ink:#E8EAF0;--muted:#A1A9B4;--copper:#7894AD;--copper-ink:#8FA8BF;--line:#283442;--on:#0C121A}
+[data-theme=aubergine]{--bg:#151019;--forest:#292033;--ink:#EEE8F0;--muted:#B6A9BF;--copper:#9B83B5;--copper-ink:#AE99C6;--line:#393044;--on:#151019}
+.theming *:not(.plate__frame):not(img):not([data-hero-line]),.theming{transition:background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease,-webkit-text-stroke-color .3s ease!important}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -43,7 +44,7 @@ a{color:inherit}
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<p class="sample-note">Sample homepage with real project screenshots. Try the colour palettes, bottom right. Not the live homepage.</p>
+<p class="sample-note">Sample homepage with real project screenshots. Switch between six colour themes with the Theme button at the bottom. Not the live homepage.</p>
 
 <style>
 .masthead{position:sticky;top:0;z-index:40;background:transparent;border-bottom:1px solid transparent;transition:background .4s,border-color .4s}
@@ -443,31 +444,52 @@ a{color:inherit}
 </main>
 
 <style>
-.pal{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 12px 32px -12px rgba(0,0,0,.5)}
-.pal__name{font:500 12px var(--mono);letter-spacing:.04em;margin-right:6px;min-width:10.5em;white-space:nowrap}
-.pal button{width:36px;height:36px;padding:0;border:1px solid var(--line);cursor:pointer;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%)}
-.pal button[aria-pressed=true]{outline:2px solid var(--copper-ink);outline-offset:2px}
-@media (max-width:600px){.pal{left:12px;right:12px;bottom:12px;justify-content:space-between}.pal__name{min-width:0;font-size:11px}.pal button{width:32px;height:32px}}
+.pal{position:fixed;right:16px;bottom:16px;z-index:50;font:500 12px/1.2 var(--mono);letter-spacing:.04em;color:var(--ink)}
+.pal__btn{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font:inherit;letter-spacing:inherit;cursor:pointer;box-shadow:0 14px 34px -14px rgba(0,0,0,.6)}
+.pal__btn .k{color:var(--muted);text-transform:uppercase}
+.pal__btn .v{white-space:nowrap}
+.pal__btn .c{color:var(--copper-ink);transition:transform .3s var(--ease)}
+.pal__btn[aria-expanded=true] .c{transform:rotate(180deg)}
+.pal__sw{display:flex;gap:0;flex:none}
+.pal__sw i{width:14px;height:14px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);margin-left:-1px}
+.pal__panel{position:absolute;right:0;bottom:calc(100% + 8px);width:min(340px,calc(100vw - 32px));background:var(--bg);border:1px solid var(--line);box-shadow:0 18px 40px -16px rgba(0,0,0,.65)}
+.pal__panel[hidden]{display:none}
+.pal__head{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--muted);text-transform:uppercase}
+.pal__opt{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 16px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
+.pal__opt:last-child{border-bottom:0}
+.pal__opt:hover{background:var(--forest)}
+.pal__no{color:var(--muted)}
+.pal__opt[aria-checked=true]{background:var(--forest)}
+.pal__opt[aria-checked=true] .pal__no{color:var(--copper-ink)}
+.pal__opt[aria-checked=true] .pal__label::after{content:' ✓';color:var(--copper-ink)}
+@media (max-width:600px){.pal{left:12px;right:12px;bottom:12px}.pal__btn{width:100%;justify-content:space-between}.pal__panel{width:100%}.pal__btn .k{display:none}}
 </style>
-<div class="pal" role="group" aria-label="Colour palette">
-  <span class="pal__name" aria-live="polite">Charcoal &amp; copper</span>
-  <button type="button" data-p="" data-n="Charcoal &amp; copper" style="--a:#0e0e0d;--b:#c8743f" aria-label="Charcoal and copper (Gemini)"></button>
-  <button type="button" data-p="teal" data-n="Teal &amp; apricot" style="--a:#0E1718;--b:#F2A65A" aria-label="Teal and apricot (current site)"></button>
-  <button type="button" data-p="paper" data-n="Paper &amp; vermilion" style="--a:#F1ECE2;--b:#D2401E" aria-label="Paper and vermilion"></button>
-  <button type="button" data-p="oxblood" data-n="Oxblood &amp; brass" style="--a:#150B0B;--b:#C9973F" aria-label="Oxblood and brass"></button>
-  <button type="button" data-p="ink" data-n="Ink blue &amp; flame" style="--a:#0B1220;--b:#E2683C" aria-label="Ink blue and flame"></button>
-  <button type="button" data-p="stone" data-n="Stone &amp; moss" style="--a:#E6E4DC;--b:#46683A" aria-label="Stone and moss"></button>
+<div class="pal">
+  <div class="pal__panel" id="pal-panel" hidden role="radiogroup" aria-label="Colour theme"><div class="pal__head"><span>Colour theme</span><span>6 directions</span></div><button type="button" role="radio" class="pal__opt" data-p="" data-n="Charcoal &amp; Copper"><span class="pal__no">01</span><span class="pal__label">Charcoal &amp; Copper</span><span class="pal__sw" aria-hidden="true"><i style="background:#0e0e0d"></i><i style="background:#13221b"></i><i style="background:#c8743f"></i></span></button><button type="button" role="radio" class="pal__opt" data-p="forest" data-n="Forest &amp; Parchment"><span class="pal__no">02</span><span class="pal__label">Forest &amp; Parchment</span><span class="pal__sw" aria-hidden="true"><i style="background:#101B17"></i><i style="background:#1C3028"></i><i style="background:#B6A078"></i></span></button><button type="button" role="radio" class="pal__opt" data-p="oxblood" data-n="Oxblood &amp; Bone"><span class="pal__no">03</span><span class="pal__label">Oxblood &amp; Bone</span><span class="pal__sw" aria-hidden="true"><i style="background:#1A1113"></i><i style="background:#351B22"></i><i style="background:#A85C58"></i></span></button><button type="button" role="radio" class="pal__opt" data-p="espresso" data-n="Espresso &amp; Champagne"><span class="pal__no">04</span><span class="pal__label">Espresso &amp; Champagne</span><span class="pal__sw" aria-hidden="true"><i style="background:#171513"></i><i style="background:#29231E"></i><i style="background:#C49A67"></i></span></button><button type="button" role="radio" class="pal__opt" data-p="midnight" data-n="Midnight &amp; Silver"><span class="pal__no">05</span><span class="pal__label">Midnight &amp; Silver</span><span class="pal__sw" aria-hidden="true"><i style="background:#0C121A"></i><i style="background:#172333"></i><i style="background:#7894AD"></i></span></button><button type="button" role="radio" class="pal__opt" data-p="aubergine" data-n="Aubergine &amp; Lavender"><span class="pal__no">06</span><span class="pal__label">Aubergine &amp; Lavender</span><span class="pal__sw" aria-hidden="true"><i style="background:#151019"></i><i style="background:#292033"></i><i style="background:#9B83B5"></i></span></button></div>
+  <button type="button" class="pal__btn" aria-expanded="false" aria-controls="pal-panel"><span class="k">Theme</span><span class="pal__sw" aria-hidden="true"></span><span class="v"></span><span class="c" aria-hidden="true">▴</span></button>
 </div>
 
 <script>
 {
-  const palBtns = [...document.querySelectorAll('.pal button')], palName = document.querySelector('.pal__name');
-  const setPal = (k) => { const b = palBtns.find((x) => x.dataset.p === k) || palBtns[0];
-    if (b.dataset.p) document.documentElement.dataset.palette = b.dataset.p; else delete document.documentElement.dataset.palette;
-    palBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); palName.textContent = b.dataset.n;
-    try { localStorage.setItem('noah-sample-palette', b.dataset.p); } catch (e) {} };
-  palBtns.forEach((b) => b.addEventListener('click', () => setPal(b.dataset.p)));
-  let saved = ''; try { saved = localStorage.getItem('noah-sample-palette') || ''; } catch (e) {} setPal(saved);
+  const pal = document.querySelector('.pal'), palBtn = pal.querySelector('.pal__btn'), palPanel = pal.querySelector('.pal__panel'), opts = [...pal.querySelectorAll('.pal__opt')];
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches; let themT;
+  const setTheme = (k, animate) => {
+    const o = opts.find((x) => x.dataset.p === k) || opts[0], root = document.documentElement;
+    if (animate && !rm) { root.classList.add('theming'); clearTimeout(themT); themT = setTimeout(() => root.classList.remove('theming'), 360); }
+    if (o.dataset.p) root.dataset.theme = o.dataset.p; else delete root.dataset.theme;
+    opts.forEach((x) => { x.setAttribute('aria-checked', String(x === o)); x.tabIndex = x === o ? 0 : -1; });
+    palBtn.querySelector('.v').textContent = o.dataset.n.replace('&amp;', '&'); palBtn.querySelector('.pal__sw').innerHTML = o.querySelector('.pal__sw').innerHTML;
+    palBtn.setAttribute('aria-label', 'Colour theme: ' + palBtn.querySelector('.v').textContent);
+    try { localStorage.setItem('noah-sample-theme', o.dataset.p); } catch (e) {}
+  };
+  const openPal = (v) => { palPanel.hidden = !v; palBtn.setAttribute('aria-expanded', String(v)); if (v) (opts.find((x) => x.tabIndex === 0) || opts[0]).focus(); };
+  palBtn.addEventListener('click', () => openPal(palPanel.hidden));
+  opts.forEach((o, i) => { o.addEventListener('click', () => setTheme(o.dataset.p, true));
+    o.addEventListener('keydown', (e) => { const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+      if (d) { e.preventDefault(); const n = opts[(i + d + opts.length) % opts.length]; n.focus(); setTheme(n.dataset.p, true); } }); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !palPanel.hidden) { openPal(false); palBtn.focus(); } });
+  addEventListener('pointerdown', (e) => { if (!palPanel.hidden && !pal.contains(e.target)) openPal(false); });
+  setTheme(document.documentElement.dataset.theme || '', false);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const y = document.getElementById('copyright-year'); if (y) y.textContent = `© ${Math.max(2026, new Date().getFullYear())} Noah Zaw Min Htut`;
 
