@@ -58,8 +58,6 @@ a{color:inherit}
 
 <style>
 .masthead{position:sticky;top:0;z-index:40;background:transparent;border-bottom:1px solid transparent;transition:background .4s,border-color .4s}
-.masthead.is-up{transform:none}
-@media (min-width:761px){.masthead{position:fixed;left:0;right:0;top:0;transform:translateY(-105%);transition:transform .6s var(--ease),background .4s,border-color .4s}.masthead.is-up{transform:none}}
 .masthead--scrolled{background:color-mix(in srgb,var(--bg) 94%,transparent);border-color:var(--line)}
 .masthead__inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
 .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
@@ -128,17 +126,11 @@ a{color:inherit}
 [data-parallax]{will-change:transform}
 
 .dh{position:relative;overflow-x:clip;border-bottom:1px solid var(--line)}
-.Dfit{position:relative;width:100%;aspect-ratio:1280/800;overflow:hidden}
-.Dst{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;transform:scale(var(--s,1))}
+.Dfit{position:relative;width:100%;aspect-ratio:1280/760;overflow:hidden}
+.Dst{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;transform:scale(var(--s,1)) translateY(-40px)}
 .Dst>*{position:absolute}
 .Dst .m{font:400 10px/1 var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
 .Dst .vl{width:1px;background:var(--line)}.Dst .hl{height:1px;background:var(--line)}
-.Dbrand{left:72px;top:17px;display:flex;align-items:baseline;gap:10px;font:700 22px/1 var(--sans);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
-.Dbrand em{font-style:normal}.Dbrand b{color:var(--copper)}.Dbrand span{font:500 11px var(--mono);color:var(--muted)}
-.Dlinks{left:514px;top:23px;width:694px;display:flex;align-items:center;justify-content:space-between;font:500 12px/1 var(--mono);letter-spacing:.08em}
-.Dlinks a{color:var(--ink);text-decoration:none}.Dlinks a:hover{color:var(--copper-ink)}
-.Dlinks i{font-style:normal;color:var(--line);font-weight:400}
-.Dpill{left:1039px;top:58px;width:170px;height:19px;border:1px solid var(--line);border-top:0;border-radius:0 0 6px 6px;background:var(--bg-2);display:grid;place-items:center}
 .Dline{white-space:nowrap;transform-origin:0 0;color:var(--ink);font:700 106px/1 var(--sans);letter-spacing:-.035em;text-transform:uppercase}
 .Dser{font:400 italic 114px/1 var(--serif);color:var(--copper-ink);letter-spacing:-.01em;text-transform:none}
 .Dnum{font:700 90px/1 var(--sans);color:var(--num-fill);-webkit-text-stroke:1px var(--num-stroke);letter-spacing:-.05em}
@@ -157,13 +149,13 @@ a{color:inherit}
 .Dsv text,.Dsv .spin circle[r="2.5"]{fill:var(--d-stroke)}
 .Dsv .tri{fill:var(--bg)}
 .Dvt{writing-mode:vertical-rl;rotate:180deg}
-.gsw .dh .Dline,.gsw .dh .Dlede,.gsw .dh .Dcta,.gsw .dh .Dt,.gsw .dh .Dsv,.gsw .dh .m,.gsw .dh .Dbrand,.gsw .dh .Dlinks{opacity:0;animation:gsfail .01s 2.5s forwards}
+.gsw .dh .Dline,.gsw .dh .Dlede,.gsw .dh .Dcta,.gsw .dh .Dt,.gsw .dh .Dsv,.gsw .dh .m,.gsw .masthead{opacity:0;animation:gsfail .01s 2.5s forwards}
 @keyframes gsfail{to{opacity:1}}
 @media (max-width:760px){
   .Dfit{aspect-ratio:auto;overflow:visible}
   .Dst{position:static;width:auto;height:auto;transform:none;padding:24px var(--pad) 48px;display:flex;flex-direction:column;gap:14px}
   .Dst>*,.Dst h1 .Dline{position:static!important}.Dst h1 .Dline{display:block;white-space:normal}.Dst .m{white-space:normal}
-  .Dsv,.Dst .deco,.Dlinks,.Dpill,.Dst .Dvt,.Dbrand,.Dnum,.Dstruct{display:none}
+  .Dsv,.Dst .deco,.Dst .Dvt,.Dnum,.Dstruct{display:none}
   .Dline{font-size:13vw!important;transform:none!important}.Dser{font-size:12vw!important}
   .Dt{width:100%!important;height:auto!important;aspect-ratio:16/10}.Dcta{width:auto}.Dlede{font-size:13px}.Dlede br{display:none}
 }
@@ -171,12 +163,8 @@ a{color:inherit}
 <section class="hero dh" id="hero" aria-label="Introduction">
  <div class="Dfit" id="Dfit"><div class="Dst" id="Dst">
   <span class="vl deco" style="left:36px;top:0;height:800px"></span><span class="vl deco" style="left:1244px;top:0;height:800px"></span>
-  <span class="hl deco" style="left:36px;top:58px;width:1208px"></span><span class="vl deco" style="left:478px;top:0;height:58px"></span>
+  <span class="hl deco" style="left:36px;top:58px;width:1208px"></span>
   <span class="hl deco" style="left:36px;top:778px;width:1208px"></span>
-  <a class="Dbrand" href="#hero"><em>NOAH<b>.</b></em><span>[SG]</span></a>
-  <span class="m deco" style="left:209px;top:24px">[01 // SGP]</span>
-  <nav class="Dlinks" aria-label="Primary"><a href="#work">WORK</a><i>/</i><a href="#services">SERVICES</a><i>÷</i><a href="#concepts">CONCEPTS</a><i>/</i><a href="#experience">EXPERIENCE</a><i>÷</i><a href="/assets/docs/Zaw_Min_Htut_Resume_2026.pdf">RÉSUMÉ</a><i>/</i><a href="#contact">CONTACT</a></nav>
-  <span class="Dpill"><span class="m">Studio // SG_2026 // [Active]</span></span>
 
   <span class="Dline Dnum" style="left:74px;top:126px" aria-hidden="true">01</span>
   <h1 id="hero-title" style="margin:0;position:static" aria-label="Digital experiences. Independent design and engineering."><span class="Dline" style="position:absolute;left:216px;top:113px">Digital</span><span class="Dline" style="position:absolute;left:72px;top:207px">Experiences</span><span class="Dline Dser" style="position:absolute;left:70px;top:304px">Independent DESIGN</span><span class="Dline" style="position:absolute;left:72px;top:421px">&amp; Engineering.</span></h1>
@@ -378,6 +366,12 @@ a{color:inherit}
 .ledger__arrow{font-size:28px;justify-self:end;transition:transform .5s var(--ease)}
 .ledger__link:hover .ledger__arrow{transform:translateX(8px);color:var(--hov-ink)}
 .ledger li{position:relative;isolation:isolate}
+/* Outline numbers drawn by the motion layer (SVG copy over the text). */
+.is-drawn-num{position:relative;color:transparent!important;-webkit-text-stroke:0!important}
+.Dst .is-drawn-num{position:absolute}
+.numsvg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.numsvg text{fill:none;stroke:var(--num-stroke);stroke-width:1px;font:inherit;letter-spacing:inherit}
+
 /* Service cards: each card acts out its service in a small browser window (ported from the main homepage). */
 .svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.2vw,20px)}
 .svc__item{display:flex;flex-direction:column;gap:22px;padding:16px 16px 22px;background:var(--bg-2);border:1px solid var(--line);outline:none;transition:background-color .5s var(--ease),color .5s var(--ease),translate .6s var(--ease),border-color .5s}
@@ -693,11 +687,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   }
 
   const masthead = document.querySelector('.masthead');
-  const heroEl = document.getElementById('hero'); let lastY = scrollY;
-  const onMast = () => { const y = scrollY, end = heroEl ? heroEl.offsetTop + heroEl.offsetHeight - 80 : 240;
-    masthead.classList.toggle('masthead--scrolled', y > 16);
-    if (innerWidth > 760) { if (y < end || y > lastY + 2) masthead.classList.remove('is-up'); else if (y < lastY - 2) masthead.classList.add('is-up'); }
-    lastY = y; };
+  const onMast = () => masthead.classList.toggle('masthead--scrolled', scrollY > 16);
   addEventListener('scroll', onMast, { passive: true }); onMast();
 
   const menuBtn = document.querySelector('.menu-toggle'), drawer = document.getElementById('mobile-drawer'), closeBtn = document.querySelector('.drawer__close');
@@ -774,6 +764,22 @@ addEventListener('DOMContentLoaded', () => {
     new MutationObserver(() => (drawer.hidden ? lenis.start() : lenis.stop())).observe(drawer, { attributes: true, attributeFilter: ['hidden'] });
   }
 
+  /* Outline numbers drawn stroke by stroke: an SVG copy of the digits sits over the text; its dash runs in on entry and back out on exit. */
+  const NS = 'http://www.w3.org/2000/svg';
+  const drawable = (el) => {
+    const txt = el.textContent.trim(), svg = document.createElementNS(NS, 'svg'), t = document.createElementNS(NS, 'text');
+    svg.setAttribute('class', 'numsvg'); svg.setAttribute('aria-hidden', 'true'); t.textContent = txt; svg.append(t);
+    const place = () => { const m = document.createElement('i'); m.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; el.append(m);
+      const y = m.getBoundingClientRect().top - el.getBoundingClientRect().top; m.remove();
+      const k = el.getBoundingClientRect().height / (el.offsetHeight || 1); t.setAttribute('x', 0); t.setAttribute('y', (y / (k || 1)).toFixed(1)); };
+    el.classList.add('is-drawn-num'); el.append(svg); place(); addEventListener('resize', place);
+    const L = parseFloat(getComputedStyle(el).fontSize) * 26; gsap.set(t, { strokeDasharray: L, strokeDashoffset: L });
+    return { draw: (d = 0) => gsap.to(t, { strokeDashoffset: 0, duration: 2.2, delay: d, ease: 'power2.inOut', overwrite: true }),
+             erase: () => gsap.to(t, { strokeDashoffset: L, duration: 1.1, ease: 'power2.in', overwrite: true }) };
+  };
+  $$('.project__num').forEach((el) => { const n = drawable(el);
+    ScrollTrigger.create({ trigger: el, start: 'top 88%', end: 'bottom 8%', onEnter: () => n.draw(), onEnterBack: () => n.draw(), onLeave: n.erase, onLeaveBack: n.erase }); });
+
   /* Intro: the hero drawing (frame draws, headline rises, drawings trace, screenshots open, labels decode) */
   const mast = document.querySelector('.masthead');
   {
@@ -787,20 +793,20 @@ addEventListener('DOMContentLoaded', () => {
     const decode = (m, d) => { const f = m.dataset.final; let k = 0; const N = 18, CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/·';
       G.delayedCall(d, () => { G.set(m, { opacity: 1 }); const step = () => { m.textContent = f.split('').map((c, i) => (c === ' ' || i < (k / N) * f.length) ? c : CH[(Math.random() * CH.length) | 0]).join(''); if (++k <= N) requestAnimationFrame(step); else m.textContent = f; }; step(); }); };
     G.set($('.vl'), { scaleY: 0, transformOrigin: '50% 0%' }); G.set($('.hl'), { scaleX: 0, transformOrigin: '0% 50%' });
-    G.set(lines.flat(), { yPercent: 115 }); G.set(lede, { yPercent: 110 }); G.set($('.Dnum'), { opacity: 0, x: -30 });
+    G.set(lines.flat(), { yPercent: 115 }); G.set(lede, { yPercent: 110 });
+    const heroNums = $('.Dnum').map(drawable);
     G.set(draw, { strokeDasharray: 1, strokeDashoffset: 1, opacity: 0 });
     G.set(tiles, { clipPath: 'inset(100% 0% 0% 0%)' });
-    G.set([P.querySelector('.Dbrand'), ...$('.Dlinks > *')], { opacity: 0, y: -14 }); G.set(P.querySelector('.Dpill'), { yPercent: -100, opacity: 0 });
+    G.set(mast, { yPercent: -100, autoAlpha: 0 });
     G.set(P.querySelector('.Dcta'), { clipPath: 'inset(0% 100% 0% 0%)' }); G.set($('.Dcta s'), { scale: 0 }); G.set(labels, { opacity: 0 });
     G.set($('.spin'), { opacity: 0 });
     root.classList.remove('gsw');
     const tl = G.timeline({ delay: .1, defaults: { ease: 'expo.out' } })
       .to($('.vl'), { scaleY: 1, duration: 1.4, ease: 'expo.inOut', stagger: .08 }, 0)
       .to($('.hl'), { scaleX: 1, duration: 1.4, ease: 'expo.inOut', stagger: .08 }, .1)
-      .to([P.querySelector('.Dbrand'), ...$('.Dlinks > *')], { opacity: 1, y: 0, duration: .9, stagger: .03 }, .35)
-      .to(P.querySelector('.Dpill'), { yPercent: 0, opacity: 1, duration: .8 }, .7)
+      .to(mast, { yPercent: 0, autoAlpha: 1, duration: 1.2 }, .1)
       .to(lines.flat(), { yPercent: 0, duration: 1.25, stagger: .018 }, .4)
-      .to($('.Dnum'), { opacity: 1, x: 0, duration: 1.4, stagger: .5 }, .7)
+      .add(() => heroNums.forEach((n, i) => n.draw(.5 + i * .5)), .3)
       .to(lede, { yPercent: 0, duration: 1.1, stagger: .08 }, 1.05)
       .to(P.querySelector('.Dcta'), { clipPath: 'inset(0% 0% 0% 0%)', duration: .9, ease: 'expo.inOut' }, 1.2)
       .to($('.Dcta s'), { scale: 1, duration: .5, ease: 'back.out(3)', stagger: .05 }, 1.75);
@@ -809,6 +815,7 @@ addEventListener('DOMContentLoaded', () => {
     tl.to(draw, { opacity: 1, duration: .01, stagger: .03 }, 1.1).to(draw, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut', stagger: .03 }, 1.1)
       .to($('.spin'), { opacity: 1, duration: 1.2, ease: 'power2.out' }, 1.6);
     labels.forEach((m, i) => decode(m, 1.3 + i * .09));
+    ScrollTrigger.create({ trigger: P, start: 'top top', end: 'bottom 25%', onLeave: () => heroNums.forEach((n) => n.erase()), onEnterBack: () => heroNums.forEach((n, i) => n.draw(i * .25)) });
     tl.add(() => {
       draw.forEach((e) => G.set(e, { strokeDasharray: 'none' }));
       $('.flow').forEach((f) => { f.removeAttribute('pathLength'); G.set(f, { strokeDasharray: '5 5', strokeDashoffset: 0 }); G.to(f, { strokeDashoffset: -40, duration: 2.4, ease: 'none', repeat: -1 }); });
@@ -897,9 +904,14 @@ addEventListener('DOMContentLoaded', () => {
     if (w) gsap.fromTo(w, { xPercent: 8 }, { xPercent: -8, ease: 'none', scrollTrigger: { trigger: w.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
-  /* Masthead progress hairline (show/hide lives in the main script) */
+  /* Masthead: hides going down, returns going up; progress hairline */
   const prog = document.createElement('span'); prog.className = 'prog'; mast.append(prog);
   gsap.to(prog, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
+  let hidden = false;
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (self) => {
+    const h = self.scroll() > 240 && self.direction === 1;
+    if (h !== hidden) { hidden = h; gsap.to(mast, { yPercent: h ? -100 : 0, duration: h ? .6 : .8, ease: h ? 'power3.in' : 'expo.out', overwrite: 'auto' }); }
+  } });
 
   /* Pointer: a view cursor on project plates */
   if (fine) {
