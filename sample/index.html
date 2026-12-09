@@ -149,13 +149,16 @@ a{color:inherit}
 .Dsv text,.Dsv .spin circle[r="2.5"]{fill:var(--d-stroke)}
 .Dsv .tri{fill:var(--bg)}
 .Dvt{writing-mode:vertical-rl;rotate:180deg}
+.Dst .dm{font-size:10px;letter-spacing:.06em;color:var(--muted)}
+.Dst [data-type]{font-size:9px}
+
 .gsw .dh .Dline,.gsw .dh .Dlede,.gsw .dh .Dcta,.gsw .dh .Dt,.gsw .dh .Dsv,.gsw .dh .m,.gsw .masthead{opacity:0;animation:gsfail .01s 2.5s forwards}
 @keyframes gsfail{to{opacity:1}}
 @media (max-width:760px){
   .Dfit{aspect-ratio:auto;overflow:visible}
   .Dst{position:static;width:auto;height:auto;transform:none;padding:24px var(--pad) 48px;display:flex;flex-direction:column;gap:14px}
   .Dst>*,.Dst h1 .Dline{position:static!important}.Dst h1 .Dline{display:block;white-space:normal}.Dst .m{white-space:normal}
-  .Dsv,.Dst .deco,.Dst .Dvt,.Dnum,.Dstruct{display:none}
+  .Dsv,.Dst .deco,.Dst .Dvt,.Dnum,.Dstruct,.Dst .dm{display:none}
   .Dline{font-size:13vw!important;transform:none!important}.Dser{font-size:12vw!important}
   .Dt{width:100%!important;height:auto!important;aspect-ratio:16/10}.Dcta{width:auto}.Dlede{font-size:13px}.Dlede br{display:none}
 }
@@ -172,6 +175,12 @@ a{color:inherit}
   <a class="Dcta" href="#work"><s style="left:-4px;top:-4px"></s><s style="right:-4px;top:-4px"></s><s style="left:-4px;bottom:-4px"></s><s style="right:-4px;bottom:-4px"></s>EXPLORE SELECTED WORK <b>[→]</b></a>
   <span class="m" style="left:72px;top:705px">Index // 01–04</span>
 
+  <span class="m dm" data-meas="g" style="left:747px;top:97px">W: — | H: —</span>
+  <span class="m dm" data-meas="l" style="left:1038px;top:214px">W: — | H: —</span>
+  <span class="m dm" data-meas="v" style="left:854px;top:731px">W: — | H: —</span>
+  <span class="m dm" data-type="sans" data-tpl="Space Grotesk Bold · {fs}px · tracking −3.5%" style="left:72px;top:523px"></span>
+  <span class="m dm" data-type="serif" data-tpl="Instrument Serif|Italic · {fs}px" style="left:898px;top:378px;line-height:1.5"></span>
+  <span class="m dm" data-scale style="left:398px;top:667px">1:1 // 100%</span>
   <figure data-k="g" class="Dt" style="left:747px;top:125px;width:238px;height:137px;margin:0"><img src="/sample/img/ganko-a.webp" alt="Ganko.sg homepage" width="1200" height="800" style="transform:scale(1.5);transform-origin:50% 0"></figure>
   <span class="m" style="left:907px;top:269px">Case 01 // Ganko</span>
   <figure data-k="l" class="Dt" style="left:1038px;top:245px;width:171px;height:160px;margin:0"><img src="/sample/img/hero-b.webp" alt="Luumens homepage" width="1200" height="750" style="object-position:30% 50%"></figure>
@@ -193,7 +202,10 @@ a{color:inherit}
     
     
     <path class="k" d="M63 225 v75 M60 225 h6 M60 300 h6 M72 516 h12 M160 516 H275 M160 512 v8 M275 512 v8"/>
-    <text x="72" y="527" font-family="JetBrains Mono" font-size="6">0 55</text><text x="160" y="527" font-family="JetBrains Mono" font-size="6">0</text><text x="270" y="527" font-family="JetBrains Mono" font-size="6">25</text>
+    <!-- axis glyph (x / y / z) -->
+    <path class="k" d="M626 146 V114" marker-end="url(#ah)"/><path class="k" d="M626 146 H658" marker-end="url(#ah)"/><path class="k" d="M626 146 L650 122" marker-end="url(#ah)" opacity=".7"/>
+    <!-- scale bracket -->
+    <path class="k" d="M388 652 V694 M384 652 H392 M384 694 H392"/>
     <!-- CTA ruler -->
     <path class="k" d="M302 711 H374 M302 707 V711 M308 708 V711 M314 708 V711 M320 708 V711 M326 708 V711 M332 708 V711 M338 708 V711 M344 708 V711 M350 708 V711 M356 708 V711 M362 708 V711 M368 708 V711 M374 707 V711" opacity=".7"/>
     <!-- Ganko dims + arrow to Luumens -->
@@ -654,7 +666,13 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
   /* Hero: the 1280 × 800 drawing scales to the window; each headline line is condensed to its drawn width. */
   const Dfit = document.getElementById('Dfit'), Dst = document.getElementById('Dst');
-  const fitD = () => { if (!Dst) return; const small = innerWidth <= 760; Dst.style.setProperty('--s', small ? 1 : Dfit.clientWidth / 1280);
+  /* live design notes: rendered size of each screenshot, the type at its rendered size, and the drawing's scale */
+  const notes = () => { if (!Dst) return; const sc = innerWidth <= 760 ? 1 : Dfit.clientWidth / 1280;
+    Dst.querySelectorAll('[data-meas]').forEach((m) => { const t = Dst.querySelector(`.Dt[data-k="${m.dataset.meas}"]`); if (!t) return; const r = t.getBoundingClientRect(); m.textContent = `W: ${Math.round(r.width)}px | H: ${Math.round(r.height)}px`; m.dataset.final = m.textContent; });
+    Dst.querySelectorAll('[data-type]').forEach((m) => { const el = Dst.querySelector(m.dataset.type === 'serif' ? '.Dser' : 'h1 .Dline:not(.Dser)'); const fs = Math.round(parseFloat(getComputedStyle(el).fontSize) * sc);
+      m.innerHTML = m.dataset.tpl.replace('{fs}', fs).split('|').join('<br>'); m.dataset.final = m.textContent; });
+    const sl = Dst.querySelector('[data-scale]'); if (sl) { sl.textContent = `1:1 // ${Math.round(sc * 100)}%`; sl.dataset.final = sl.textContent; } };
+  const fitD = () => { if (!Dst) return; const small = innerWidth <= 760; Dst.style.setProperty('--s', small ? 1 : Dfit.clientWidth / 1280); requestAnimationFrame(notes);
     Dst.querySelectorAll('[data-w]').forEach((el) => { el.style.transform = 'none'; if (small) return; el.style.transform = `scaleX(${(+el.dataset.w / el.scrollWidth).toFixed(4)})`; }); };
   fitD(); addEventListener('resize', fitD); document.fonts && document.fonts.ready.then(fitD);
   /* Service scenes: markup always; motion attached by the motion layer. */
@@ -783,8 +801,8 @@ addEventListener('DOMContentLoaded', () => {
     const lede = hasSplit ? SplitText.create(P.querySelector('.Dlede'), { type: 'lines', mask: 'lines' }).lines : [P.querySelector('.Dlede')];
     const draw = $('.Dsv path, .Dsv circle').filter((e) => !e.closest('.spin') && !e.closest('marker'));
     draw.forEach((e) => e.setAttribute('pathLength', 1));
-    const tiles = $('.Dt'), labels = $('.Dst .m').filter((m) => !m.querySelector('a'));
-    labels.forEach((m) => { m.dataset.final = m.textContent; });
+    const tiles = $('.Dt'), labels = $('.Dst .m').filter((m) => !m.querySelector('a, br'));
+    labels.forEach((m) => { m.dataset.final = m.dataset.final || m.textContent; });
     const decode = (m, d) => { const f = m.dataset.final; let k = 0; const N = 18, CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/·';
       G.delayedCall(d, () => { G.set(m, { opacity: 1 }); const step = () => { m.textContent = f.split('').map((c, i) => (c === ' ' || i < (k / N) * f.length) ? c : CH[(Math.random() * CH.length) | 0]).join(''); if (++k <= N) requestAnimationFrame(step); else m.textContent = f; }; step(); }); };
     G.set($('.vl'), { scaleY: 0, transformOrigin: '50% 0%' }); G.set($('.hl'), { scaleX: 0, transformOrigin: '0% 50%' });
