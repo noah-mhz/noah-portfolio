@@ -5,55 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Homepage sample · Noah Zaw Min Htut</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="claude:search" content="A sample homepage for a web designer and developer's portfolio, built from a supplied editorial design. Near-black ground, deep forest bands, ivory type and copper accents, with oversized grotesk headlines, serif italics, monospace metadata and layered project screenshots. Sections cover selected work, services, concepts, experience and contact.">
+<meta name="claude:search" content="A sample homepage for a web designer and developer's portfolio, built from a supplied editorial design. Light mode in warm white and ultramarine, dark mode in near-black and acid lime, with oversized grotesk headlines, serif italics, monospace metadata and layered project screenshots. Sections cover selected work, services, concepts, experience and contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('noah-sample-theme');if(/^(cobalt|vermilion|lime|ultramarine|signal|plum)$/.test(t))document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>document.documentElement.classList.add('js');var t;try{t=localStorage.getItem('noah-sample-mode')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t</script>
 <style>
 /* VOICE: editorial exhibition catalogue, quiet and exact.
    IDEA: a printed portfolio spread — plates, captions, a ledger.
    PICTURE: real screenshots of Noah's sites, layered as plates.
-   COLOUR and TYPE: charcoal, forest, ivory, copper; Space Grotesk, Instrument Serif italic, JetBrains Mono.
+   COLOUR and TYPE: light = warm white + ultramarine, dark = near-black + acid lime; Space Grotesk, Instrument Serif italic, JetBrains Mono.
    LAYOUT: 12-column grid, hairline dividers, sharp corners, each section its own composition. */
-:root{--bg:#0e0e0d;--forest:#13221b;--ink:#ece6d8;--muted:#9d978a;--copper:#c8743f;--copper-ink:#e08a52;--on:#0e0e0d;
-  --line:color-mix(in srgb,var(--ink) 14%,transparent);--soft:color-mix(in srgb,var(--ink) 84%,var(--bg));
-  --sans:'Space Grotesk',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace;--ease:cubic-bezier(.77,0,.18,1);--pad:clamp(16px,4vw,56px);color-scheme:dark}
-/* Themes. Root: --bg background, --ink text, --muted secondary text, --line borders, --copper accent fill, --copper-ink accent text,
-   --on text on an accent fill, --num-* project numbers, --hov* services hover. Surfaces: three slots per theme (s1 = Luumens band,
-   s2 = Concepts and the menu drawer, s3 = contact footer), each with its own bg / ink / muted / line / accent / fill / on. */
-:root{--num-fill:transparent;--num-stroke:var(--copper);--hov:#13221b;--hov-ink:var(--ink);--hov-muted:var(--muted);
-  --s1-bg:#13221b;--s1-ink:#ece6d8;--s1-muted:#9d978a;--s1-line:rgba(236,230,216,.14);--s1-acc:#e08a52;--s1-fill:#c8743f;--s1-on:#0e0e0d;
-  --s2-bg:#13221b;--s2-ink:#ece6d8;--s2-muted:#9d978a;--s2-line:rgba(236,230,216,.14);--s2-acc:#e08a52;--s2-fill:#c8743f;--s2-on:#0e0e0d;
-  --s3-bg:#13221b;--s3-ink:#ece6d8;--s3-muted:#9d978a;--s3-line:rgba(236,230,216,.14);--s3-acc:#e08a52;--s3-fill:#c8743f;--s3-on:#0e0e0d}
-[data-theme=cobalt]{--bg:#080A25;--ink:#F4F4F0;--muted:#AEB9E8;--line:#303A91;--copper:#FF5A36;--copper-ink:#FF6B4A;--on:#080A25;--num-fill:#101BFF;--num-stroke:#101BFF;--hov:#101BFF;--hov-ink:#F4F4F0;--hov-muted:#DCE3FF;
-  --s1-bg:#DCE3FF;--s1-ink:#080A25;--s1-muted:#3A4170;--s1-line:#B4BFEB;--s1-acc:#101BFF;--s1-fill:#101BFF;--s1-on:#F4F4F0;
-  --s2-bg:#101BFF;--s2-ink:#F4F4F0;--s2-muted:#DCE3FF;--s2-line:#4A53FF;--s2-acc:#DCE3FF;--s2-fill:#FF5A36;--s2-on:#080A25;
-  --s3-bg:#101BFF;--s3-ink:#F4F4F0;--s3-muted:#DCE3FF;--s3-line:#4A53FF;--s3-acc:#DCE3FF;--s3-fill:#FF5A36;--s3-on:#080A25}
-[data-theme=vermilion]{--bg:#F1EBDD;--ink:#171717;--muted:#6D665C;--line:#C4B7A2;--copper:#E7472F;--copper-ink:#B5301B;--on:#171717;--num-fill:#E7472F;--num-stroke:#E7472F;--hov:#E7472F;--hov-ink:#171717;--hov-muted:#2b0f09;color-scheme:light;
-  --s1-bg:#D6C8AE;--s1-ink:#171717;--s1-muted:#4F483E;--s1-line:#B8A98E;--s1-acc:#8E220C;--s1-fill:#E7472F;--s1-on:#171717;
-  --s2-bg:#F5B9A6;--s2-ink:#171717;--s2-muted:#5A3A30;--s2-line:#E29C86;--s2-acc:#8A2412;--s2-fill:#171717;--s2-on:#F5B9A6;
-  --s3-bg:#E7472F;--s3-ink:#171717;--s3-muted:#260C06;--s3-line:#C93A24;--s3-acc:#171717;--s3-fill:#171717;--s3-on:#F1EBDD}
-[data-theme=lime]{--bg:#101210;--ink:#E8E9DF;--muted:#A6ADA0;--line:#41483E;--copper:#D5FF38;--copper-ink:#D5FF38;--on:#101210;--num-fill:#D5FF38;--num-stroke:#D5FF38;--hov:#D5FF38;--hov-ink:#101210;--hov-muted:#2f3a10;
-  --s1-bg:#343A32;--s1-ink:#E8E9DF;--s1-muted:#BAC1B3;--s1-line:#4F574B;--s1-acc:#D5FF38;--s1-fill:#D5FF38;--s1-on:#101210;
-  --s2-bg:#53634A;--s2-ink:#F1F2EA;--s2-muted:#E3E8DD;--s2-line:#687A5E;--s2-acc:#D5FF38;--s2-fill:#D5FF38;--s2-on:#101210;
-  --s3-bg:#D5FF38;--s3-ink:#101210;--s3-muted:#3A4612;--s3-line:#B4DA2A;--s3-acc:#101210;--s3-fill:#101210;--s3-on:#D5FF38}
-[data-theme=ultramarine]{--bg:#F5F2E9;--ink:#161616;--muted:#686868;--line:#D1CEC4;--copper:#E6B84A;--copper-ink:#233BDB;--on:#161616;--num-fill:#233BDB;--num-stroke:#233BDB;--hov:#233BDB;--hov-ink:#F5F2E9;--hov-muted:#C8D0F5;color-scheme:light;
-  --s1-bg:#233BDB;--s1-ink:#F5F2E9;--s1-muted:#C8D0F5;--s1-line:#4A5FE3;--s1-acc:#F5D27A;--s1-fill:#E6B84A;--s1-on:#161616;
-  --s2-bg:#C8D0F5;--s2-ink:#161616;--s2-muted:#3C4366;--s2-line:#A7B2E8;--s2-acc:#1A2DB0;--s2-fill:#233BDB;--s2-on:#F5F2E9;
-  --s3-bg:#233BDB;--s3-ink:#F5F2E9;--s3-muted:#C8D0F5;--s3-line:#4A5FE3;--s3-acc:#F5D27A;--s3-fill:#E6B84A;--s3-on:#161616}
-[data-theme=signal]{--bg:#171918;--ink:#EAE5D9;--muted:#B6B9AF;--line:#383E39;--copper:#FF5722;--copper-ink:#FF6A3D;--on:#171918;--num-fill:#FF5722;--num-stroke:#FF5722;--hov:#FF5722;--hov-ink:#171918;--hov-muted:#3d1406;
-  --s1-bg:#747A72;--s1-ink:#000000;--s1-muted:#0B0C0B;--s1-line:#8C9289;--s1-acc:#000000;--s1-fill:#FF5722;--s1-on:#000000;
-  --s2-bg:#F0B68D;--s2-ink:#171918;--s2-muted:#5A3C28;--s2-line:#D99D72;--s2-acc:#7A2408;--s2-fill:#171918;--s2-on:#F0B68D;
-  --s3-bg:#FF5722;--s3-ink:#171918;--s3-muted:#4A1A0A;--s3-line:#E5481A;--s3-acc:#171918;--s3-fill:#171918;--s3-on:#FF5722}
-[data-theme=plum]{--bg:#100C14;--ink:#F2EAF0;--muted:#BCAFC3;--line:#49344F;--copper:#F04BC8;--copper-ink:#F04BC8;--on:#100C14;--num-fill:transparent;--num-stroke:#F04BC8;--hov:#F04BC8;--hov-ink:#100C14;--hov-muted:#3d0f33;
-  --s1-bg:#21112B;--s1-ink:#F2EAF0;--s1-muted:#BCAFC3;--s1-line:#49344F;--s1-acc:#F04BC8;--s1-fill:#F04BC8;--s1-on:#100C14;
-  --s2-bg:#9270B5;--s2-ink:#100C14;--s2-muted:#170D1F;--s2-line:#7E5CA3;--s2-acc:#100C14;--s2-fill:#100C14;--s2-on:#F2EAF0;
-  --s3-bg:#F04BC8;--s3-ink:#100C14;--s3-muted:#3D0F33;--s3-line:#D23CAD;--s3-acc:#100C14;--s3-fill:#100C14;--s3-on:#F04BC8}
-.slot1{--bg:var(--s1-bg);--ink:var(--s1-ink);--muted:var(--s1-muted);--line:var(--s1-line);--copper-ink:var(--s1-acc);--copper:var(--s1-fill);--on:var(--s1-on);--num-fill:transparent;--num-stroke:var(--s1-acc);--hov:var(--s1-fill);--hov-ink:var(--s1-on);--hov-muted:var(--s1-on);--soft:color-mix(in srgb,var(--s1-ink) 86%,var(--s1-bg));background-color:var(--bg);color:var(--ink)}
-.slot2{--bg:var(--s2-bg);--ink:var(--s2-ink);--muted:var(--s2-muted);--line:var(--s2-line);--copper-ink:var(--s2-acc);--copper:var(--s2-fill);--on:var(--s2-on);--num-fill:transparent;--num-stroke:var(--s2-acc);--hov:var(--s2-fill);--hov-ink:var(--s2-on);--hov-muted:var(--s2-on);--soft:color-mix(in srgb,var(--s2-ink) 86%,var(--s2-bg));background-color:var(--bg);color:var(--ink)}
-.slot3{--bg:var(--s3-bg);--ink:var(--s3-ink);--muted:var(--s3-muted);--line:var(--s3-line);--copper-ink:var(--s3-acc);--copper:var(--s3-fill);--on:var(--s3-on);--num-fill:transparent;--num-stroke:var(--s3-acc);--hov:var(--s3-fill);--hov-ink:var(--s3-on);--hov-muted:var(--s3-on);--soft:color-mix(in srgb,var(--s3-ink) 86%,var(--s3-bg));background-color:var(--bg);color:var(--ink)}
-.theming *:not(.plate__frame):not(img):not([data-hero-line]),.theming{transition:background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease,-webkit-text-stroke-color .3s ease!important}
+:root{--sans:'Space Grotesk',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace;--ease:cubic-bezier(.77,0,.18,1);--pad:clamp(16px,4vw,56px)}
+/* Colour system: two modes of one brand. Edit the values here only.
+   --bg background, --bg-2 secondary surface, --bg-3 elevated surface, --ink text, --muted secondary text, --line borders,
+   --copper accent fill, --copper-ink accent text, --acc-hover hover accent, --on text on an accent fill, --tint subtle accent background.
+   Sections: .slot1 Luumens band, .slot2 Concepts + menu drawer, .slot3 contact footer take the --sN-* values. */
+:root,[data-theme=dark]{color-scheme:dark;
+  --bg:#11130F;--bg-2:#191D17;--bg-3:#252B22;--ink:#F1F0E8;--muted:#A1A69A;--line:#353D32;
+  --copper:#C5F36A;--copper-ink:#C5F36A;--acc-hover:#D6FF85;--acc-muted:#829C4D;--on:#11130F;--tint:#252B22;
+  --num-fill:transparent;--num-stroke:#C5F36A;--hov:#C5F36A;--hov-ink:#11130F;--hov-muted:#2E3A16;
+  --s1-bg:#191D17;--s2-bg:#252B22;--s3-bg:#191D17;--s-line:#353D32}
+[data-theme=light]{color-scheme:light;
+  --bg:#F4F1E9;--bg-2:#E9E6DC;--bg-3:#E9E6DC;--ink:#20222A;--muted:#65666B;--line:#D4D0C5;
+  --copper:#3449D8;--copper-ink:#3449D8;--acc-hover:#2638B8;--acc-muted:#3449D8;--on:#F4F1E9;--tint:#E1E5FC;
+  --num-fill:transparent;--num-stroke:#3449D8;--hov:#3449D8;--hov-ink:#F4F1E9;--hov-muted:#E1E5FC;
+  --s1-bg:#E9E6DC;--s2-bg:#E1E5FC;--s3-bg:#E9E6DC;--s-line:#D4D0C5}
+[data-theme=light] .slot2{--line:#C5CBEF;--muted:#55575E}
+.slot1,.slot2,.slot3{background-color:var(--bg);color:var(--ink)}
+.slot1{--bg:var(--s1-bg)}.slot2{--bg:var(--s2-bg)}.slot3{--bg:var(--s3-bg)}
+:root{--soft:color-mix(in srgb,var(--ink) 86%,var(--bg))}
+.slot1,.slot2,.slot3{--soft:color-mix(in srgb,var(--ink) 86%,var(--bg))}
+.theming *:not(.plate__frame):not(img):not([data-hero-line]),.theming{transition:background-color .45s ease,color .45s ease,border-color .45s ease,box-shadow .45s ease,outline-color .45s ease,-webkit-text-stroke-color .45s ease!important}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -72,7 +55,7 @@ a{color:inherit}
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<p class="sample-note">Sample homepage with real project screenshots. Switch between seven colour themes with the Theme button at the bottom. Not the live homepage.</p>
+<p class="sample-note">Sample homepage with real project screenshots. Switch between light and dark with the toggle at the bottom. Not the live homepage.</p>
 
 <style>
 .masthead{position:sticky;top:0;z-index:40;background:transparent;border-bottom:1px solid transparent;transition:background .4s,border-color .4s}
@@ -83,6 +66,7 @@ a{color:inherit}
 .brand__name b{color:var(--copper)}
 .brand__tag{font:500 11px var(--mono);color:var(--muted)}
 .nav-desktop{display:flex;align-items:center;gap:14px}
+.nav-link:hover{color:var(--acc-hover)}
 .nav-link{font:500 12px/1 var(--mono);letter-spacing:.08em;text-decoration:none;padding:10px 0;position:relative;color:var(--ink)}
 .nav-link::after{content:'';position:absolute;left:0;right:0;bottom:4px;height:1px;background:var(--copper-ink);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
 .nav-link:hover::after,.nav-link.is-active::after{transform:scaleX(1);transform-origin:left}
@@ -160,7 +144,7 @@ a{color:inherit}
 .hero__footer-row{grid-column:5/13;grid-row:4;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:clamp(56px,6vw,96px)}
 .hero__statement{margin:0;max-width:34em;font-size:clamp(17px,1.3vw,20px);line-height:1.5}
 .hero__cta{flex:none;font:500 12px var(--mono);letter-spacing:.08em;white-space:nowrap;text-decoration:none;border-bottom:1px solid var(--copper);padding:10px 0}
-.hero__cta:hover{color:var(--copper-ink)}
+.hero__cta:hover{color:var(--acc-hover);border-color:var(--acc-hover)}
 @media (max-width:1023px){
   .hero__meta-bar span:last-child{display:none}
   .hero__type-block{grid-column:1/-1;grid-row:2}
@@ -209,7 +193,7 @@ a{color:inherit}
 .project__meta{display:flex;flex-direction:column;gap:6px;padding:14px 0;border-block:1px solid var(--line)}
 .project__desc{margin:22px 0 28px;max-width:30em;color:var(--soft)}
 .case-link{display:inline-flex;align-items:center;min-height:44px;font:500 12px var(--mono);letter-spacing:.08em;text-decoration:none;border-bottom:1px solid var(--copper)}
-.case-link:hover{color:var(--copper-ink)}
+.case-link:hover{color:var(--acc-hover);border-color:var(--acc-hover)}
 .badge{display:inline-block;align-self:flex-start;border:1px solid var(--copper);color:var(--copper-ink);font:500 11px var(--mono);letter-spacing:.08em;padding:6px 10px}
 
 .project--ganko .project__left{grid-column:1/6;align-self:end}
@@ -368,7 +352,7 @@ a{color:inherit}
 .concept-item--support{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
 .concept-item--support .concept-item__body{padding-top:0}
 .concept-item--support .concept-item__title{font-size:clamp(26px,2.2vw,34px)}
-.concept-item:hover .concept-item__title{color:var(--copper-ink)}
+.concept-item:hover .concept-item__title{color:var(--acc-hover)}
 .concepts .plate__frame{border:1px solid var(--line)}
 @media (max-width:1023px){.contact-sheet{grid-template-columns:1fr}}
 @media (max-width:520px){.concept-item--support{grid-template-columns:1fr}}
@@ -451,11 +435,11 @@ a{color:inherit}
 .contact-footer__headline{margin:0;font:700 clamp(2.6rem,8.4vw,10rem)/.86 var(--sans);letter-spacing:-.04em;text-transform:uppercase;display:flex;flex-direction:column}
 .contact-footer__headline .hero__serif{font-size:1.04em}
 .talk-link{display:inline-flex;align-items:center;gap:12px;min-height:64px;padding:0 28px;background:var(--copper);color:var(--on);font:600 15px var(--mono);letter-spacing:.08em;text-decoration:none;transition:background .4s,gap .5s var(--ease)}
-.talk-link:hover{background:var(--ink);color:var(--bg);gap:20px}
+.talk-link:hover{background:var(--acc-hover);gap:20px}
 .contact-note{margin:16px 0 0;color:var(--muted);font-size:15px}
 .colophon{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line)}
 .colophon__nav{display:flex;flex-wrap:wrap;gap:10px;font:500 12px var(--mono);letter-spacing:.06em}
-.colophon__nav a{text-decoration:none}.colophon__nav a:hover{color:var(--copper-ink)}
+.colophon__nav a{text-decoration:none}.colophon__nav a:hover{color:var(--acc-hover)}
 .colophon__nav span{color:var(--line)}
 </style>
 <footer class="contact-footer slot3" id="contact">
@@ -475,52 +459,35 @@ a{color:inherit}
 </main>
 
 <style>
-.pal{position:fixed;right:16px;bottom:16px;z-index:50;font:500 12px/1.2 var(--mono);letter-spacing:.04em;color:var(--ink)}
-.pal__btn{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font:inherit;letter-spacing:inherit;cursor:pointer;box-shadow:0 14px 34px -14px rgba(0,0,0,.6)}
-.pal__btn .k{color:var(--muted);text-transform:uppercase}
-.pal__btn .v{white-space:nowrap}
-.pal__btn .c{color:var(--copper-ink);transition:transform .3s var(--ease)}
-.pal__btn[aria-expanded=true] .c{transform:rotate(180deg)}
-.pal__sw{display:flex;gap:0;flex:none}
-.pal__sw i{width:14px;height:14px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);margin-left:-1px}
-.pal__panel{position:absolute;right:0;bottom:calc(100% + 8px);width:min(340px,calc(100vw - 32px));background:var(--bg);border:1px solid var(--line);box-shadow:0 18px 40px -16px rgba(0,0,0,.65)}
-.pal__panel[hidden]{display:none}
-.pal__head{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--muted);text-transform:uppercase}
-.pal__opt{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 16px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
-.pal__opt:last-child{border-bottom:0}
-.pal__opt:hover{background:color-mix(in srgb,var(--ink) 7%,var(--bg))}
-.pal__no{color:var(--muted)}
-.pal__opt[aria-checked=true]{background:color-mix(in srgb,var(--ink) 10%,var(--bg))}
-.pal__opt[aria-checked=true] .pal__no{color:var(--copper-ink)}
-.pal__opt[aria-checked=true] .pal__label::after{content:' ✓';color:var(--copper-ink)}
-@media (max-width:600px){.pal{left:12px;right:12px;bottom:12px}.pal__btn{width:100%;justify-content:space-between}.pal__panel{width:100%}.pal__btn .k{display:none}}
+.pal{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;background:var(--bg);border:1px solid var(--line);font:500 12px/1 var(--mono);letter-spacing:.06em;box-shadow:0 14px 34px -14px rgba(0,0,0,.45)}
+.pal__opt{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;background:none;border:0;color:var(--muted);font:inherit;letter-spacing:inherit;text-transform:uppercase;cursor:pointer}
+.pal__opt+.pal__opt{border-left:1px solid var(--line)}
+.pal__opt:hover{color:var(--ink)}
+.pal__opt[aria-checked=true]{background:var(--copper);color:var(--on)}
+.pal__sw{display:flex}
+.pal__sw i{width:12px;height:12px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);margin-left:-1px}
+@media (max-width:600px){.pal{left:12px;right:12px;bottom:12px}.pal__opt{flex:1;justify-content:center}}
 </style>
-<div class="pal">
-  <div class="pal__panel" id="pal-panel" hidden role="radiogroup" aria-label="Colour theme"><div class="pal__head"><span>Colour theme</span><span>7 directions</span></div><button type="button" role="radio" class="pal__opt" data-p="" data-n="Charcoal &amp; Copper"><span class="pal__no">01</span><span class="pal__label">Charcoal &amp; Copper</span><span class="pal__sw" aria-hidden="true"><i style="background:#0e0e0d"></i><i style="background:#13221b"></i><i style="background:#ece6d8"></i><i style="background:#c8743f"></i></span></button><button type="button" role="radio" class="pal__opt" data-p="cobalt" data-n="Electric Cobalt"><span class="pal__no">02</span><span class="pal__label">Electric Cobalt</span><span class="pal__sw" aria-hidden="true"><i style="background:#080A25"></i><i style="background:#101BFF"></i><i style="background:#DCE3FF"></i><i style="background:#FF5A36"></i></span></button><button type="button" role="radio" class="pal__opt" data-p="vermilion" data-n="Vermilion &amp; Paper"><span class="pal__no">03</span><span class="pal__label">Vermilion &amp; Paper</span><span class="pal__sw" aria-hidden="true"><i style="background:#F1EBDD"></i><i style="background:#D6C8AE"></i><i style="background:#F5B9A6"></i><i style="background:#E7472F"></i></span></button><button type="button" role="radio" class="pal__opt" data-p="lime" data-n="Acid Lime &amp; Black"><span class="pal__no">04</span><span class="pal__label">Acid Lime &amp; Black</span><span class="pal__sw" aria-hidden="true"><i style="background:#101210"></i><i style="background:#343A32"></i><i style="background:#53634A"></i><i style="background:#D5FF38"></i></span></button><button type="button" role="radio" class="pal__opt" data-p="ultramarine" data-n="Ultramarine &amp; Warm White"><span class="pal__no">05</span><span class="pal__label">Ultramarine &amp; Warm White</span><span class="pal__sw" aria-hidden="true"><i style="background:#F5F2E9"></i><i style="background:#233BDB"></i><i style="background:#C8D0F5"></i><i style="background:#E6B84A"></i></span></button><button type="button" role="radio" class="pal__opt" data-p="signal" data-n="Signal Orange"><span class="pal__no">06</span><span class="pal__label">Signal Orange</span><span class="pal__sw" aria-hidden="true"><i style="background:#171918"></i><i style="background:#747A72"></i><i style="background:#F0B68D"></i><i style="background:#FF5722"></i></span></button><button type="button" role="radio" class="pal__opt" data-p="plum" data-n="Deep Plum &amp; Acid Pink"><span class="pal__no">07</span><span class="pal__label">Deep Plum &amp; Acid Pink</span><span class="pal__sw" aria-hidden="true"><i style="background:#100C14"></i><i style="background:#21112B"></i><i style="background:#9270B5"></i><i style="background:#F04BC8"></i></span></button></div>
-  <button type="button" class="pal__btn" aria-expanded="false" aria-controls="pal-panel"><span class="k">Theme</span><span class="pal__sw" aria-hidden="true"></span><span class="v"></span><span class="c" aria-hidden="true">▴</span></button>
+<div class="pal" role="radiogroup" aria-label="Colour mode">
+  <button type="button" role="radio" class="pal__opt" data-p="light"><span class="pal__sw" aria-hidden="true"><i style="background:#F4F1E9"></i><i style="background:#3449D8"></i></span>Light</button>
+  <button type="button" role="radio" class="pal__opt" data-p="dark"><span class="pal__sw" aria-hidden="true"><i style="background:#11130F"></i><i style="background:#C5F36A"></i></span>Dark</button>
 </div>
 
 <script>
 {
-  const pal = document.querySelector('.pal'), palBtn = pal.querySelector('.pal__btn'), palPanel = pal.querySelector('.pal__panel'), opts = [...pal.querySelectorAll('.pal__opt')];
-  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches; let themT;
-  const setTheme = (k, animate) => {
-    const o = opts.find((x) => x.dataset.p === k) || opts[0], root = document.documentElement;
-    if (animate && !rm) { root.classList.add('theming'); clearTimeout(themT); themT = setTimeout(() => root.classList.remove('theming'), 360); }
-    if (o.dataset.p) root.dataset.theme = o.dataset.p; else delete root.dataset.theme;
-    opts.forEach((x) => { x.setAttribute('aria-checked', String(x === o)); x.tabIndex = x === o ? 0 : -1; });
-    palBtn.querySelector('.v').textContent = o.dataset.n.replace('&amp;', '&'); palBtn.querySelector('.pal__sw').innerHTML = o.querySelector('.pal__sw').innerHTML;
-    palBtn.setAttribute('aria-label', 'Colour theme: ' + palBtn.querySelector('.v').textContent);
-    try { localStorage.setItem('noah-sample-theme', o.dataset.p); } catch (e) {}
+  const opts = [...document.querySelectorAll('.pal__opt')], rm = matchMedia('(prefers-reduced-motion: reduce)').matches; let themT;
+  const setTheme = (k, animate, save) => {
+    const root = document.documentElement;
+    if (animate && !rm && root.dataset.theme !== k) { root.classList.add('theming'); clearTimeout(themT); themT = setTimeout(() => root.classList.remove('theming'), 500); }
+    root.dataset.theme = k;
+    opts.forEach((o) => { const on = o.dataset.p === k; o.setAttribute('aria-checked', String(on)); o.tabIndex = on ? 0 : -1; });
+    if (save) try { localStorage.setItem('noah-sample-mode', k); } catch (e) {}
   };
-  const openPal = (v) => { palPanel.hidden = !v; palBtn.setAttribute('aria-expanded', String(v)); if (v) (opts.find((x) => x.tabIndex === 0) || opts[0]).focus(); };
-  palBtn.addEventListener('click', () => openPal(palPanel.hidden));
-  opts.forEach((o, i) => { o.addEventListener('click', () => setTheme(o.dataset.p, true));
-    o.addEventListener('keydown', (e) => { const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
-      if (d) { e.preventDefault(); const n = opts[(i + d + opts.length) % opts.length]; n.focus(); setTheme(n.dataset.p, true); } }); });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !palPanel.hidden) { openPal(false); palBtn.focus(); } });
-  addEventListener('pointerdown', (e) => { if (!palPanel.hidden && !pal.contains(e.target)) openPal(false); });
-  setTheme(document.documentElement.dataset.theme || '', false);
+  opts.forEach((o, i) => { o.addEventListener('click', () => setTheme(o.dataset.p, true, true));
+    o.addEventListener('keydown', (e) => { if (/^Arrow/.test(e.key)) { e.preventDefault(); const n = opts[1 - i]; n.focus(); setTheme(n.dataset.p, true, true); } }); });
+  const sys = matchMedia('(prefers-color-scheme: light)');
+  sys.addEventListener('change', () => { let saved = null; try { saved = localStorage.getItem('noah-sample-mode'); } catch (e) {} if (!saved) setTheme(sys.matches ? 'light' : 'dark', true, false); });
+  setTheme(document.documentElement.dataset.theme || 'dark', false, false);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const y = document.getElementById('copyright-year'); if (y) y.textContent = `© ${Math.max(2026, new Date().getFullYear())} Noah Zaw Min Htut`;
 
