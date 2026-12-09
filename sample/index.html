@@ -88,7 +88,6 @@ body{padding-top:73px}
 .nav-link.is-active{color:var(--copper-ink)}
 .nav-sep{color:var(--line);font:400 12px var(--mono)}
 .menu-toggle{display:none;align-items:center;gap:8px;background:none;border:1px solid var(--line);color:var(--ink);font:500 12px var(--mono);letter-spacing:.08em;padding:0 16px;height:44px;cursor:pointer}
-.menu-toggle__num{color:var(--muted)}
 @media (max-width:1023px){.nav-desktop{display:none}.menu-toggle{display:inline-flex}}
 .drawer{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;animation:drop .6s var(--ease)}
 .drawer[hidden]{display:none}
@@ -98,7 +97,6 @@ body{padding-top:73px}
 .drawer__close{background:none;border:0;color:var(--ink);font:500 12px var(--mono);letter-spacing:.08em;min-height:44px;cursor:pointer}
 .drawer__list{list-style:none;margin:auto 0 0;padding:0}
 .drawer__link{display:flex;align-items:baseline;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font:700 clamp(32px,9vw,64px)/1 var(--sans);letter-spacing:-.02em}
-.drawer__link span{font:500 12px var(--mono);color:var(--copper-ink)}
 </style>
 <header class="masthead" id="top">
   <div class="container masthead__inner">
@@ -111,19 +109,19 @@ body{padding-top:73px}
       <a href="/assets/docs/Zaw_Min_Htut_Resume_2026.pdf" class="nav-link">RÉSUMÉ ↗</a><span class="nav-sep" aria-hidden="true">/</span>
       <a href="#contact" class="nav-link">CONTACT</a>
     </nav>
-    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer"><span>MENU</span><span class="menu-toggle__num">/ 06</span></button>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer"><span>MENU</span></button>
   </div>
 </header>
 <div class="drawer slot2" id="mobile-drawer" hidden role="dialog" aria-modal="true" aria-label="Menu">
   <div class="drawer__inner">
     <div class="drawer__top"><span class="mono-label">Noah // Singapore</span><button type="button" class="drawer__close">CLOSE [×]</button></div>
     <ul class="drawer__list">
-      <li><a href="#work" class="drawer__link"><span>01</span> WORK</a></li>
-      <li><a href="#services" class="drawer__link"><span>02</span> SERVICES</a></li>
-      <li><a href="#concepts" class="drawer__link"><span>03</span> CONCEPTS</a></li>
-      <li><a href="#experience" class="drawer__link"><span>04</span> EXPERIENCE</a></li>
-      <li><a href="/assets/docs/Zaw_Min_Htut_Resume_2026.pdf" class="drawer__link"><span>05</span> RÉSUMÉ ↗</a></li>
-      <li><a href="#contact" class="drawer__link"><span>06</span> CONTACT</a></li>
+      <li><a href="#work" class="drawer__link">WORK</a></li>
+      <li><a href="#services" class="drawer__link">SERVICES</a></li>
+      <li><a href="#concepts" class="drawer__link">CONCEPTS</a></li>
+      <li><a href="#experience" class="drawer__link">EXPERIENCE</a></li>
+      <li><a href="/assets/docs/Zaw_Min_Htut_Resume_2026.pdf" class="drawer__link">RÉSUMÉ ↗</a></li>
+      <li><a href="#contact" class="drawer__link">CONTACT</a></li>
     </ul>
   </div>
 </div>
