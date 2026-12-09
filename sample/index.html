@@ -878,12 +878,20 @@ addEventListener('DOMContentLoaded', () => {
     $('[data-k]').forEach((e) => { e.addEventListener('pointerenter', () => link(e.dataset.k, true)); e.addEventListener('pointerleave', () => link(e.dataset.k, false));
       e.addEventListener('focusin', () => link(e.dataset.k, true)); e.addEventListener('focusout', () => link(e.dataset.k, false)); });
     if (fine) {
-      const depth = { a: 1.1, b: .8, c: 1.3, d: .6 };
-      const qt = tiles.map((t) => [G.quickTo(t, 'x', { duration: 1, ease: 'power3.out' }), G.quickTo(t, 'y', { duration: 1, ease: 'power3.out' }), depth[t.dataset.k] || 1]);
-      const svg = P.querySelector('.Dsv'), qs = [G.quickTo(svg, 'x', { duration: 1.2, ease: 'power3.out' }), G.quickTo(svg, 'y', { duration: 1.2, ease: 'power3.out' })];
-      P.addEventListener('pointermove', (e) => { if (innerWidth <= 760) return; const r = P.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5;
-        qt.forEach(([x, y, d]) => { x(-nx * 22 * d); y(-ny * 16 * d); }); qs[0](-nx * 8); qs[1](-ny * 6); });
-      P.addEventListener('pointerleave', () => { qt.forEach(([x, y]) => { x(0); y(0); }); qs[0](0); qs[1](0); });
+      /* Each screenshot drifts a little with the pointer, and its own drawing moves with it (lines, size note, label);
+         a connector between two screenshots follows the average of both, so nothing comes apart. The drift holds while
+         the pointer is over a screenshot, so it never slides out from under the click. */
+      const depth = { a: 1.1, b: .8, c: 1.3, d: .6 }, AMP = [9, 7], keys = Object.keys(depth);
+      const mover = (el) => [G.quickTo(el, 'x', { duration: .9, ease: 'power3.out' }), G.quickTo(el, 'y', { duration: .9, ease: 'power3.out' })];
+      const groups = keys.map((k) => ({ ks: [k], els: [...$(`.Dt[data-k="${k}"]`), ...$(`[data-cap="${k}"]`), ...$(`[data-meas="${k}"]`)] }));
+      $('.Dsv [data-t]').forEach((pth) => groups.push({ ks: pth.dataset.t.split(' '), els: [pth] }));
+      groups.forEach((g) => { g.q = g.els.map(mover); });
+      let hold = false;
+      const set = (nx, ny) => groups.forEach((g) => { const d = g.ks.reduce((t, k) => t + (depth[k] || 1), 0) / g.ks.length;
+        g.q.forEach(([x, y]) => { x(-nx * AMP[0] * d); y(-ny * AMP[1] * d); }); });
+      P.addEventListener('pointermove', (e) => { if (hold || innerWidth <= 760) return; const r = P.getBoundingClientRect(); set((e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5); });
+      P.addEventListener('pointerleave', () => set(0, 0));
+      tiles.forEach((t) => { t.addEventListener('pointerenter', () => { hold = true; }); t.addEventListener('pointerleave', () => { hold = false; }); });
     }
     document.fonts && document.fonts.ready.then(() => { lines.flat().length; });
   }
