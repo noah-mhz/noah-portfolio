@@ -641,14 +641,9 @@ addEventListener('DOMContentLoaded', () => {
     if (h !== hidden) { hidden = h; gsap.to(mast, { yPercent: h ? -100 : 0, duration: h ? .6 : .8, ease: h ? 'power3.in' : 'expo.out', overwrite: 'auto' }); }
   } });
 
-  /* Pointer: magnetic buttons and a view cursor on project plates */
+  /* Pointer: a view cursor on project plates */
   if (fine) {
     root.classList.add('vc');
-    $$('.talk-link, .hero__cta, .menu-toggle').forEach((b) => {
-      const qx = gsap.quickTo(b, 'x', { duration: .6, ease: 'power3.out' }), qy = gsap.quickTo(b, 'y', { duration: .6, ease: 'power3.out' });
-      b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); qx((e.clientX - r.left - r.width / 2) * .3); qy((e.clientY - r.top - r.height / 2) * .4); });
-      b.addEventListener('pointerleave', () => gsap.to(b, { x: 0, y: 0, duration: 1.1, ease: 'elastic.out(1, .35)' }));
-    });
     const cur = document.createElement('div'); cur.className = 'vcur'; cur.setAttribute('aria-hidden', 'true'); document.body.append(cur);
     const cx = gsap.quickTo(cur, 'x', { duration: .5, ease: 'power3.out' }), cy = gsap.quickTo(cur, 'y', { duration: .5, ease: 'power3.out' });
     addEventListener('pointermove', (e) => { cx(e.clientX); cy(e.clientY); }, { passive: true });
