@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js');var t;try{t=localStorage.getItem('noah-sample-mode')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t</script>
+<script>document.documentElement.classList.add('js');var t;try{t=localStorage.getItem('noah-sample-mode')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('gsw')</script>
 <style>
 /* VOICE: editorial exhibition catalogue, quiet and exact.
    IDEA: a printed portfolio spread — plates, captions, a ledger.
@@ -119,10 +119,10 @@ a{color:inherit}
 .plate__frame img{width:100%;height:100%;object-fit:cover}
 .plate__tag{position:absolute;left:0;bottom:-26px;font:500 11px/1.3 var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
 .plate__frame--vertical{aspect-ratio:4/5}.plate__frame--landscape{aspect-ratio:16/10}.plate__frame--crop{aspect-ratio:1}.plate__frame--compact{aspect-ratio:16/9.3}
-.js .reveal-clip .plate__frame{clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--ease)}
-.js .reveal-clip .plate__frame img{transform:scale(1.14);transition:transform 1.8s var(--ease)}
-.js .reveal-clip.is-revealed .plate__frame{clip-path:inset(0)}
-.js .reveal-clip.is-revealed .plate__frame img{transform:none}
+.js:not(.gs) .reveal-clip .plate__frame{clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--ease)}
+.js:not(.gs) .reveal-clip .plate__frame img{transform:scale(1.14);transition:transform 1.8s var(--ease)}
+.js:not(.gs) .reveal-clip.is-revealed .plate__frame{clip-path:inset(0)}
+.js:not(.gs) .reveal-clip.is-revealed .plate__frame img{transform:none}
 [data-parallax]{will-change:transform}
 
 .hero{padding:28px 0 clamp(64px,8vw,120px);border-bottom:1px solid var(--line)}
@@ -136,9 +136,8 @@ a{color:inherit}
 .hero__serif{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;color:var(--copper-ink)}
 .hero__sub-row .hero__serif{font-size:1.08em}
 .hero__line--end{align-self:flex-end}
-.js [data-hero-line]{opacity:0;transform:translateY(40%);animation:rise 1.2s var(--ease) forwards}
-.js [data-hero-line]:nth-child(2){animation-delay:.08s}.js [data-hero-line]:nth-child(3){animation-delay:.16s}.js [data-hero-line]:nth-child(4){animation-delay:.24s}
-@keyframes rise{to{opacity:1;transform:none}}
+.gsw [data-hero-line],.gsw .hero__meta-bar,.gsw .masthead,.gsw .hero__footer-row{opacity:0;animation:gsfail .01s 2.5s forwards}
+@keyframes gsfail{to{opacity:1}}
 .plate--hero-b{grid-column:7/13;grid-row:3;margin-top:clamp(28px,3vw,56px);margin-left:clamp(0px,4vw,80px)}
 .hero__footer-row{grid-column:5/13;grid-row:4;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:clamp(56px,6vw,96px)}
 .hero__statement{margin:0;max-width:34em;font-size:clamp(17px,1.3vw,20px);line-height:1.5}
@@ -472,6 +471,18 @@ a{color:inherit}
   <button type="button" role="radio" class="pal__opt" data-p="dark"><span class="pal__sw" aria-hidden="true"><i style="background:#11130F"></i><i style="background:#C5F36A"></i></span>Dark</button>
 </div>
 
+<style>
+/* Motion (GSAP + Lenis): progress hairline, view cursor. */
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--copper);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.vcur{position:fixed;left:0;top:0;z-index:45;width:108px;height:108px;margin:-54px 0 0 -54px;border-radius:50%;background:var(--copper);color:var(--on);display:grid;place-items:center;text-align:center;font:500 11px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;pointer-events:none;transform:scale(0);will-change:transform}
+.vc .project .plate,.vc .concept-item .plate{cursor:none}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+
 <script>
 {
   const opts = [...document.querySelectorAll('.pal__opt')], rm = matchMedia('(prefers-reduced-motion: reduce)').matches; let themT;
@@ -518,14 +529,18 @@ a{color:inherit}
   }
 
   const reveals = [...document.querySelectorAll('[data-reveal]')];
+  window.__revealFallback = () => {
   if (reduce || !('IntersectionObserver' in window)) reveals.forEach((el) => el.classList.add('is-revealed'));
   else { const revObs = new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-revealed'); o.unobserve(e.target); } }), { threshold: .14 }); reveals.forEach((el) => revObs.observe(el)); }
   setTimeout(() => reveals.forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('is-revealed'); }), 50);
+  };
+  if (!document.documentElement.classList.contains('gsw')) window.__revealFallback();
 
   const par = [...document.querySelectorAll('[data-parallax]')];
   let ticking = false;
   const update = () => {
     ticking = false;
+    if (document.documentElement.classList.contains('gs')) return;
     if (reduce || innerWidth <= 1023) { par.forEach((el) => { el.style.transform = ''; el._o = 0; }); return; }
     const vh = innerHeight;
     const rects = par.map((el) => el.getBoundingClientRect());
@@ -536,6 +551,119 @@ a{color:inherit}
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   addEventListener('resize', update, { passive: true }); update();
 }
+</script>
+
+<script>
+/* Motion layer. Runs only when motion is allowed (html.gsw from the head script) and GSAP loaded; otherwise the
+   IntersectionObserver reveals in the main script take over and nothing stays hidden. */
+addEventListener('DOMContentLoaded', () => {
+  const root = document.documentElement, $$ = (q, c = document) => [...c.querySelectorAll(q)];
+  if (!root.classList.contains('gsw') || !window.gsap || !window.ScrollTrigger) { root.classList.remove('gsw'); window.__revealFallback && window.__revealFallback(); return; }
+  const hasSplit = !!window.SplitText;
+  gsap.registerPlugin(ScrollTrigger, ...(hasSplit ? [SplitText] : []));
+  root.classList.add('gs');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const split = (el, type, mask) => hasSplit ? SplitText.create(el, { type, mask, aria: 'auto' })[type.split(',').pop()] : [el];
+
+  /* Smooth scroll */
+  let lenis = null;
+  if (window.Lenis) {
+    lenis = new Lenis({ lerp: .09, smoothWheel: true }); window.lenis = lenis;
+    lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute('href');
+      const t = id === '#top' ? 0 : document.querySelector(id); if (t === null) return;
+      e.preventDefault(); lenis.scrollTo(t, { offset: id === '#top' ? 0 : -72, duration: 1.6, easing: (x) => 1 - Math.pow(1 - x, 4) });
+    });
+    const drawer = document.getElementById('mobile-drawer');
+    new MutationObserver(() => (drawer.hidden ? lenis.start() : lenis.stop())).observe(drawer, { attributes: true, attributeFilter: ['hidden'] });
+  }
+
+  /* Intro */
+  const mast = document.querySelector('.masthead'), heroLines = $$('.hero [data-hero-line]');
+  const serif = document.querySelector('.hero__serif');
+  const charSets = heroLines.map((l) => split(l.querySelector('.hero__serif') ? l.querySelector('span:not(.hero__serif)') : l, 'words,chars', 'words'));
+  const serifChars = split(serif, 'chars');
+  const heroPlates = $$('.hero .plate');
+  gsap.set(mast, { yPercent: -100, autoAlpha: 0 });
+  gsap.set('.hero__meta-bar > *, .hero__footer-row > *, .hero .plate__tag', { autoAlpha: 0, y: 18 });
+  gsap.set(charSets.flat(), { yPercent: 115 });
+  gsap.set(serifChars, { autoAlpha: 0, yPercent: 30, filter: 'blur(12px)' });
+  heroPlates.forEach((p) => { gsap.set(p.querySelector('.plate__frame'), { clipPath: 'inset(100% 0% 0% 0%)' }); gsap.set(p.querySelector('img'), { scale: 1.35 }); });
+  root.classList.remove('gsw');
+  const tl = gsap.timeline({ delay: .1, defaults: { ease: 'expo.out' } });
+  tl.to(mast, { yPercent: 0, autoAlpha: 1, duration: 1.2 }, .1)
+    .to('.hero__meta-bar > *', { autoAlpha: 1, y: 0, duration: 1, stagger: .08 }, .15)
+    .to(charSets.flat(), { yPercent: 0, duration: 1.35, stagger: .022 }, .2)
+    .to(serifChars, { autoAlpha: 1, yPercent: 0, filter: 'blur(0px)', duration: 1.2, stagger: .03, ease: 'power3.out' }, .55);
+  heroPlates.forEach((p, i) => tl.to(p.querySelector('.plate__frame'), { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut' }, .35 + i * .3)
+    .to(p.querySelector('img'), { scale: 1.12, duration: 2, ease: 'expo.out' }, .55 + i * .3));
+  tl.to('.hero__footer-row > *', { autoAlpha: 1, y: 0, duration: 1.1, stagger: .1 }, 1.05)
+    .to('.hero .plate__tag', { autoAlpha: 1, y: 0, duration: 1, stagger: .2 }, 1.3);
+
+  /* Scroll reveals */
+  const ST = (trigger, start = 'top 86%') => ({ trigger, start, once: true });
+  $$('.section-title, .project__title, .contact-footer__headline > span, .concept-item__title, .exp-list__org').forEach((el) => {
+    const c = split(el, 'words,chars', 'words');
+    gsap.from(c, { yPercent: 115, duration: 1.2, ease: 'expo.out', stagger: .018, scrollTrigger: ST(el, 'top 90%') });
+  });
+  $$('.experience__statement').forEach((el) => gsap.from(split(el, 'words', 'words'), { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: .045, scrollTrigger: ST(el) }));
+  $$('.section-header').forEach((h) => gsap.from(h.querySelectorAll('.mono-label, .section-lead'), { autoAlpha: 0, y: 16, duration: 1, ease: 'power3.out', stagger: .08, scrollTrigger: ST(h, 'top 90%') }));
+  $$('.project').forEach((a) => gsap.from(a.querySelectorAll('.project__meta, .project__desc, .case-link, .badge'), { autoAlpha: 0, y: 26, duration: 1.1, ease: 'power3.out', stagger: .09, scrollTrigger: ST(a, 'top 70%') }));
+  $$('[data-reveal]').filter((p) => !p.closest('.hero')).forEach((p) => {
+    const f = p.querySelector('.plate__frame'), img = p.querySelector('img');
+    gsap.timeline({ scrollTrigger: ST(p, 'top 88%') })
+      .fromTo(f, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut' })
+      .fromTo(img, { scale: 1.35 }, { scale: 1.12, duration: 2, ease: 'expo.out' }, .2);
+  });
+  $$('.ledger li').forEach((li, i) => gsap.from(li, { autoAlpha: 0, y: 40, duration: 1.1, ease: 'expo.out', delay: (i % 4) * .07, scrollTrigger: ST('.ledger', 'top 85%') }));
+  gsap.from('.exp-list__item', { autoAlpha: 0, y: 36, duration: 1.1, ease: 'expo.out', stagger: .1, scrollTrigger: ST('.exp-list', 'top 85%') });
+  gsap.from('.matrix__cell', { autoAlpha: 0, y: 14, duration: .9, ease: 'power3.out', stagger: { each: .04, from: 'start' }, scrollTrigger: ST('.matrix', 'top 90%') });
+  gsap.from('.contact-footer__cta-wrap > div, .colophon > *', { autoAlpha: 0, y: 20, duration: 1, ease: 'power3.out', stagger: .08, scrollTrigger: ST('.contact-footer', 'top 75%') });
+  gsap.from('.concept-item__desc, .concept-item .mono-label', { autoAlpha: 0, y: 12, duration: .9, ease: 'power3.out', stagger: .05, scrollTrigger: ST('.contact-sheet', 'top 80%') });
+
+  /* Scrubbed depth (desktop only) */
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 1024px)', () => {
+    $$('[data-parallax]').forEach((el) => { const v = +el.dataset.parallax || 0;
+      gsap.fromTo(el, { y: -v * 1.6 }, { y: v * 1.6, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } }); });
+    $$('.plate__frame img').forEach((img) => gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: img.closest('.plate'), start: 'top bottom', end: 'bottom top', scrub: true } }));
+    const w = document.querySelector('.project__watermark');
+    if (w) gsap.fromTo(w, { xPercent: 8 }, { xPercent: -8, ease: 'none', scrollTrigger: { trigger: w.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  /* Masthead: hides going down, returns going up; progress hairline */
+  const prog = document.createElement('span'); prog.className = 'prog'; mast.append(prog);
+  gsap.to(prog, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
+  let hidden = false;
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (self) => {
+    const h = self.scroll() > 240 && self.direction === 1;
+    if (h !== hidden) { hidden = h; gsap.to(mast, { yPercent: h ? -100 : 0, duration: h ? .6 : .8, ease: h ? 'power3.in' : 'expo.out', overwrite: 'auto' }); }
+  } });
+
+  /* Pointer: magnetic buttons and a view cursor on project plates */
+  if (fine) {
+    root.classList.add('vc');
+    $$('.talk-link, .hero__cta, .menu-toggle').forEach((b) => {
+      const qx = gsap.quickTo(b, 'x', { duration: .6, ease: 'power3.out' }), qy = gsap.quickTo(b, 'y', { duration: .6, ease: 'power3.out' });
+      b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); qx((e.clientX - r.left - r.width / 2) * .3); qy((e.clientY - r.top - r.height / 2) * .4); });
+      b.addEventListener('pointerleave', () => gsap.to(b, { x: 0, y: 0, duration: 1.1, ease: 'elastic.out(1, .35)' }));
+    });
+    const cur = document.createElement('div'); cur.className = 'vcur'; cur.setAttribute('aria-hidden', 'true'); document.body.append(cur);
+    const cx = gsap.quickTo(cur, 'x', { duration: .5, ease: 'power3.out' }), cy = gsap.quickTo(cur, 'y', { duration: .5, ease: 'power3.out' });
+    addEventListener('pointermove', (e) => { cx(e.clientX); cy(e.clientY); }, { passive: true });
+    $$('.project .plate, .concept-item .plate').forEach((p) => {
+      const link = p.closest('a') || p.closest('.project').querySelector('.case-link');
+      if (!link) return;
+      p.addEventListener('pointerenter', () => { cur.textContent = p.closest('.concept-item') ? 'Open' : 'View case'; gsap.to(cur, { scale: 1, duration: .5, ease: 'expo.out' }); });
+      p.addEventListener('pointerleave', () => gsap.to(cur, { scale: 0, duration: .4, ease: 'power3.in' }));
+      if (!p.closest('a')) p.addEventListener('click', () => { location.href = link.href; });
+    });
+  }
+
+  document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
+  addEventListener('load', () => ScrollTrigger.refresh());
+});
 </script>
 </body>
 </html>
