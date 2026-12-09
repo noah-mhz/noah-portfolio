@@ -9,7 +9,7 @@
 <link rel="preload" as="image" href="/sample/img/ganko-a-800.webp" imagesrcset="/sample/img/ganko-a-800.webp 800w, /sample/img/ganko-a.webp 1200w" imagesizes="(max-width: 760px) 100vw, 28vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');var t;try{t=localStorage.getItem('noah-sample-mode')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('gsw')</script>
 <style>
 /* VOICE: editorial exhibition catalogue, quiet and exact.
@@ -134,7 +134,7 @@ body{padding-top:73px}
 .plate__frame{position:relative;overflow:hidden;background:var(--line)}
 .plate__frame img{width:100%;height:100%;object-fit:cover}
 .plate__tag{position:absolute;left:0;bottom:-26px;font:500 11px/1.3 var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
-.plate__frame--vertical{aspect-ratio:4/5}.plate__frame--landscape{aspect-ratio:16/10}.plate__frame--crop{aspect-ratio:1}.plate__frame--compact{aspect-ratio:16/9.3}
+.plate__frame--landscape{aspect-ratio:16/10}.plate__frame--crop{aspect-ratio:1}.plate__frame--compact{aspect-ratio:16/9.3}
 .js:not(.gs) .reveal-clip .plate__frame{clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--ease)}
 .js:not(.gs) .reveal-clip .plate__frame img{transform:scale(1.14);transition:transform 1.8s var(--ease)}
 .js:not(.gs) .reveal-clip.is-revealed .plate__frame{clip-path:inset(0)}
@@ -171,9 +171,8 @@ body{padding-top:73px}
 .Dsv .k{fill:none;stroke:var(--d-stroke);stroke-width:1}
 .Dsv .k.on{stroke:var(--copper)}
 .Dsv .mk{stroke:var(--d-stroke)}
-.Dsv text,.Dsv .spin circle[r="2.5"]{fill:var(--d-stroke)}
+.Dsv text{fill:var(--d-stroke)}
 .Dsv .tri{fill:var(--bg)}
-.Dvt{writing-mode:vertical-rl;rotate:180deg}
 .Dcta b{display:inline-block;transition:translate .5s var(--ease)}
 .Dcta:hover b,.Dcta:focus-visible b{translate:6px 0}
 .Dcta s{transition:translate .5s var(--ease)}
@@ -210,7 +209,7 @@ a.Dnum{text-decoration:none}
   .Dfit{height:auto;min-height:0;overflow:visible}
   .Dst{position:static;width:auto;height:auto;transform:none;padding:24px var(--pad) 48px;display:flex;flex-direction:column;gap:14px}
   .Dst>*,.Dst h1 .Dline{position:static!important}.Dst h1 .Dline{display:block;white-space:normal}.Dst .m{white-space:normal}
-  .Dsv,.Dst .deco,.Dst .Dvt,.Dnum,.Dst .dm{display:none}
+  .Dsv,.Dst .deco,.Dnum,.Dst .dm{display:none}
   .Dline{font-size:13vw!important;transform:none!important}.Dser{font-size:12vw!important}
   .Dt{width:100%!important;height:auto!important;aspect-ratio:16/10}.Dcta{width:auto}.Dlede{font-size:13px}.Dlede br{display:none}
 }
@@ -261,10 +260,10 @@ a.Dnum{text-decoration:none}
 
 <style>
 .section-header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:clamp(48px,6vw,96px)}
-.section-header--split{align-items:flex-end}
+.section-header--split{align-items:flex-end;flex-wrap:wrap}
 .section-title{margin:14px 0 0;font:700 clamp(2.4rem,6vw,6.5rem)/.9 var(--sans);letter-spacing:-.035em;text-transform:uppercase}
 .section-lead{margin:0;max-width:24em;color:var(--muted)}
-.work{padding:clamp(72px,9vw,140px) 0 0;overflow-x:clip}
+.work{padding:clamp(96px,10vw,160px) 0 0;overflow-x:clip}
 .project{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,1.6vw,28px);padding:clamp(64px,8vw,128px) 0;border-bottom:1px solid var(--line)}
 .project__num{display:block;font:700 clamp(5rem,13vw,13rem)/.8 var(--sans);letter-spacing:-.05em;color:var(--num-fill);-webkit-text-stroke:2px var(--num-stroke)}
 .project__title{margin:18px 0 18px;font:700 clamp(2.6rem,6.4vw,7rem)/.88 var(--sans);letter-spacing:-.035em;text-transform:uppercase}
@@ -389,20 +388,6 @@ a.Dnum{text-decoration:none}
 
 <style>
 .services{padding:clamp(96px,10vw,160px) 0}
-.ledger{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.ledger__link{display:grid;grid-template-columns:80px minmax(0,1.1fr) minmax(0,1fr) 48px;align-items:center;gap:24px;padding:clamp(24px,3vw,40px) 0;border-bottom:1px solid var(--line);text-decoration:none;position:relative;transition:padding .6s var(--ease),color .4s}
-.ledger__link::before{content:'';position:absolute;inset:0;background:var(--hov);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease);z-index:-1}
-.ledger__link:hover::before,.ledger__link:focus-visible::before{transform:none}
-.ledger__link:hover{padding-left:20px}
-.ledger__link:hover,.ledger__link:focus-visible{color:var(--hov-ink)}
-.ledger__link:hover .ledger__desc,.ledger__link:focus-visible .ledger__desc{color:var(--hov-muted)}
-.ledger__link:hover .ledger__num,.ledger__link:focus-visible .ledger__num{color:var(--hov-ink)}
-.ledger__num{font:500 12px var(--mono);color:var(--copper-ink)}
-.ledger__name{font:600 clamp(26px,3.4vw,52px)/1 var(--sans);letter-spacing:-.03em}
-.ledger__desc{color:var(--muted);max-width:28em}
-.ledger__arrow{font-size:28px;justify-self:end;transition:transform .5s var(--ease)}
-.ledger__link:hover .ledger__arrow{transform:translateX(8px);color:var(--hov-ink)}
-.ledger li{position:relative;isolation:isolate}
 /* Outline numbers drawn by the motion layer (SVG copy over the text). */
 .is-drawn-num{position:relative;color:transparent!important;-webkit-text-stroke:0!important}
 .Dst .is-drawn-num{position:absolute}
@@ -503,21 +488,20 @@ a.Dnum{text-decoration:none}
 .comp b { display: block; margin: 1.6cqw 1.6cqw .6cqw; height: 1.8cqw; width: 70%; background: #0E1718; border-radius: .6cqw; opacity: .8; }
 .comp b + b { margin-top: 0; width: 45%; opacity: .3; }
 .comp-sel { position: absolute; inset: -1.2cqw; border: .3cqw dashed #1D646C; border-radius: 3cqw; opacity: 0; }
-.knobs { position: absolute; left: 5%; bottom: 7%; font: 1.6cqw 'Geist Mono'; opacity: .7; text-transform: uppercase; }
 
 /* 4B: versions */
 .ver { position: absolute; width: 74%; height: 74%; container-type: inline-size; border-radius: 1.6cqw; overflow: hidden; box-shadow: 0 2cqw 5cqw -2cqw rgba(0,0,0,.4); }
 .ver__tag { position: absolute; z-index: 5; right: 2cqw; top: 2cqw; padding: .5cqw 1.2cqw; border-radius: 99px; background: #0E1718; color: #F8DBC1; font: 1.6cqw 'Geist Mono'; }
 
 
-@media (max-width:820px){.ledger__link{grid-template-columns:44px minmax(0,1fr) 32px;row-gap:10px}.ledger__desc{grid-column:2/3}.ledger__arrow{grid-row:1;grid-column:3}}
-.section-header--split{flex-wrap:wrap}
 </style>
+<div class="vel" aria-hidden="true"><div class="vel__row"><div class="vel__track"><span>New website</span><i class="vel__sq"></i><span>Redesign</span><i class="vel__sq"></i><span>Custom front-end</span><i class="vel__sq"></i><span>Ongoing improvements</span><i class="vel__sq"></i></div></div><div class="vel__row vel__row--alt"><div class="vel__track"><span>WordPress &amp; Elementor</span><i class="vel__sq"></i><span>GSAP &amp; ScrollTrigger</span><i class="vel__sq"></i><span>HTML, CSS &amp; JavaScript</span><i class="vel__sq"></i><span>Responsive layout</span><i class="vel__sq"></i><span>Unity AR</span><i class="vel__sq"></i></div></div></div>
+
 <section class="services" id="services" aria-labelledby="services-heading">
   <div class="container">
     <div class="section-header section-header--split">
       <div><span class="mono-label accent">Services</span><h2 id="services-heading" class="section-title">Services</h2></div>
-      <p class="section-lead">From first sketch to a launched site, and the care after it.</p>
+      <p class="section-lead">Four ways to work together. Hover a card to see each one play out.</p>
     </div>
     <div class="svc">
       <div class="svc__item" data-scene="wire"><div data-stage></div><div class="svc__txt"><h3>New<br>website</h3><p>From first sketch to a launched site, for businesses that need a proper online presence.</p></div></div>
@@ -584,7 +568,7 @@ a.Dnum{text-decoration:none}
 .experience__statement em{display:block;margin-top:.06em;font:400 italic 1.1em/1 var(--serif);letter-spacing:-.01em;text-transform:none;color:var(--copper-ink)}
 .experience__copy{margin:0;color:var(--soft);max-width:32em}
 .exp-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.exp-list__item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;padding:32px 0;border-bottom:1px solid var(--line)}
+.exp-list__item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;padding:clamp(28px,3vw,40px) 0;border-bottom:1px solid var(--line)}
 .exp-list__meta{display:flex;flex-direction:column;gap:6px}
 .exp-list__org{margin:0;font:700 clamp(24px,2.6vw,40px)/1.05 var(--sans);letter-spacing:-.025em}
 .exp-list__role{margin:6px 0 10px;font:400 italic 22px/1.2 var(--serif);color:var(--copper-ink)}
@@ -634,6 +618,7 @@ a.Dnum{text-decoration:none}
 .colophon__nav a{text-decoration:none}.colophon__nav a:hover{color:var(--acc-hover)}
 .colophon__nav span{color:var(--line)}
 </style>
+</main>
 <footer class="contact-footer slot3" id="contact">
   <div class="container">
     <div class="section-header"><span class="mono-label accent">Start a conversation</span><span class="mono-label">Singapore</span></div>
@@ -648,7 +633,6 @@ a.Dnum{text-decoration:none}
     </div>
   </div>
 </footer>
-</main>
 
 <style>
 .pal{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;background:var(--bg);border:1px solid var(--line);font:500 12px/1 var(--mono);letter-spacing:.06em;box-shadow:0 14px 34px -14px rgba(0,0,0,.45)}
@@ -666,10 +650,54 @@ a.Dnum{text-decoration:none}
 </div>
 
 <style>
-/* Motion (GSAP + Lenis): progress hairline, view cursor. */
+/* Motion (GSAP + Lenis): progress hairline, cursor, handoff, blueprint hover, marquee, timeline, previews. */
 .prog{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--copper);transform:scaleX(0);transform-origin:left;pointer-events:none}
-.vcur{position:fixed;left:0;top:0;z-index:45;width:108px;height:108px;margin:-54px 0 0 -54px;border-radius:50%;background:var(--copper);color:var(--on);display:grid;place-items:center;text-align:center;font:500 11px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;pointer-events:none;transform:scale(0);will-change:transform}
-.vc .project .plate,.vc .concept-item .plate{cursor:none}
+/* square cursor: the page's full stop; becomes a label over work */
+.vcur{position:fixed;left:0;top:0;z-index:45;pointer-events:none;will-change:transform;opacity:0;transition:opacity .3s}
+.vcur.is-in{opacity:1}
+.vcur__b{position:absolute;left:0;top:0;translate:-50% -50%;width:10px;height:10px;background:var(--copper);display:grid;place-items:center;overflow:hidden;transition:width .45s var(--ease),height .45s var(--ease),background-color .3s,border-color .3s;border:1px solid var(--copper)}
+.vcur__b span{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--on);white-space:nowrap;opacity:0;transition:opacity .2s}
+.vcur.is-link .vcur__b{width:28px;height:28px;background:transparent}
+.vcur.is-label .vcur__b{width:var(--lw,120px);height:34px}
+.vcur.is-label .vcur__b span{opacity:1;transition-delay:.15s}
+.vc .project .plate,.vc .concept-item .plate,.vc .dh .Dt,.vc .dh .Dt__a{cursor:none}
+/* hero → work: the Ganko screenshot travels from the drawing to its plate */
+.hand{position:fixed;left:0;top:0;z-index:6;overflow:hidden;pointer-events:none;background:var(--bg-2);visibility:hidden;will-change:transform,width,height}
+.hand img{width:100%;height:100%;object-fit:cover;transform-origin:50% 0}
+/* blueprint layer on work plates: measured size, drawn on hover */
+.bp{position:absolute;inset:0;z-index:4;pointer-events:none}
+.bp svg{position:absolute;left:0;top:0;overflow:visible}
+.bp path{fill:none;stroke:var(--copper);stroke-width:1.25}
+.bpc{position:absolute;translate:-50% -50%;font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--bg);color:var(--copper-ink);padding:5px 7px;white-space:nowrap;opacity:0}
+.plate__frame::after{content:'';position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 55%,transparent);opacity:0;transition:opacity .5s var(--ease);pointer-events:none}
+.plate.bp-on .plate__frame::after{opacity:1}
+/* speed-linked marquee */
+.vel{padding:clamp(40px,5vw,72px) 0;border-block:1px solid var(--line);overflow:hidden;display:grid;gap:clamp(4px,1vw,14px);margin-top:clamp(96px,10vw,160px)}
+.vel__row{white-space:nowrap;display:flex}
+.vel__track{display:inline-flex;align-items:center;gap:clamp(20px,2.4vw,40px);padding-right:clamp(20px,2.4vw,40px);will-change:transform;flex:none}
+.vel__row span{font:700 clamp(44px,7vw,120px)/1 var(--sans);letter-spacing:-.035em;text-transform:uppercase}
+.vel__row--alt span{font:400 italic clamp(40px,6.2vw,108px)/1.1 var(--serif);letter-spacing:-.01em;text-transform:none;color:var(--copper-ink)}
+.vel__sq{display:inline-block;flex:none;width:.16em;height:.16em;font-size:clamp(44px,7vw,120px);background:var(--copper)}
+.vel__row--alt .vel__sq{background:transparent;border:2px solid var(--copper)}
+/* experience timeline */
+.gs .exp-list{position:relative;padding-left:clamp(30px,3.4vw,52px)}
+.exp-rail{position:absolute;left:4px;top:0;bottom:0;width:1px;background:var(--line)}
+.exp-rail__fill{position:absolute;inset:0;background:var(--copper);transform-origin:50% 0;transform:scaleY(0)}
+.exp-rail__mk{position:absolute;left:-4px;width:9px;height:9px;margin-top:-4px;border:1px solid var(--line);background:var(--bg);transition:background-color .4s,border-color .4s}
+.exp-rail__mk.on{background:var(--copper);border-color:var(--copper)}
+.exp-rail__yr{position:absolute;left:-7px;top:0;writing-mode:vertical-rl;rotate:180deg;translate:0 -100%;opacity:0;transition:opacity .3s;font:500 11px/1 var(--mono);letter-spacing:.1em;color:var(--on);background:var(--copper);padding:6px 3px;will-change:transform}
+/* section colours blend instead of switching at an edge */
+.gs body{--pg:color-mix(in srgb,var(--band,var(--bg)) calc(var(--mix,0) * 100%),var(--bg));background:var(--pg)}
+.gs .project.slot1,.gs .concepts.slot2{background-color:transparent;box-shadow:none}
+.gs .plate--secondary,.gs .plate--stagger-b{border-color:var(--pg)}
+.gs .project--industmarine .project__left,.gs .plate--blueprint{background:var(--pg)}
+/* footer rises from under the page */
+.contact-footer{overflow:clip}
+/* concept previews follow the pointer */
+.cprev{position:fixed;left:0;top:0;z-index:44;width:min(380px,28vw);aspect-ratio:16/10;pointer-events:none;overflow:hidden;opacity:0;background:var(--bg-2);box-shadow:0 30px 60px -30px rgba(0,0,0,.6);will-change:transform}
+.cprev img{width:100%;height:100%;object-fit:cover}
+/* theme switch: the new mode opens from the toggle as a square */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
@@ -680,15 +708,22 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <script>
 {
   const opts = [...document.querySelectorAll('.pal__opt')], rm = matchMedia('(prefers-reduced-motion: reduce)').matches; let themT;
-  const setTheme = (k, animate, save) => {
+  const setTheme = (k, animate, save, from) => {
     const root = document.documentElement;
-    if (animate && !rm && root.dataset.theme !== k) { root.classList.add('theming'); clearTimeout(themT); themT = setTimeout(() => root.classList.remove('theming'), 500); }
-    root.dataset.theme = k;
-    opts.forEach((o) => { const on = o.dataset.p === k; o.setAttribute('aria-checked', String(on)); o.tabIndex = on ? 0 : -1; });
+    const apply = () => { root.dataset.theme = k; opts.forEach((o) => { const on = o.dataset.p === k; o.setAttribute('aria-checked', String(on)); o.tabIndex = on ? 0 : -1; }); };
     if (save) try { localStorage.setItem('noah-sample-mode', k); } catch (e) {}
+    if (!animate || rm || root.dataset.theme === k) return apply();
+    /* the new mode opens from the toggle as a square (View Transitions); elsewhere colours cross-fade */
+    if (from && document.startViewTransition) {
+      const r = from.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+      const t = document.startViewTransition(apply);
+      t.ready.then(() => root.animate({ clipPath: [`inset(${r.top}px ${W - r.right}px ${H - r.bottom}px ${r.left}px)`, 'inset(0px 0px 0px 0px)'] }, { duration: 950, easing: 'cubic-bezier(.77,0,.18,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+      return;
+    }
+    root.classList.add('theming'); clearTimeout(themT); themT = setTimeout(() => root.classList.remove('theming'), 500); apply();
   };
-  opts.forEach((o, i) => { o.addEventListener('click', () => setTheme(o.dataset.p, true, true));
-    o.addEventListener('keydown', (e) => { if (/^Arrow/.test(e.key)) { e.preventDefault(); const n = opts[1 - i]; n.focus(); setTheme(n.dataset.p, true, true); } }); });
+  opts.forEach((o, i) => { o.addEventListener('click', () => setTheme(o.dataset.p, true, true, o));
+    o.addEventListener('keydown', (e) => { if (/^Arrow/.test(e.key)) { e.preventDefault(); const n = opts[1 - i]; n.focus(); setTheme(n.dataset.p, true, true, n); } }); });
   const sys = matchMedia('(prefers-color-scheme: light)');
   sys.addEventListener('change', () => { let saved = null; try { saved = localStorage.getItem('noah-sample-mode'); } catch (e) {} if (!saved) setTheme(sys.matches ? 'light' : 'dark', true, false); });
   setTheme(document.documentElement.dataset.theme || 'dark', false, false);
@@ -823,6 +858,10 @@ addEventListener('DOMContentLoaded', () => {
     if (el.tagName === 'SPAN') { const h = el.closest('h1,h2,h3,h4,h5,h6'); if (h && !h.hasAttribute('aria-label')) h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim()); return SX(el, { type, mask, aria: 'none' })[type.split(',').pop()]; }
     return SX(el, { type, mask, aria: 'auto' })[type.split(',').pop()]; };
 
+  /* mono labels decode into place (same scramble as the hero notes) */
+  const scramble = (el, N = 16) => { if (el._scr) return; const f = el.dataset.final || (el.dataset.final = el.textContent); const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/·'; let k = 0; el._scr = 1;
+    const step = () => { el.textContent = f.split('').map((c, i) => (/[\s—·/&→↗–,.]/.test(c) || i < (k / N) * f.length) ? c : CH[(Math.random() * CH.length) | 0]).join(''); if (++k <= N) requestAnimationFrame(step); else { el.textContent = f; el._scr = 0; } }; step(); };
+
   /* Smooth scroll */
   let lenis = null;
   if (window.Lenis) {
@@ -830,8 +869,8 @@ addEventListener('DOMContentLoaded', () => {
     lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
     document.addEventListener('click', (e) => {
       const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute('href');
-      const t = id === '#top' ? 0 : document.querySelector(id); if (t === null) return;
-      e.preventDefault(); lenis.scrollTo(t, { offset: id === '#top' ? 0 : -72, duration: 1.6, easing: (x) => 1 - Math.pow(1 - x, 4) });
+      const t = id === '#top' ? 0 : id === '#contact' ? 'bottom' : document.querySelector(id); if (t === null) return;
+      e.preventDefault(); lenis.scrollTo(t, { offset: id === '#top' || id === '#contact' ? 0 : -72, duration: 1.6, easing: (x) => 1 - Math.pow(1 - x, 4) });
     });
     const drawer = document.getElementById('mobile-drawer');
     new MutationObserver(() => (drawer.hidden ? lenis.start() : lenis.stop())).observe(drawer, { attributes: true, attributeFilter: ['hidden'] });
@@ -868,7 +907,7 @@ addEventListener('DOMContentLoaded', () => {
     const lines = $('h1 .Dline').map((l) => hasSplit ? SX(l, { type: 'lines,chars', mask: 'lines', aria: 'none' }).chars : [l]);
     if (innerWidth <= 760) P.querySelectorAll('.Dlede br').forEach((b) => b.replaceWith(' '));
     const lede = hasSplit ? SX(P.querySelector('.Dlede'), { type: 'lines', mask: 'lines', aria: 'none' }).lines : [P.querySelector('.Dlede')];
-    const draw = $('.Dsv path, .Dsv circle').filter((e) => !e.closest('.spin') && !e.closest('marker'));
+    const draw = $('.Dsv path, .Dsv circle').filter((e) => !e.closest('marker'));
     draw.forEach((e) => e.setAttribute('pathLength', 1));
     const tiles = $('.Dt'), labels = $('.Dst .dm').filter((m) => !m.querySelector('br'));
     /* first visit per session plays in full (a little brisker than before); later visits play quickly */
@@ -884,7 +923,6 @@ addEventListener('DOMContentLoaded', () => {
     G.set(tiles, { clipPath: 'inset(100% 0% 0% 0%)' });
     G.set(mast, { yPercent: -100, autoAlpha: 0 });
     G.set(P.querySelector('.Dcta'), { clipPath: 'inset(0% 100% 0% 0%)' }); G.set($('.Dcta s'), { scale: 0 }); G.set(labels, { opacity: 0 });
-    G.set($('.spin'), { opacity: 0 });
     root.classList.remove('gsw');
     const tl = G.timeline({ delay: .1, defaults: { ease: 'expo.out' } })
       .to($('.vl'), { scaleY: 1, duration: 1.4, ease: 'expo.inOut', stagger: .08 }, 0)
@@ -897,8 +935,7 @@ addEventListener('DOMContentLoaded', () => {
       .to($('.Dcta s'), { scale: 1, duration: .5, ease: 'back.out(3)', stagger: .05 }, 1.75);
     tiles.forEach((t, i) => tl.to(t, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'expo.inOut' }, .8 + i * .16)
       .from(t.querySelector('img'), { scale: '+=0.3', duration: 1.8 }, .95 + i * .16));
-    tl.to(draw, { opacity: 1, duration: .01, stagger: .03 }, 1.1).to(draw, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut', stagger: .03 }, 1.1)
-      .to($('.spin'), { opacity: 1, duration: 1.2, ease: 'power2.out' }, 1.6);
+    tl.to(draw, { opacity: 1, duration: .01, stagger: .03 }, 1.1).to(draw, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut', stagger: .03 }, 1.1);
     labels.forEach((m, i) => tl.call(() => decode(m, 0), null, 1.3 + i * .09));
     tl.timeScale(TS);
     ScrollTrigger.create({ trigger: P, start: 'top top', end: 'bottom 25%', onLeave: () => heroNums.forEach((n) => n.erase()), onEnterBack: () => heroNums.forEach((n, i) => n.draw(i * .25)) });
@@ -907,7 +944,6 @@ addEventListener('DOMContentLoaded', () => {
       G.set(tiles, { clipPath: 'none' });
       $('.flow').forEach((f) => { f.removeAttribute('pathLength'); G.set(f, { strokeDasharray: '5 5', strokeDashoffset: 0 }); f._march = G.to(f, { strokeDashoffset: -40, duration: 2.4, ease: 'none', repeat: -1, paused: true }); });
     }, 2.8);
-    $('.spin-src').forEach((a, i) => G.to(a, { rotation: i % 2 ? -360 : 360, duration: 22 + i * 6, ease: 'none', repeat: -1, transformOrigin: '50% 50%' }));
     /* leaving the hero: the work drifts apart, the headline lines slide, the drawing fades */
     G.matchMedia().add('(min-width: 761px)', () => {
       const st = { trigger: P, start: 'top top', end: 'bottom top', scrub: .6 };
@@ -916,7 +952,6 @@ addEventListener('DOMContentLoaded', () => {
       $('h1 .Dline').forEach((l, i) => G.to(l, { x: [-50, 40, -30, 35][i], ease: 'none', scrollTrigger: st }));
       G.to([P.querySelector('.Dsv'), ...$('.Dst .m')], { opacity: 0, ease: 'none', scrollTrigger: { trigger: P, start: 'top top', end: '60% top', scrub: .6 } });
     });
-    /* hover: a screenshot and its number light each other and their drawings */
     /* hover: the screenshot, its number and its drawing light up; its lines redraw; its dashed connectors start moving */
     const link = (k, on) => {
       $(`[data-k="${k}"]`).forEach((e) => e.classList.toggle('on', on));
@@ -937,7 +972,6 @@ addEventListener('DOMContentLoaded', () => {
     };
     $('[data-k]').forEach((e) => { e.addEventListener('pointerenter', () => link(e.dataset.k, true)); e.addEventListener('pointerleave', () => link(e.dataset.k, false));
       e.addEventListener('focusin', () => link(e.dataset.k, true)); e.addEventListener('focusout', () => link(e.dataset.k, false)); });
-    document.fonts && document.fonts.ready.then(() => { lines.flat().length; });
   }
 
   /* Scroll reveals */
@@ -947,13 +981,20 @@ addEventListener('DOMContentLoaded', () => {
     gsap.from(c, { yPercent: 115, duration: 1.2, ease: 'expo.out', stagger: .018, scrollTrigger: ST(el, 'top 90%') });
   });
   $$('.experience__statement').forEach((el) => gsap.from(split(el, 'lines', 'lines'), { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: .09, scrollTrigger: ST(el) }));
-  $$('.section-header').forEach((h) => gsap.from(h.querySelectorAll('.mono-label, .section-lead'), { autoAlpha: 0, y: 16, duration: 1, ease: 'power3.out', stagger: .08, scrollTrigger: ST(h, 'top 90%') }));
+  $$('.section-header').forEach((h) => { const ls = $$('.mono-label', h); gsap.set(ls, { autoAlpha: 0 });
+    ScrollTrigger.create({ trigger: h, start: 'top 90%', once: true, onEnter: () => ls.forEach((l, i) => gsap.delayedCall(i * .12, () => { gsap.set(l, { autoAlpha: 1 }); scramble(l, 20); })) });
+    gsap.from(h.querySelectorAll('.section-lead'), { autoAlpha: 0, y: 16, duration: 1, ease: 'power3.out', scrollTrigger: ST(h, 'top 90%') }); });
+  $$('.project__meta .mono-label, .exp-list__meta .mono-label, .plate__tag').forEach((l) => ScrollTrigger.create({ trigger: l, start: 'top 92%', once: true, onEnter: () => scramble(l) }));
+  if (fine) $$('.nav-link, .colophon__nav a, .case-link, .Dcta').forEach((a) => { const t = a.matches('.Dcta') ? null : a; if (t && !t.children.length) a.addEventListener('pointerenter', () => scramble(t, 10)); });
   $$('.project').forEach((a) => gsap.from(a.querySelectorAll('.project__meta, .project__desc, .case-link, .badge'), { autoAlpha: 0, y: 26, duration: 1.1, ease: 'power3.out', stagger: .09, scrollTrigger: ST(a, 'top 70%') }));
+  /* plates open as you scroll (wipe up), and the photo inside settles from 1.3 to 1.04 across the whole pass */
+  const handPlate = document.querySelector('.project--ganko .plate--primary');
+  const wideMQ = matchMedia('(min-width: 1024px)');
   $$('[data-reveal]').filter((p) => !p.closest('.hero')).forEach((p) => {
     const f = p.querySelector('.plate__frame'), img = p.querySelector('img');
-    gsap.timeline({ scrollTrigger: ST(p, 'top 88%') })
-      .fromTo(f, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut' })
-      .fromTo(img, { scale: 1.35 }, { scale: 1.12, duration: 2, ease: 'expo.out' }, .2);
+    if (p === handPlate && wideMQ.matches) { gsap.set(img, { scale: 1.08 }); return; }
+    gsap.fromTo(f, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out', scrollTrigger: { trigger: p, start: 'top 96%', end: 'top 50%', scrub: .8 } });
+    gsap.fromTo(img, { scale: 1.3 }, { scale: 1.04, ease: 'none', scrollTrigger: { trigger: p, start: 'top bottom', end: 'bottom top', scrub: .8 } });
   });
   gsap.from('.svc__item', { autoAlpha: 0, y: 60, duration: 1.1, ease: 'expo.out', stagger: .08, scrollTrigger: ST('.svc', 'top 90%') });
   {
@@ -1001,8 +1042,8 @@ addEventListener('DOMContentLoaded', () => {
   /* Scrubbed depth (desktop only) */
   const mm = gsap.matchMedia();
   mm.add('(min-width: 1024px)', () => {
-    $$('[data-parallax]').forEach((el) => { const v = +el.dataset.parallax || 0;
-      gsap.fromTo(el, { y: -v * 1.6 }, { y: v * 1.6, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } }); });
+    $$('[data-parallax]').forEach((el) => { const v = (+el.dataset.parallax || 0) * (el.matches('.plate--secondary, .plate--stagger-b, .plate--inset') ? 2.6 : 1.6);
+      gsap.fromTo(el, { y: -v }, { y: v, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } }); });
     $$('.plate__frame img').forEach((img) => gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: img.closest('.plate'), start: 'top bottom', end: 'bottom top', scrub: true } }));
     const w = document.querySelector('.project__watermark');
     if (w) gsap.fromTo(w, { xPercent: 8 }, { xPercent: -8, ease: 'none', scrollTrigger: { trigger: w.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
@@ -1030,19 +1071,150 @@ addEventListener('DOMContentLoaded', () => {
   gsap.to(prog, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
 
 
-  /* Pointer: a view cursor on project plates */
+  const clamp01 = gsap.utils.clamp(0, 1), lerp = (a, b, t) => a + (b - a) * t;
+
+  /* 1 · Hero → Work: the Ganko screenshot leaves the drawing and lands as Ganko's first plate */
+  mm.add('(min-width: 1024px)', () => {
+    const tileImg = [...document.querySelectorAll('.dh .Dt img')].find((i) => /ganko/.test(i.getAttribute('src')));
+    const tile = tileImg && tileImg.closest('.Dt'), frame = handPlate && handPlate.querySelector('.plate__frame'), pImg = frame && frame.querySelector('img');
+    if (!tile || !frame) return;
+    const hand = document.createElement('div'); hand.className = 'hand'; hand.setAttribute('aria-hidden', 'true');
+    const hi = document.createElement('img'); hi.alt = ''; hi.src = pImg.currentSrc || pImg.src; hand.append(hi); document.body.append(hand);
+    const z0 = parseFloat((tileImg.style.transform.match(/scale\(([\d.]+)/) || [0, 1])[1]), oy0 = parseFloat((tileImg.style.objectPosition || '50% 50%').split(' ')[1]) || 0;
+    const ease = gsap.parseEase('power3.inOut');
+    const render = (p) => {
+      if (p <= 0) { hand.style.visibility = 'hidden'; tile.style.visibility = ''; frame.style.visibility = 'hidden'; return; }
+      if (p >= 1) { hand.style.visibility = 'hidden'; tile.style.visibility = 'hidden'; frame.style.visibility = ''; return; }
+      const a = tile.getBoundingClientRect(), b = frame.getBoundingClientRect(), e = ease(p);
+      hand.style.visibility = 'visible'; tile.style.visibility = 'hidden'; frame.style.visibility = 'hidden';
+      hand.style.transform = `translate3d(${lerp(a.left, b.left, e)}px, ${lerp(a.top, b.top, e)}px, 0)`;
+      hand.style.width = lerp(a.width, b.width, e) + 'px'; hand.style.height = lerp(a.height, b.height, e) + 'px';
+      hi.style.objectPosition = `50% ${lerp(oy0, 50, e)}%`;
+      hi.style.transform = `translateY(${lerp(0, +gsap.getProperty(pImg, 'yPercent') || 0, e)}%) scale(${lerp(z0, 1.08, e)})`;
+      hi.style.transformOrigin = `50% ${lerp(0, 50, e)}%`;
+    };
+    const st = ScrollTrigger.create({ trigger: '.dh', start: 'top top', endTrigger: handPlate, end: 'top 28%', onUpdate: (self) => render(self.progress), onRefresh: (self) => render(self.progress) });
+    render(st.progress);
+    return () => { st.kill(); hand.remove(); tile.style.visibility = ''; frame.style.visibility = ''; };
+  });
+
+  /* 3 · Blueprint layer: on hover each work plate is measured and the dimensions draw over it */
+  if (fine) $$('.project .plate').forEach((p) => {
+    const f = p.querySelector('.plate__frame'); let L = null;
+    const on = () => {
+      if (!L) { L = document.createElement('div'); L.className = 'bp'; L.setAttribute('aria-hidden', 'true'); p.append(L); }
+      gsap.killTweensOf(L.querySelectorAll('*'));
+      const pr = p.getBoundingClientRect(), r = f.getBoundingClientRect(), x = r.left - pr.left, y = r.top - pr.top, w = r.width, h = r.height, i = 14;
+      const d = [
+        `M${x + i} ${y + i + 6}H${x + w - i}`, `M${x + i} ${y + i}V${y + i + 12}M${x + w - i} ${y + i}V${y + i + 12}`,
+        `M${x + w - i - 6} ${y + i + 26}V${y + h - i}`, `M${x + w - i - 12} ${y + i + 26}H${x + w - i}M${x + w - i - 12} ${y + h - i}H${x + w - i}`,
+        `M${x + i} ${y + h - i - 22}V${y + h - i}H${x + i + 22}`];
+      L.innerHTML = `<svg width="${pr.width}" height="${pr.height}">${d.map((q) => `<path d="${q}" pathLength="1"/>`).join('')}</svg>`
+        + `<span class="bpc" style="left:${x + w / 2}px;top:${y + i + 6}px">W ${Math.round(w)} PX</span>`
+        + `<span class="bpc" style="left:${x + w - i - 6}px;top:${y + h / 2}px">H ${Math.round(h)} PX</span>`
+        + `<span class="bpc" style="left:${x + i + 58}px;top:${y + h - i - 11}px">${(w / h).toFixed(2)} : 1</span>`;
+      const paths = L.querySelectorAll('path'), chips = L.querySelectorAll('.bpc');
+      gsap.fromTo(paths, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .7, ease: 'power2.inOut', stagger: .08 });
+      chips.forEach((c, k) => gsap.delayedCall(.25 + k * .1, () => { gsap.set(c, { opacity: 1 }); scramble(c, 12); }));
+      p.classList.add('bp-on');
+    };
+    const off = () => { p.classList.remove('bp-on'); if (!L) return; gsap.killTweensOf(L.querySelectorAll('*'));
+      gsap.to(L.querySelectorAll('path'), { strokeDashoffset: 1, duration: .35, ease: 'power2.in' }); gsap.to(L.querySelectorAll('.bpc'), { opacity: 0, duration: .2 }); };
+    p.addEventListener('pointerenter', on); p.addEventListener('pointerleave', off);
+  });
+
+  /* 4 · Contact headline: letters thin out near the pointer (Space Grotesk's weight axis); widths stay fixed */
+  if (fine) {
+    const chars = $$('.contact-footer__headline > span div').filter((c) => !c.children.length && !c.closest('.hero__serif') && c.textContent.trim());
+    const lock = () => chars.forEach((c) => { c.style.width = ''; c.style.width = c.getBoundingClientRect().width + 'px'; });
+    if (chars.length) {
+      chars.forEach((c) => { c.style.display = 'inline-block'; c.style.textAlign = 'center'; c._w = gsap.quickTo(c, 'fontWeight', { duration: .6, ease: 'power3.out' }); });
+      document.fonts.ready.then(lock); addEventListener('resize', lock);
+      let live = false, px = -1e4, py = -1e4, q = 0;
+      ScrollTrigger.create({ trigger: '.contact-footer', start: 'top bottom', end: 'bottom top', onToggle: (st) => { live = st.isActive; if (!live) chars.forEach((c) => c._w(700)); } });
+      const frameW = () => { q = 0; if (!live) return; const rs = chars.map((c) => c.getBoundingClientRect());
+        rs.forEach((r, k) => { const dx = r.left + r.width / 2 - px, dy = r.top + r.height / 2 - py, t = clamp01(1 - Math.hypot(dx, dy) / 240); chars[k]._w(Math.round(700 - 400 * t * t * (3 - 2 * t))); }); };
+      addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; if (!q && live) q = requestAnimationFrame(frameW); }, { passive: true });
+      document.documentElement.addEventListener('pointerleave', () => { px = py = -1e4; if (live) frameW(); });
+    }
+  }
+
+  /* 5 · Marquee: drifts by itself, speeds up with the scroll and turns round with its direction */
+  $$('.vel__row').forEach((row, ri) => {
+    const tr = row.querySelector('.vel__track'), unit = tr.innerHTML;
+    let n = 1; while (tr.scrollWidth < innerWidth * 1.2 && n < 12) { tr.insertAdjacentHTML('beforeend', unit); n++; }
+    const cl = tr.cloneNode(true); row.append(cl);
+    let x = 0, spd = 0, dir = ri ? 1 : -1, on = false; const wrap = () => tr.offsetWidth;
+    let W = wrap(); addEventListener('resize', () => { W = wrap(); });
+    ScrollTrigger.create({ trigger: row, start: 'top bottom', end: 'bottom top', onToggle: (st) => { on = st.isActive; } });
+    gsap.ticker.add((t, dt) => { if (!on || !W) return; const v = lenis ? lenis.velocity : 0, d = lenis && lenis.direction ? lenis.direction : 1;
+      dir = (ri ? 1 : -1) * d; spd = lerp(spd, 0.9 + Math.min(Math.abs(v), 60) * .55, .08);
+      x = gsap.utils.wrap(-W, 0, x + dir * spd * (dt / 16.7));
+      const sk = gsap.utils.clamp(-7, 7, -v * .12) * (ri ? -1 : 1);
+      tr.style.transform = cl.style.transform = `translate3d(${x}px,0,0) skewX(${sk.toFixed(2)}deg)`; });
+  });
+
+  /* 7 · Experience: the rail draws down as you read; each role's marker fills; the year at the rail's head ticks */
+  {
+    const list = document.querySelector('.exp-list'), items = $$('.exp-list__item');
+    if (list && items.length) {
+      const rail = document.createElement('div'); rail.className = 'exp-rail'; rail.setAttribute('aria-hidden', 'true');
+      rail.innerHTML = '<span class="exp-rail__fill"></span>' + items.map(() => '<span class="exp-rail__mk"></span>').join('') + '<span class="exp-rail__yr">2025</span>';
+      list.append(rail);
+      const fill = rail.querySelector('.exp-rail__fill'), mks = $$('.exp-rail__mk', rail), yr = rail.querySelector('.exp-rail__yr');
+      const years = items.map((it) => +((it.querySelector('.mono-label').textContent.match(/\d{4}/) || [0])[0]));
+      let tops = [], H = 1;
+      const measure = () => { H = list.offsetHeight; tops = items.map((it) => it.offsetTop + 40); mks.forEach((m, k) => { m.style.top = tops[k] + 'px'; }); };
+      measure();
+      const upd = (p) => { const y = p * H; fill.style.transform = `scaleY(${p})`;
+        mks.forEach((m, k) => m.classList.toggle('on', y >= tops[k] - 1));
+        let k = tops.findIndex((t) => t > y); let val;
+        if (k === -1) val = years[years.length - 1]; else if (k === 0) val = years[0]; else val = Math.round(lerp(years[k - 1], years[k], (y - tops[k - 1]) / (tops[k] - tops[k - 1])));
+        if (yr.textContent !== String(val)) yr.textContent = val; yr.style.translate = `0 calc(${y.toFixed(1)}px - 100% - 8px)`; yr.style.opacity = p > .002 ? 1 : 0; };
+      ScrollTrigger.create({ trigger: list, start: 'top 62%', end: 'bottom 62%', onUpdate: (st) => upd(st.progress), onRefresh: (st) => { measure(); upd(st.progress); } });
+    }
+  }
+
+  /* 8 · Section colours blend: the page ground eases into the Luumens and Concepts bands and back out */
+  {
+    const bands = [['.project--luumens', '--s1-bg'], ['.concepts', '--s2-bg']].map(([q, v]) => [document.querySelector(q), v]).filter(([e]) => e);
+    const body = document.body;
+    bands.forEach(([el, v]) => ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top',
+      onUpdate: (st) => { const vh = innerHeight, h = st.end - st.start - vh, top = vh - st.progress * (st.end - st.start), r = vh * .4;
+        const m = Math.min(clamp01((vh * .85 - top) / r), clamp01((top + h - vh * .15) / r));
+        body.style.setProperty('--band', `var(${v})`); body.style.setProperty('--mix', m.toFixed(3)); },
+      onLeave: () => body.style.setProperty('--mix', 0), onLeaveBack: () => body.style.setProperty('--mix', 0) }));
+  }
+
+  /* 9 · Footer rises from under the page */
+  gsap.fromTo('.contact-footer > .container', { yPercent: -28 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.contact-footer', start: 'top bottom', end: () => document.querySelector('.contact-footer').offsetHeight > innerHeight ? 'top top' : 'bottom bottom', scrub: true } });
+
+  /* 11 + 12 · Square cursor (the page's full stop) and concept previews */
   if (fine) {
     root.classList.add('vc');
-    const cur = document.createElement('div'); cur.className = 'vcur'; cur.setAttribute('aria-hidden', 'true'); document.body.append(cur);
-    const cx = gsap.quickTo(cur, 'x', { duration: .5, ease: 'power3.out' }), cy = gsap.quickTo(cur, 'y', { duration: .5, ease: 'power3.out' });
-    addEventListener('pointermove', (e) => { cx(e.clientX); cy(e.clientY); }, { passive: true });
+    const cur = document.createElement('div'); cur.className = 'vcur'; cur.setAttribute('aria-hidden', 'true'); cur.innerHTML = '<div class="vcur__b"><span></span></div>'; document.body.append(cur);
+    const lab = cur.querySelector('span'), box = cur.querySelector('.vcur__b');
+    const cx = gsap.quickTo(cur, 'x', { duration: .35, ease: 'power3.out' }), cy = gsap.quickTo(cur, 'y', { duration: .35, ease: 'power3.out' });
+    const prev = document.createElement('div'); prev.className = 'cprev'; prev.setAttribute('aria-hidden', 'true'); prev.innerHTML = '<img alt="">'; document.body.append(prev);
+    const pimg = prev.querySelector('img'), px = gsap.quickTo(prev, 'x', { duration: .7, ease: 'power3.out' }), py = gsap.quickTo(prev, 'y', { duration: .7, ease: 'power3.out' }), pr = gsap.quickTo(prev, 'rotation', { duration: .6, ease: 'power3.out' });
+    let lx = 0, prevOn = false;
+    addEventListener('pointermove', (e) => { cx(e.clientX); cy(e.clientY); cur.classList.add('is-in');
+      if (prevOn) { px(e.clientX - prev.offsetWidth - 32); py(e.clientY - prev.offsetHeight / 2); pr(gsap.utils.clamp(-10, 10, (e.clientX - lx) * .9)); }
+      lx = e.clientX; }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => cur.classList.remove('is-in'));
+    const label = (t) => { lab.textContent = t; cur.style.setProperty('--lw', (t.length * 7.4 + 30) + 'px'); cur.classList.add('is-label'); };
+    const clear = () => cur.classList.remove('is-label');
     $$('.project .plate, .concept-item .plate, .dh .Dt').forEach((p) => {
-      const link = p.closest('a') || p.querySelector('a') || p.closest('.project').querySelector('.case-link');
+      const link = p.closest('a') || p.querySelector('a') || (p.closest('.project') && p.closest('.project').querySelector('.case-link'));
       if (!link) return;
-      p.addEventListener('pointerenter', () => { cur.textContent = p.closest('.concept-item') ? 'Open' : 'View case'; gsap.to(cur, { scale: 1, duration: .5, ease: 'expo.out' }); });
-      p.addEventListener('pointerleave', () => gsap.to(cur, { scale: 0, duration: .4, ease: 'power3.in' }));
+      p.addEventListener('pointerenter', () => { if (p.matches('.Dt')) { const r = p.getBoundingClientRect(); label(`${Math.round(r.width)} × ${Math.round(r.height)} · View`); } else label(p.closest('.concept-item') ? 'Open concepts' : 'View case ↗'); });
+      p.addEventListener('pointerleave', clear);
       if (!p.closest('a') && !p.querySelector('a')) p.addEventListener('click', () => { location.href = link.href; });
     });
+    $$('a, button, [tabindex="0"]').filter((a) => !a.closest('.plate') && !a.closest('.Dt')).forEach((a) => { a.addEventListener('pointerenter', () => cur.classList.add('is-link')); a.addEventListener('pointerleave', () => cur.classList.remove('is-link')); });
+    $$('.concept-item--support').forEach((it) => { const im = it.querySelector('img');
+      it.addEventListener('pointerenter', (e) => { pimg.src = im.currentSrc || im.src; prevOn = true; gsap.set(prev, { x: e.clientX - prev.offsetWidth - 32, y: e.clientY - prev.offsetHeight / 2 }); gsap.to(prev, { opacity: 1, scale: 1, duration: .5, ease: 'expo.out', overwrite: 'auto' }); });
+      it.addEventListener('pointerleave', () => { prevOn = false; gsap.to(prev, { opacity: 0, scale: .9, duration: .35, ease: 'power3.in', overwrite: 'auto' }); pr(0); }); });
   }
 
   document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
