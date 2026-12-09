@@ -138,9 +138,11 @@ a{color:inherit}
 .Dcta b{color:var(--copper-ink);font-weight:500;font-family:var(--mono)}
 .Dcta:hover{background:color-mix(in srgb,var(--copper) 14%,var(--cta))}
 .Dcta s{position:absolute;width:7px;height:7px;background:var(--copper)}
-.Dt{background:var(--bg-2);overflow:hidden;box-shadow:0 20px 40px -24px rgba(0,0,0,.6);transition:box-shadow .5s,outline-color .4s;outline:1px solid transparent;outline-offset:6px}
+.Dt{background:var(--bg-2);overflow:hidden;box-shadow:0 20px 40px -24px rgba(0,0,0,.6)}
+.Dt::after{content:'';position:absolute;inset:0;z-index:3;border:2px solid transparent;pointer-events:none;transition:border-color .4s}
+.Dt.on::after{border-color:var(--copper)}
 .Dt img{width:100%;height:100%;object-fit:cover}
-.Dt.on{outline-color:var(--copper)}
+
 .Dsv{left:0;top:0;width:1280px;height:800px;pointer-events:none;overflow:visible}
 .Dsv .k{fill:none;stroke:var(--d-stroke);stroke-width:1}
 .Dsv .k.on{stroke:var(--copper)}
