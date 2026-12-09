@@ -1,0 +1,33 @@
+/* Luumens: light grey ground, white rounded cards, coral red; Poppins (close to the site's headings). Bento. */
+body.cs--luumens main{--sans:'Poppins',system-ui,sans-serif;--bg:#F5F5F5;--bg-2:#FFFFFF;--ink:#242324;--soft:#4F504F;--muted:#767376;--line:#E6E4E5;--copper:#E0303C;--copper-ink:#C21F2B;--on:#FFFFFF;--num-stroke:#E0303C;--r:18px}
+[data-theme=dark] body.cs--luumens main{--bg:#161516;--bg-2:#242324;--ink:#F4F2F3;--soft:#CFCACC;--muted:#9E989B;--line:#353335;--copper:#E8434E;--copper-ink:#FF6B74;--num-stroke:#FF6B74}
+body.cs--luumens .hero{padding-block:clamp(40px,6vw,96px) clamp(28px,3vw,48px)}
+body.cs--luumens .a-top{border:0;padding:0}
+body.cs--luumens .a-top .mono{font:500 12px/1 var(--sans);letter-spacing:.12em}
+body.cs--luumens .a-top .mono.accent{display:inline-flex;align-items:center;gap:12px}
+body.cs--luumens .a-top .mono.accent::before{content:'';width:28px;height:1px;background:var(--copper)}
+body.cs--luumens .t-xl{font:400 clamp(3.4rem,11vw,12rem)/.95 var(--sans);letter-spacing:-.04em;text-transform:none}
+body.cs--luumens .ser{font:300 1em/1.1 var(--sans);font-style:normal;letter-spacing:-.02em;color:var(--copper-ink)}
+body.cs--luumens .a-title .ser{font-size:clamp(1.6rem,3.4vw,3.4rem)}
+body.cs--luumens .t-l{font:400 clamp(2.2rem,5vw,5rem)/1 var(--sans);letter-spacing:-.035em;text-transform:none}
+body.cs--luumens .bento{gap:16px}
+body.cs--luumens .cell{border:0;border-radius:var(--r);box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -20px rgba(0,0,0,.18);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+body.cs--luumens .cell:hover{transform:translateY(-3px);box-shadow:0 1px 2px rgba(0,0,0,.04),0 22px 40px -22px rgba(0,0,0,.28)}
+body.cs--luumens .cell--sect,body.cs--luumens .cell--note{box-shadow:none;border-radius:0;transform:none!important}
+body.cs--luumens .cell--sect{border-bottom:0}
+body.cs--luumens .cell--img{overflow:hidden}
+body.cs--luumens .cell h3{font:500 clamp(20px,1.8vw,28px)/1.15 var(--sans);letter-spacing:-.02em}
+body.cs--luumens .cell .mono,body.cs--luumens .facts dt,body.cs--luumens .facts dd{font-family:var(--sans);letter-spacing:.06em}
+body.cs--luumens .facts dd{text-transform:none;letter-spacing:0;font-size:14px}
+body.cs--luumens .tag{border-radius:999px;font-family:var(--sans);padding:7px 12px;letter-spacing:.04em}
+body.cs--luumens .bp-list li{font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:14px}
+body.cs--luumens .bp-list li::before{border-radius:50%;background:var(--copper)}
+body.cs--luumens .cell--score dd{font:400 clamp(4rem,7vw,7.4rem)/.9 var(--sans);letter-spacing:-.04em;color:var(--copper-ink);-webkit-text-stroke:0}
+body.cs--luumens .cell--score dd small{font-size:.3em;color:var(--ink);margin-left:.15em;letter-spacing:0}
+body.cs--luumens .cell--score dt{font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:15px;color:var(--soft);order:2}
+body.cs--luumens .cell--quote p{font:400 clamp(22px,2.2vw,32px)/1.25 var(--sans);font-style:normal;color:var(--copper-ink)}
+body.cs--luumens .ba,body.cs--luumens .phone__s,body.cs--luumens .plate__f{border-radius:calc(var(--r) - 4px)}
+body.cs--luumens .cell--img .plate__f,body.cs--luumens .cell--dec .plate__f,body.cs--luumens .cell--shot .plate__f{border-radius:0}
+body.cs--luumens .ba__tag{border-radius:999px;font-family:var(--sans)}
+body.cs--luumens .ba__seam::after{border-radius:50%;width:18px;height:18px}
+body.cs--luumens .phone__s{border:0;padding:6px}

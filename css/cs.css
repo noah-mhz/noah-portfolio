@@ -176,3 +176,14 @@ html .pf__send{border-radius:0;font:500 14px/1 var(--mono);letter-spacing:.08em;
 html .pf__send b{border-radius:0}
 html .pf__message textarea{font-family:var(--sans)}
 html .pf__field select option{color:var(--ink);background:var(--bg)}
+
+/* themed bodies: each case study redefines the tokens inside <main>, so shared parts (facts, scores,
+   before/after, phones, screens) take the project's own look; header, footer and toggle stay the portfolio's */
+main{background:var(--bg);color:var(--ink);font-family:var(--sans)}
+.tabs__wrap{position:sticky;top:54px;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs__bar{position:relative;display:flex;gap:clamp(18px,3vw,44px);overflow-x:auto;scrollbar-width:none;max-width:1680px;margin:0 auto;padding-inline:var(--pad)}
+.tabs__bar::-webkit-scrollbar{display:none}
+.tabs__btn{all:unset;cursor:pointer;white-space:nowrap;padding:18px 0;color:var(--muted);transition:color .3s}
+.tabs__btn:hover,.tabs__btn[aria-selected=true]{color:var(--ink)}
+.tabs__btn:focus-visible{outline:2px solid var(--copper-ink);outline-offset:-2px}
+.tabs__ind{position:absolute;left:0;bottom:-1px;height:2px;background:var(--copper);transition:transform .6s var(--ease),width .6s var(--ease)}

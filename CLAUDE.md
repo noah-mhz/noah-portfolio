@@ -67,8 +67,15 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   built on /sample/: light = warm white `#F4F1E9` + ultramarine `#3449D8`, dark = near-black `#11130F` + acid lime `#C5F36A`;
   Space Grotesk (variable 300–700), Instrument Serif italic accents, JetBrains Mono labels (Google Fonts). Theme key `noah-theme`
   (light/dark, falls back to the system preference). Homepage CSS/JS are inline in index.html; homepage images in `assets/images/home/`.
-  Case studies share `css/cs.css` + `js/cs.js` (bento layout: hero cell, facts, proudest part, decisions, screens with a lightbox,
-  hard part + phones, outcome + drawn PageSpeed scores; Luumens has the before/after slider). Contact form: contact.js + contact.css,
+  Case studies: portfolio chrome (header, footer, theme toggle; `css/cs.css` + `js/cs.js`) around a body themed after each
+  project's own site. `css/cs.css` tokens are redefined inside `<main>` by `css/cs-<slug>.css` (light + dark variants), so shared
+  parts (facts, scores, before/after, phones, screens + lightbox) take the project's look. Per-project layouts:
+  Ganko story-led (washi cream / charcoal / Ganko red, Montserrat; chapters with a red thread), Luumens bento (light grey, white
+  rounded cards, coral, Poppins; before/after slider), Voyagaer tabs (deep teal #003d4c / teal #48bda9, thin lowercase Hanken Grotesk
+  standing in for Artifakt; `[data-tabs]` built by cs.js, sections read in order without JS), Industmarine drawing sheet (white /
+  navy / blue #186090, Source Sans 3 standing in for Myriad Pro; ruled frame with ticks, outlined 4-column cells, blue rules).
+  Colours were sampled from Noah's screenshots of the live sites; fonts are close substitutes except where noted. Pages are generated
+  by hand-edited HTML now (no build step); keep facts identical to the case-study facts above. Contact form: contact.js + contact.css,
   restyled by the alias tokens at the end of cs.css / inline in index.html (`--pink` etc. map to the accent).
   Still in the v2 design: /concepts/, /colophon/, /404.html (base.css/site.css).
 - **v2**: the peach / deep teal / apricot design, kept on branch `v2`. Its notes below (Design system (v2), hero, travelling stop,

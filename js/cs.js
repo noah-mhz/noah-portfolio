@@ -28,6 +28,29 @@
   /* before / after: a range input drives the seam (drag, click or arrow keys) */
   $$('.ba').forEach((ba) => { const inp = ba.querySelector('input'); const set = () => ba.style.setProperty('--p', inp.value + '%'); inp.addEventListener('input', set); set(); });
 
+  /* tabs (Voyagaer): each [data-tab] section becomes a tab; without JS the sections read in order */
+  $$('[data-tabs]').forEach((box, bi) => {
+    const panels = $$(':scope > [data-tab]', box); if (panels.length < 2) return;
+    const bar = document.createElement('div'); bar.className = 'tabs__bar'; bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', box.dataset.tabs || 'Sections');
+    const btns = panels.map((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tabs__btn'; b.setAttribute('role', 'tab'); b.id = `tab-${bi}-${i}`; b.textContent = p.dataset.tab;
+      p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); p.id = p.id || `panel-${bi}-${i}`; b.setAttribute('aria-controls', p.id); bar.append(b); return b; });
+    const ind = document.createElement('span'); ind.className = 'tabs__ind'; ind.setAttribute('aria-hidden', 'true'); bar.append(ind);
+    const wrap = document.createElement('div'); wrap.className = 'tabs__wrap'; wrap.append(bar); box.prepend(wrap); box.classList.add('is-tabbed');
+    let cur = -1;
+    const show = (k, focus, scroll) => { if (k === cur) return; cur = k;
+      btns.forEach((b, i) => { const on = i === k; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; panels[i].hidden = !on; });
+      ind.style.width = btns[k].offsetWidth + 'px'; ind.style.transform = `translateX(${btns[k].offsetLeft}px)`;
+      if (focus) btns[k].focus();
+      const bb = btns[k], bar0 = bb.parentElement; if (bar0.scrollWidth > bar0.clientWidth) bar0.scrollTo({ left: bb.offsetLeft - 16, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      if (scroll) { const y = box.getBoundingClientRect().top + scrollY - 60; if (scrollY > y) (window.lenis ? window.lenis.scrollTo(y, { duration: 1 }) : scrollTo(0, y)); }
+      window.ScrollTrigger && window.ScrollTrigger.refresh();
+      dispatchEvent(new CustomEvent('tabs:change', { detail: { panel: panels[k] } })); };
+    btns.forEach((b, i) => { b.addEventListener('click', () => show(i, false, true));
+      b.addEventListener('keydown', (e) => { let n = null; if (e.key === 'ArrowRight') n = (i + 1) % btns.length; if (e.key === 'ArrowLeft') n = (i - 1 + btns.length) % btns.length; if (e.key === 'Home') n = 0; if (e.key === 'End') n = btns.length - 1; if (n !== null) { e.preventDefault(); show(n, true, false); } }); });
+    show(0); addEventListener('resize', () => { const b = btns[cur]; ind.style.width = b.offsetWidth + 'px'; ind.style.transform = `translateX(${b.offsetLeft}px)`; });
+    document.fonts && document.fonts.ready.then(() => { const b = btns[cur]; ind.style.width = b.offsetWidth + 'px'; ind.style.transform = `translateX(${b.offsetLeft}px)`; });
+  });
+
   /* screens open large; Esc or Close returns focus to the screen */
   const lb = document.querySelector('.lb');
   if (lb) { const lbImg = lb.querySelector('img'), lbCap = lb.querySelector('[data-lb-cap]'), lbClose = lb.querySelector('.lb__close'); let from = null;
@@ -98,6 +121,7 @@
     /* footer rises from under the page */
     gsap.fromTo('.next > .container', { yPercent: -22 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.next', start: 'top bottom', end: () => document.querySelector('.next').offsetHeight > innerHeight ? 'top top' : 'bottom bottom', scrub: true } });
 
+    addEventListener('tabs:change', (e) => { $$('[data-plate] .plate__f, [data-plate].plate__f, .rv', e.detail.panel).forEach((el) => gsap.set(el, { clearProps: 'clipPath,opacity,visibility,transform' })); $$('[data-plate] img', e.detail.panel).forEach((i) => gsap.set(i, { scale: 1.02 })); });
     dispatchEvent(new CustomEvent('case:ready', { detail: { gsap, lenis, fine, SX: hasSplit ? SX : null } }));
     document.fonts.ready.then(() => ScrollTrigger.refresh()); addEventListener('load', () => ScrollTrigger.refresh());
   });

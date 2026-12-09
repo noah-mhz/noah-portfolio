@@ -1,0 +1,36 @@
+/* Voyagaer: deep sea teal + teal, thin lowercase headings (Hanken Grotesk stands in for Artifakt Thin), line drawings. Tabs. */
+body.cs--voyagaer main{--sans:'Hanken Grotesk',system-ui,sans-serif;--bg:#F2F7F8;--bg-2:#FFFFFF;--ink:#1D2A2E;--soft:#404145;--muted:#6A6C6F;--line:#D5E2E5;--copper:#48BDA9;--copper-ink:#1F7F70;--on:#003D4C;--num-stroke:#1F7F70;--dark:#003D4C}
+[data-theme=dark] body.cs--voyagaer main{--bg:#002E3C;--bg-2:#003D4C;--ink:#EAF3F4;--soft:#C3D3D6;--muted:#8FA8AD;--line:#1B4F5C;--copper:#48BDA9;--copper-ink:#6FD3C1;--num-stroke:#6FD3C1;--dark:#00242F}
+.v-hero{background:var(--dark);color:#EAF3F4;padding:clamp(40px,6vw,96px) 0 0;--line:#1B4F5C;--muted:#8FA8AD;--copper-ink:#6FD3C1}
+.v-hero .mono{color:#8FA8AD;font-family:var(--sans);letter-spacing:.1em}.v-hero .mono.accent{color:#6FD3C1}
+.v-hero h1{margin:18px 0 0;font:200 clamp(3.6rem,13vw,14rem)/.9 var(--sans);letter-spacing:-.04em;text-transform:lowercase}
+.v-hero .tagline{margin:10px 0 clamp(32px,4vw,56px);font:300 clamp(22px,2.4vw,36px)/1.2 var(--sans);color:#C3D3D6}
+.v-hero__grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,96px);padding-bottom:clamp(40px,5vw,72px)}
+.v-hero .lede{color:#C3D3D6}
+.v-hero .facts dd{color:#EAF3F4}.v-hero .facts a{border-color:#48BDA9}
+.v-hero .plate__f{aspect-ratio:1424/790}
+body.cs--voyagaer .facts dt,body.cs--voyagaer .facts dd{font-family:var(--sans);letter-spacing:.06em}
+body.cs--voyagaer .facts dd{text-transform:none;font-size:14px;letter-spacing:.02em}
+body.cs--voyagaer .tabs__btn{font:300 clamp(16px,1.4vw,20px)/1 var(--sans);text-transform:lowercase;letter-spacing:.01em}
+.v-panel{padding:clamp(56px,6vw,96px) 0 var(--sec)}
+.v-panel h2{margin:0 0 clamp(24px,3vw,40px);font:200 clamp(2.4rem,6vw,6rem)/1 var(--sans);letter-spacing:-.035em;text-transform:lowercase}
+.v-panel h2 span{color:var(--copper-ink)}
+.v-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,96px);align-items:start}
+.v-split .plate__f{background:#fff}.v-split .plate__f img{object-fit:contain;object-position:50% 0}
+.v-card{background:var(--bg-2);padding:clamp(22px,2.4vw,36px);border-top:2px solid var(--copper)}
+.v-card h3{margin:10px 0 10px;font:300 clamp(22px,2vw,30px)/1.15 var(--sans);letter-spacing:-.015em;text-transform:lowercase}
+.v-card p{color:var(--soft)}
+.v-card .mono{font-family:var(--sans);color:var(--copper-ink)}
+.v-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);margin-top:clamp(32px,4vw,56px)}
+.v-three .v-card{border-top:0}
+.v-lede{font:300 clamp(20px,1.9vw,28px)/1.45 var(--sans);color:var(--soft);max-width:36em}
+.v-notes{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line)}
+.v-notes li{padding:12px 0;border-bottom:1px solid var(--line);font:400 15px/1.4 var(--sans);color:var(--soft);display:flex;gap:14px}
+.v-notes li::before{content:'';flex:none;width:18px;height:1px;margin-top:.7em;background:var(--copper)}
+body.cs--voyagaer .bento{padding:0}
+body.cs--voyagaer .cell{border:0;background:var(--bg-2)}
+body.cs--voyagaer .cell h3{font:300 22px/1.15 var(--sans);text-transform:lowercase;letter-spacing:-.01em}
+body.cs--voyagaer .cell .mono{font-family:var(--sans)}
+body.cs--voyagaer .shot .plate__f{background:#fff}
+@media (max-width:900px){.v-hero__grid,.v-split{grid-template-columns:1fr}.v-three{grid-template-columns:1fr}}
+.v-split .plate__f.v-tall{aspect-ratio:4/5!important}.v-split .plate__f.v-tall img{object-fit:cover}
