@@ -125,57 +125,64 @@ a{color:inherit}
 .js:not(.gs) .reveal-clip.is-revealed .plate__frame img{transform:none}
 [data-parallax]{will-change:transform}
 
-.hero{padding:28px 0 clamp(64px,8vw,120px);border-bottom:1px solid var(--line)}
-.hero__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,1.6vw,28px);row-gap:0}
-.hero__meta-bar{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:clamp(32px,4vw,64px)}
-.plate--hero-a{grid-column:1/5;grid-row:2/4;align-self:start;margin-top:clamp(8px,2vw,40px)}
-.hero__type-block{grid-column:5/13;grid-row:2;position:relative;z-index:2}
-.hero__headline{margin:0;font:700 clamp(2.6rem,7.7vw,10rem)/.86 var(--sans);letter-spacing:-.035em;text-transform:uppercase;display:flex;flex-direction:column}
-.hero__line{display:block}
-.hero__sub-row{display:flex;align-items:baseline;gap:.25em;flex-wrap:wrap}
-.hero__serif{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;color:var(--copper-ink)}
-.hero__sub-row .hero__serif{font-size:1.08em}
-.hero__line--end{align-self:flex-end}
+.hero{position:relative;padding:28px 0 clamp(56px,6vw,96px);border-bottom:1px solid var(--line);overflow:clip}
+.hero__meta-bar{display:flex;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:clamp(28px,3.4vw,56px)}
+/* Type specimen: the headline is the layout; real screenshots sit between and over the letters. */
+.ts{position:relative}
+.hero__headline{position:relative;z-index:2;margin:0;font:700 15.4vw/.8 var(--sans);letter-spacing:-.045em;text-transform:uppercase;pointer-events:none}
+.hero__line{display:block;white-space:nowrap;width:max-content;will-change:transform}
+.hero__line--s{font-size:calc(var(--k3,.78) * 1em)}
+.hero__line--e{font-size:calc(var(--k4,.6) * 1em);margin-left:auto;margin-top:.06em}
+.hero__serif{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.02em;color:var(--copper-ink);padding-right:.04em}
+.ts__stop{display:inline-block;width:.16em;height:.16em;margin-left:.05em;background:var(--copper);vertical-align:baseline}
 .gsw [data-hero-line],.gsw .hero__meta-bar,.gsw .masthead,.gsw .hero__footer-row{opacity:0;animation:gsfail .01s 2.5s forwards}
 @keyframes gsfail{to{opacity:1}}
-.plate--hero-b{grid-column:7/13;grid-row:3;margin-top:clamp(28px,3vw,56px);margin-left:clamp(0px,4vw,80px)}
-.hero__footer-row{grid-column:5/13;grid-row:4;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:clamp(56px,6vw,96px)}
-.hero__statement{margin:0;max-width:34em;font-size:clamp(17px,1.3vw,20px);line-height:1.5}
+.tile{position:absolute;margin:0;z-index:1;will-change:transform}
+.tile--f{z-index:3}
+.tile .plate__frame{border:1px solid var(--line)}
+.tile--f .plate__frame{box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile figcaption{position:absolute;left:0;top:calc(100% + 8px);font:500 11px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.t-ganko{left:13%;top:9%;width:20%}.t-ganko .plate__frame{aspect-ratio:3/2}
+.t-int{left:59%;top:2%;width:10%}.t-int .plate__frame{aspect-ratio:1}
+.t-luu{right:0;top:-2%;width:23%}.t-luu .plate__frame{aspect-ratio:16/10}
+.t-voy{left:0;top:80%;width:22%}.t-voy .plate__frame{aspect-ratio:1200/511}
+.t-ind{left:23.5%;top:78%;width:11%}.t-ind .plate__frame{aspect-ratio:16/10}
+.hero__footer-row{position:relative;z-index:4;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:clamp(48px,5vw,80px);padding-top:22px;border-top:1px solid var(--line)}
+.hero__footer-row .hero__statement{max-width:36em}
+.hero__statement{margin:0;font-size:clamp(15px,1.1vw,18px);line-height:1.5;color:var(--soft)}
 .hero__cta{flex:none;font:500 12px var(--mono);letter-spacing:.08em;white-space:nowrap;text-decoration:none;border-bottom:1px solid var(--copper);padding:10px 0}
 .hero__cta:hover{color:var(--acc-hover);border-color:var(--acc-hover)}
-@media (max-width:1023px){
+@media (max-width:900px){
   .hero__meta-bar span:last-child{display:none}
-  .hero__type-block{grid-column:1/-1;grid-row:2}
-  .hero__headline{font-size:clamp(2.6rem,12.4vw,7.5rem)}
-  .plate--hero-a{grid-column:1/6;grid-row:3;margin-top:48px}
-  .plate--hero-b{grid-column:5/13;grid-row:3;margin:clamp(120px,24vw,220px) 0 0}
-  .hero__footer-row{grid-column:1/-1;flex-direction:column;align-items:flex-start;margin-top:72px}
+  .hero__footer-row{flex-direction:column;align-items:flex-start;margin-top:44px}
+  .ts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+  .hero__headline{grid-column:1/-1;margin-bottom:22px}
+  .tile{position:relative;inset:auto;width:auto}.t-int{display:none}
+  .tile figcaption{position:static;margin-top:8px;white-space:normal}
+  .t-voy .plate__frame,.t-ganko .plate__frame,.t-luu .plate__frame,.t-ind .plate__frame{aspect-ratio:16/10}
 }
-@media (max-width:600px){.hero .plate__tag{display:none}.plate--hero-a{grid-column:1/8}.plate--hero-b{grid-column:4/13;margin-top:38vw}.plate__tag{font-size:10px;white-space:normal}}
 </style>
 <section class="hero" aria-labelledby="hero-title">
-  <div class="container hero__grid">
-    <div class="hero__meta-bar"><span class="mono-label">SG // Independent web design &amp; development</span><span class="mono-label">Design / Development / Interaction</span></div>
-    <figure class="plate plate--hero-a reveal-clip" data-reveal data-parallax="-18">
-      <div class="plate__frame plate__frame--vertical"><img src="/sample/img/hero-a.webp" alt="A desk at night: monitor, keyboard and headphones" width="900" height="1125" fetchpriority="high"></div>
-      <figcaption class="plate__tag">Plate A // The desk</figcaption>
-    </figure>
-    <div class="hero__type-block">
-      <h1 id="hero-title" class="hero__headline">
-        <span class="hero__line" data-hero-line>Digital</span>
-        <span class="hero__line" data-hero-line>Experiences</span>
-        <span class="hero__sub-row" data-hero-line><em class="hero__serif">Independent</em><span>Design &amp;</span></span>
-        <span class="hero__line hero__line--end" data-hero-line>Engineering.</span>
+  <div class="container">
+    <div class="hero__meta-bar"><span class="mono-label">SG // Independent web design &amp; development</span><span class="mono-label">Singapore — 2026</span></div>
+    <div class="ts">
+      <h1 id="hero-title" class="hero__headline" aria-label="Digital experiences. Independent design and engineering.">
+        <span class="hero__line hero__line--1" data-hero-line>Digital</span>
+        <span class="hero__line hero__line--2" data-hero-line>Experiences</span>
+        <span class="hero__line hero__line--s" data-hero-line><em class="hero__serif">Independent</em> <span>Design</span></span>
+        <span class="hero__line hero__line--e" data-hero-line><span>&amp; Engineering</span><i class="ts__stop" aria-hidden="true"></i></span>
       </h1>
+      <figure class="plate tile tile--f t-ganko" data-depth="1"><div class="plate__frame"><img src="/sample/img/ganko-a.webp" alt="The Ganko.sg homepage" width="1200" height="800" fetchpriority="high"></div><figcaption>01 / Ganko</figcaption></figure>
+      <figure class="plate tile t-int" data-depth=".45"><div class="plate__frame"><img src="/sample/img/ganko-b.webp" alt="Ganko's interior photographs as laid out on the site" width="800" height="812"></div></figure>
+      <figure class="plate tile tile--f t-luu" data-depth=".85"><div class="plate__frame"><img src="/sample/img/hero-b.webp" alt="The Luumens homepage" width="1200" height="750"></div><figcaption>02 / Luumens</figcaption></figure>
+      <figure class="plate tile t-ind" data-depth=".4"><div class="plate__frame"><img src="/sample/img/industmarine.webp" alt="The Industmarine homepage" width="1200" height="750"></div><figcaption>04 / Industmarine</figcaption></figure>
+      <figure class="plate tile tile--f t-voy" data-depth="1.15"><div class="plate__frame"><img src="/sample/img/voyagaer-a.webp" alt="Harbour at dusk, from the Voyagaer site" width="1200" height="511"></div><figcaption>03 / Voyagaer · in progress</figcaption></figure>
     </div>
-    <figure class="plate plate--hero-b reveal-clip" data-reveal data-parallax="-28">
-      <div class="plate__frame plate__frame--landscape"><img src="/sample/img/hero-b.webp" alt="The Luumens homepage" width="1200" height="750"></div>
-      <figcaption class="plate__tag">Plate B // Luumens homepage</figcaption>
-    </figure>
-    <div class="hero__footer-row">
-      <p class="hero__statement">Independent web designer &amp; developer in Singapore. I design and build websites end to end, taking freelance work alongside an in-house role at Pomar Engineering.</p>
-      <a href="#work" class="hero__cta">EXPLORE SELECTED WORK ↓</a>
-    </div>
+      <div class="hero__footer-row">
+        <p class="hero__statement">Independent web designer &amp; developer in Singapore. I design and build websites end to end, taking freelance work alongside an in-house role at Pomar Engineering.</p>
+        <a href="#work" class="hero__cta">EXPLORE SELECTED WORK ↓</a>
+      </div>
   </div>
 </section>
 
@@ -184,7 +191,7 @@ a{color:inherit}
 .section-header--split{align-items:flex-end}
 .section-title{margin:14px 0 0;font:700 clamp(2.4rem,6vw,6.5rem)/.9 var(--sans);letter-spacing:-.035em;text-transform:uppercase}
 .section-lead{margin:0;max-width:24em;color:var(--muted)}
-.work{padding:clamp(72px,9vw,140px) 0 0}
+.work{padding:clamp(72px,9vw,140px) 0 0;overflow-x:clip}
 .project{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,1.6vw,28px);padding:clamp(64px,8vw,128px) 0;border-bottom:1px solid var(--line)}
 .project__num{display:block;font:700 clamp(5rem,13vw,13rem)/.8 var(--sans);letter-spacing:-.05em;color:var(--num-fill);-webkit-text-stroke:1px var(--num-stroke)}
 .project__title{margin:18px 0 18px;font:700 clamp(2.6rem,6.4vw,7rem)/.88 var(--sans);letter-spacing:-.04em;text-transform:uppercase}
@@ -603,6 +610,20 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   const y = document.getElementById('copyright-year'); if (y) y.textContent = `© ${Math.max(2026, new Date().getFullYear())} Noah Zaw Min Htut`;
 
 
+  /* Hero type specimen: EXPERIENCES fills the measure; the two lower lines take fixed shares of it. */
+  {
+    const ts = document.querySelector('.ts'), h1 = ts && ts.querySelector('.hero__headline');
+    const fit = () => {
+      if (!h1) return; const W = ts.clientWidth, narrow = innerWidth <= 900;
+      h1.style.fontSize = '100px'; h1.style.setProperty('--k3', 1); h1.style.setProperty('--k4', 1);
+      const w = (q) => h1.querySelector(q).offsetWidth;
+      const S = Math.min(W / Math.max(w('.hero__line--1'), w('.hero__line--2')) * 100, 320);
+      const k3 = Math.min(.8, .98 * W / (w('.hero__line--s') * S / 100)), k4 = Math.min(narrow ? .9 : .6, (narrow ? .98 : .66) * W / (w('.hero__line--e') * S / 100));
+      h1.style.fontSize = S.toFixed(2) + 'px'; h1.style.setProperty('--k3', k3.toFixed(3)); h1.style.setProperty('--k4', k4.toFixed(3));
+    };
+    fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
+  }
+
   /* Service scenes: markup always; motion attached by the motion layer. */
   {
     const IMG = (document.querySelector('.plate img') || { getAttribute: () => '' }).getAttribute('src').replace(/[^/]+$/, '');
@@ -712,7 +733,8 @@ addEventListener('DOMContentLoaded', () => {
   const serifChars = split(serif, 'chars');
   const heroPlates = $$('.hero .plate');
   gsap.set(mast, { yPercent: -100, autoAlpha: 0 });
-  gsap.set('.hero__meta-bar > *, .hero__footer-row > *, .hero .plate__tag', { autoAlpha: 0, y: 18 });
+  gsap.set('.hero__meta-bar > *, .hero__footer-row > *, .hero figcaption', { autoAlpha: 0, y: 18 });
+  gsap.set('.ts__stop', { scale: 0 });
   gsap.set(charSets.flat(), { yPercent: 115 });
   gsap.set(serifChars, { autoAlpha: 0, yPercent: 30, filter: 'blur(12px)' });
   heroPlates.forEach((p) => { gsap.set(p.querySelector('.plate__frame'), { clipPath: 'inset(100% 0% 0% 0%)' }); gsap.set(p.querySelector('img'), { scale: 1.35 }); });
@@ -722,10 +744,11 @@ addEventListener('DOMContentLoaded', () => {
     .to('.hero__meta-bar > *', { autoAlpha: 1, y: 0, duration: 1, stagger: .08 }, .15)
     .to(charSets.flat(), { yPercent: 0, duration: 1.35, stagger: .022 }, .2)
     .to(serifChars, { autoAlpha: 1, yPercent: 0, filter: 'blur(0px)', duration: 1.2, stagger: .03, ease: 'power3.out' }, .55);
-  heroPlates.forEach((p, i) => tl.to(p.querySelector('.plate__frame'), { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut' }, .35 + i * .3)
-    .to(p.querySelector('img'), { scale: 1.12, duration: 2, ease: 'expo.out' }, .55 + i * .3));
+  heroPlates.forEach((p, i) => tl.to(p.querySelector('.plate__frame'), { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut' }, .45 + i * .14)
+    .to(p.querySelector('img'), { scale: 1.12, duration: 2, ease: 'expo.out' }, .65 + i * .14));
   tl.to('.hero__footer-row > *', { autoAlpha: 1, y: 0, duration: 1.1, stagger: .1 }, 1.05)
-    .to('.hero .plate__tag', { autoAlpha: 1, y: 0, duration: 1, stagger: .2 }, 1.3);
+    .to('.hero figcaption', { autoAlpha: 1, y: 0, duration: 1, stagger: .08 }, 1.4)
+    .to('.ts__stop', { scale: 1, duration: 1, ease: 'back.out(3)' }, 1.25);
 
   /* Scroll reveals */
   const ST = (trigger, start = 'top 86%') => ({ trigger, start, once: true });
@@ -793,6 +816,20 @@ addEventListener('DOMContentLoaded', () => {
     $$('.plate__frame img').forEach((img) => gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: img.closest('.plate'), start: 'top bottom', end: 'bottom top', scrub: true } }));
     const w = document.querySelector('.project__watermark');
     if (w) gsap.fromTo(w, { xPercent: 8 }, { xPercent: -8, ease: 'none', scrollTrigger: { trigger: w.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  /* Hero specimen: lines drift apart and tiles rise at their own depth as the hero leaves; tiles follow the pointer. */
+  mm.add('(min-width: 1024px)', () => {
+    const st = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
+    [['--1', -7], ['--2', 5], ['--s', -4], ['--e', 3]].forEach(([k, v]) => gsap.to(`.hero__line${k}`, { x: v + 'vw', ease: 'none', scrollTrigger: st }));
+    $$('.tile').forEach((t) => gsap.to(t, { y: -180 * (+t.dataset.depth || 1), ease: 'none', scrollTrigger: st }));
+    if (fine) {
+      const tiles = $$('.tile').map((t) => ({ d: +t.dataset.depth || 1, x: gsap.quickTo(t.querySelector('.plate__frame'), 'x', { duration: .9, ease: 'power3.out' }), y: gsap.quickTo(t.querySelector('.plate__frame'), 'y', { duration: .9, ease: 'power3.out' }) }));
+      const hero = document.querySelector('.hero');
+      const move = (e) => { const r = hero.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5; tiles.forEach((t) => { t.x(-nx * 28 * t.d); t.y(-ny * 20 * t.d); }); };
+      hero.addEventListener('pointermove', move); hero.addEventListener('pointerleave', () => tiles.forEach((t) => { t.x(0); t.y(0); }));
+      return () => { hero.removeEventListener('pointermove', move); };
+    }
   });
 
   /* Masthead: hides going down, returns going up; progress hairline */
