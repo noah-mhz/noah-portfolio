@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Homepage sample · Noah Zaw Min Htut</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="claude:search" content="A sample homepage for a web designer and developer's portfolio, built from a supplied editorial design. Near-black or warm paper ground with burnt-orange accents, with oversized grotesk headlines, serif italics, monospace metadata and layered project screenshots. Sections cover selected work, services, concepts, experience and contact.">
+<meta name="claude:search" content="A sample homepage for a web designer and developer's portfolio, built from a supplied editorial design. Light mode in warm white and ultramarine, dark mode in near-black and acid lime, with oversized grotesk headlines, serif italics, monospace metadata and layered project screenshots. Sections cover selected work, services, concepts, experience and contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
 /* VOICE: editorial exhibition catalogue, quiet and exact.
    IDEA: a printed portfolio spread — plates, captions, service cards that act out each service.
    PICTURE: real screenshots of Noah's sites, layered as plates.
-   COLOUR and TYPE: dark = near-black + burnt orange, light = warm paper + burnt orange; Space Grotesk, Instrument Serif italic, JetBrains Mono.
+   COLOUR and TYPE: light = warm white + ultramarine, dark = near-black + acid lime; Space Grotesk, Instrument Serif italic, JetBrains Mono.
    LAYOUT: 12-column grid, hairline dividers, sharp corners, each section its own composition. */
 :root{--sans:'Space Grotesk',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace;--ease:cubic-bezier(.77,0,.18,1);--pad:clamp(16px,4vw,56px)}
 /* Colour system: two modes of one brand. Edit the values here only.
@@ -22,15 +22,15 @@
    --copper accent fill, --copper-ink accent text, --acc-hover hover accent, --on text on an accent fill, --tint subtle accent background.
    Sections: .slot1 Luumens band, .slot2 Concepts + menu drawer, .slot3 contact footer take the --sN-* values. */
 :root,[data-theme=dark]{color-scheme:dark;
-  --bg:#0C0D0F;--bg-2:#131619;--bg-3:#1B1F22;--ink:#F1F0EA;--muted:#8E928F;--line:#23262A;
-  --copper:#D7693D;--copper-ink:#D7693D;--acc-hover:#EC8458;--acc-muted:#8A4A2E;--on:#0C0D0F;--tint:#1B1F22;
-  --num-fill:transparent;--num-stroke:#D7693D;--hov:#D7693D;--hov-ink:#0C0D0F;--hov-muted:#3A1708;
-  --s1-bg:#131619;--s2-bg:#1B1F22;--s3-bg:#131619;--s-line:#23262A;--d-stroke:#6F7371;--d-num:#3A3D3C;--cta:#121816}
+  --bg:#11130F;--bg-2:#191D17;--bg-3:#252B22;--ink:#F1F0E8;--muted:#A1A69A;--line:#353D32;
+  --copper:#C5F36A;--copper-ink:#C5F36A;--acc-hover:#D6FF85;--acc-muted:#829C4D;--on:#11130F;--tint:#252B22;
+  --num-fill:transparent;--num-stroke:#C5F36A;--hov:#C5F36A;--hov-ink:#11130F;--hov-muted:#2E3A16;
+  --s1-bg:#191D17;--s2-bg:#252B22;--s3-bg:#191D17;--s-line:#353D32;--d-stroke:#6B7366;--cta:#191D17}
 [data-theme=light]{color-scheme:light;
-  --bg:#F2F0EA;--bg-2:#E8E5DD;--bg-3:#DEDAD0;--ink:#141518;--muted:#5E6165;--line:#D2CEC5;
-  --copper:#D7693D;--copper-ink:#A8461A;--acc-hover:#8C3812;--acc-muted:#D7693D;--on:#141518;--tint:#F4DCCD;
-  --num-fill:transparent;--num-stroke:#A8461A;--hov:#D7693D;--hov-ink:#141518;--hov-muted:#3A1708;
-  --s1-bg:#E8E5DD;--s2-bg:#E8E5DD;--s3-bg:#E8E5DD;--s-line:#D2CEC5;--d-stroke:#9A9C99;--d-num:#D3CFC6;--cta:#E8E5DD}
+  --bg:#F4F1E9;--bg-2:#E9E6DC;--bg-3:#E9E6DC;--ink:#20222A;--muted:#65666B;--line:#D4D0C5;
+  --copper:#3449D8;--copper-ink:#3449D8;--acc-hover:#2638B8;--acc-muted:#3449D8;--on:#F4F1E9;--tint:#E1E5FC;
+  --num-fill:transparent;--num-stroke:#3449D8;--hov:#3449D8;--hov-ink:#F4F1E9;--hov-muted:#E1E5FC;
+  --s1-bg:#E9E6DC;--s2-bg:#E9E6DC;--s3-bg:#E9E6DC;--s-line:#D4D0C5;--d-stroke:#A5A296;--cta:#E9E6DC}
 .slot1,.slot2,.slot3{background-color:var(--bg);color:var(--ink)}
 .slot1{--bg:var(--s1-bg)}.slot2{--bg:var(--s2-bg)}.slot3{--bg:var(--s3-bg)}
 :root{--soft:color-mix(in srgb,var(--ink) 86%,var(--bg))}
@@ -133,17 +133,17 @@ a{color:inherit}
 .Dst>*{position:absolute}
 .Dst .m{font:400 10px/1 var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
 .Dst .vl{width:1px;background:var(--line)}.Dst .hl{height:1px;background:var(--line)}
-.Dbrand{left:72px;top:20px;font:700 18px/1 var(--sans);letter-spacing:.01em;color:var(--ink);text-decoration:none}
-.Dlinks{left:514px;top:20px;width:694px;display:flex;align-items:center;justify-content:space-between;font:500 16px/1 var(--sans);letter-spacing:.05em}
+.Dbrand{left:72px;top:17px;display:flex;align-items:baseline;gap:10px;font:700 22px/1 var(--sans);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.Dbrand em{font-style:normal}.Dbrand b{color:var(--copper)}.Dbrand span{font:500 11px var(--mono);color:var(--muted)}
+.Dlinks{left:514px;top:23px;width:694px;display:flex;align-items:center;justify-content:space-between;font:500 12px/1 var(--mono);letter-spacing:.08em}
 .Dlinks a{color:var(--ink);text-decoration:none}.Dlinks a:hover{color:var(--copper-ink)}
-.Dlinks i{font-style:normal;color:var(--muted);font-weight:400}
+.Dlinks i{font-style:normal;color:var(--line);font-weight:400}
 .Dpill{left:1039px;top:58px;width:170px;height:19px;border:1px solid var(--line);border-top:0;border-radius:0 0 6px 6px;background:var(--bg-2);display:grid;place-items:center}
-.Dline{white-space:nowrap;transform-origin:0 0;color:var(--ink);font:700 107px/1 var(--sans);letter-spacing:-.01em;text-transform:uppercase}
-.Dser{font:400 italic 124px/1 var(--serif);color:var(--copper-ink);letter-spacing:-.01em;text-transform:none}
-.Dnum{font:300 104px/1 var(--sans);color:transparent;-webkit-text-stroke:1.2px var(--d-stroke);letter-spacing:-.02em}
-.Dnum.f{color:var(--d-num);-webkit-text-stroke:0;font-weight:400}
-.Dlede{left:72px;top:546px;margin:0;font:400 14.6px/22px var(--mono);color:var(--ink)}
-.Dcta{left:72px;top:647px;width:302px;height:48px;display:flex;align-items:center;gap:12px;padding-left:25px;background:var(--cta);border:1px solid var(--line);color:var(--ink);text-decoration:none;font:600 17px/1 var(--sans);letter-spacing:.01em;transition:background-color .3s}
+.Dline{white-space:nowrap;transform-origin:0 0;color:var(--ink);font:700 106px/1 var(--sans);letter-spacing:-.035em;text-transform:uppercase}
+.Dser{font:400 italic 114px/1 var(--serif);color:var(--copper-ink);letter-spacing:-.01em;text-transform:none}
+.Dnum{font:700 90px/1 var(--sans);color:var(--num-fill);-webkit-text-stroke:1px var(--num-stroke);letter-spacing:-.05em}
+.Dlede{left:72px;top:544px;margin:0;font:400 17px/26px var(--sans);color:var(--soft)}
+.Dcta{left:72px;top:647px;width:302px;height:48px;display:flex;align-items:center;gap:12px;padding-left:25px;background:var(--cta);border:1px solid var(--line);color:var(--ink);text-decoration:none;font:500 13px/1 var(--mono);letter-spacing:.08em;transition:background-color .3s}
 .Dcta b{color:var(--copper-ink);font-weight:500;font-family:var(--mono)}
 .Dcta:hover{background:color-mix(in srgb,var(--copper) 14%,var(--cta))}
 .Dcta s{position:absolute;width:7px;height:7px;background:var(--copper)}
@@ -173,14 +173,14 @@ a{color:inherit}
   <span class="vl deco" style="left:36px;top:0;height:800px"></span><span class="vl deco" style="left:1244px;top:0;height:800px"></span>
   <span class="hl deco" style="left:36px;top:58px;width:1208px"></span><span class="vl deco" style="left:478px;top:0;height:58px"></span>
   <span class="hl deco" style="left:36px;top:778px;width:1208px"></span>
-  <a class="Dbrand" href="#hero">NOAH. [SG]</a>
+  <a class="Dbrand" href="#hero"><em>NOAH<b>.</b></em><span>[SG]</span></a>
   <span class="m deco" style="left:209px;top:24px">[01 // SGP]</span>
   <nav class="Dlinks" aria-label="Primary"><a href="#work">WORK</a><i>/</i><a href="#services">SERVICES</a><i>÷</i><a href="#concepts">CONCEPTS</a><i>/</i><a href="#experience">EXPERIENCE</a><i>÷</i><a href="/assets/docs/Zaw_Min_Htut_Resume_2026.pdf">RÉSUMÉ</a><i>/</i><a href="#contact">CONTACT</a></nav>
   <span class="Dpill"><span class="m">Studio // SG_2026 // [Active]</span></span>
 
-  <span class="Dline Dnum" data-w="92" style="left:76px;top:115px" aria-hidden="true">01</span>
-  <h1 id="hero-title" style="margin:0;position:static" aria-label="Digital experiences. Independent design and engineering."><span class="Dline" data-w="355" style="position:absolute;left:216px;top:113px">Digital</span><span class="Dline" data-w="629" style="position:absolute;left:76px;top:207px">Experiences</span><span class="Dline Dser" data-w="821" style="position:absolute;left:70px;top:299px">Independent DESIGN</span><span class="Dline" data-w="733" style="position:absolute;left:72px;top:421px">&amp; Engineering.</span></h1>
-  <span class="Dline Dnum f" data-w="113" style="left:832px;top:421px" aria-hidden="true">02</span>
+  <span class="Dline Dnum" style="left:74px;top:126px" aria-hidden="true">01</span>
+  <h1 id="hero-title" style="margin:0;position:static" aria-label="Digital experiences. Independent design and engineering."><span class="Dline" style="position:absolute;left:216px;top:113px">Digital</span><span class="Dline" style="position:absolute;left:72px;top:207px">Experiences</span><span class="Dline Dser" style="position:absolute;left:70px;top:304px">Independent DESIGN</span><span class="Dline" style="position:absolute;left:72px;top:421px">&amp; Engineering.</span></h1>
+  <span class="Dline Dnum" style="left:830px;top:431px" aria-hidden="true">02</span>
 
   <p class="Dlede">Independent web designer &amp; developer based in Singapore.<br>I design and build websites end to end, combining<br>thoughtful design, engineering and interaction.</p>
   <a class="Dcta" href="#work"><s style="left:-4px;top:-4px"></s><s style="right:-4px;top:-4px"></s><s style="left:-4px;bottom:-4px"></s><s style="right:-4px;bottom:-4px"></s>EXPLORE SELECTED WORK <b>[→]</b></a>
@@ -628,8 +628,8 @@ a{color:inherit}
 @media (max-width:600px){.pal{left:12px;right:12px;bottom:12px}.pal__opt{flex:1;justify-content:center}}
 </style>
 <div class="pal" role="radiogroup" aria-label="Colour mode">
-  <button type="button" role="radio" class="pal__opt" data-p="light"><span class="pal__sw" aria-hidden="true"><i style="background:#F2F0EA"></i><i style="background:#D7693D"></i></span>Light</button>
-  <button type="button" role="radio" class="pal__opt" data-p="dark"><span class="pal__sw" aria-hidden="true"><i style="background:#0C0D0F"></i><i style="background:#D7693D"></i></span>Dark</button>
+  <button type="button" role="radio" class="pal__opt" data-p="light"><span class="pal__sw" aria-hidden="true"><i style="background:#F4F1E9"></i><i style="background:#3449D8"></i></span>Light</button>
+  <button type="button" role="radio" class="pal__opt" data-p="dark"><span class="pal__sw" aria-hidden="true"><i style="background:#11130F"></i><i style="background:#C5F36A"></i></span>Dark</button>
 </div>
 
 <style>
