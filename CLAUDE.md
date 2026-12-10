@@ -77,6 +77,9 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   Colours were sampled from Noah's screenshots of the live sites; fonts are close substitutes except where noted. Pages are generated
   by hand-edited HTML now (no build step); keep facts identical to the case-study facts above. Contact form: contact.js + contact.css,
   restyled by the alias tokens at the end of cs.css / inline in index.html (`--pink` etc. map to the accent).
+  Custom cursor (homepage + case studies, fine pointers with motion allowed): `.vc` hides the native cursor everywhere; the
+  square `.vcur` (z-index above the form) takes link / text / label / pressed states by delegated `pointerover`. Reduced motion or
+  no GSAP keeps the native cursor.
   Still in the v2 design: /concepts/, /colophon/, /404.html (base.css/site.css).
 - **v2**: the peach / deep teal / apricot design, kept on branch `v2`. Its notes below (Design system (v2), hero, travelling stop,
   page transitions, gallery engine) describe that branch and the pages still on it.

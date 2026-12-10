@@ -717,11 +717,15 @@ a.Dnum{text-decoration:none}
 /* Motion (GSAP + Lenis): progress hairline, cursor, handoff, blueprint hover, marquee, timeline, previews. */
 .prog{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--copper);transform:scaleX(0);transform-origin:left;pointer-events:none}
 /* square cursor: the page's full stop; becomes a label over work */
-.vcur{position:fixed;left:0;top:0;z-index:45;pointer-events:none;will-change:transform;opacity:0;transition:opacity .3s}
+.vc,.vc *{cursor:none!important}
+.vcur{position:fixed;left:0;top:0;z-index:2147483600;pointer-events:none;will-change:transform;opacity:0;transition:opacity .3s}
 .vcur.is-in{opacity:1}
 .vcur__b{position:absolute;left:0;top:0;translate:-50% -50%;width:10px;height:10px;background:var(--copper);display:grid;place-items:center;overflow:hidden;transition:width .45s var(--ease),height .45s var(--ease),background-color .3s,border-color .3s;border:1px solid var(--copper)}
 .vcur__b span{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--on);white-space:nowrap;opacity:0;transition:opacity .2s}
-.vcur.is-link .vcur__b{width:28px;height:28px;background:transparent}
+.vcur.is-link .vcur__b{width:28px;height:28px;background:transparent;border-color:var(--ink)}
+.vcur.is-text .vcur__b{width:2px;height:24px;border:0;background:var(--ink)}
+.vcur.is-down .vcur__b{scale:.75}
+.vcur__b{transition:width .45s var(--ease),height .45s var(--ease),background-color .3s,border-color .3s,scale .2s var(--ease)}
 .vcur.is-label .vcur__b{width:var(--lw,120px);height:34px}
 .vcur.is-label .vcur__b span{opacity:1;transition-delay:.15s}
 .vc .project .plate,.vc .concept-item .plate,.vc .dh .Dt,.vc .dh .Dt__a{cursor:none}
@@ -1264,7 +1268,7 @@ addEventListener('DOMContentLoaded', () => {
     root.classList.add('vc');
     const cur = document.createElement('div'); cur.className = 'vcur'; cur.setAttribute('aria-hidden', 'true'); cur.innerHTML = '<div class="vcur__b"><span></span></div>'; document.body.append(cur);
     const lab = cur.querySelector('span'), box = cur.querySelector('.vcur__b');
-    const cx = gsap.quickTo(cur, 'x', { duration: .35, ease: 'power3.out' }), cy = gsap.quickTo(cur, 'y', { duration: .35, ease: 'power3.out' });
+    const cx = gsap.quickTo(cur, 'x', { duration: .12, ease: 'power3.out' }), cy = gsap.quickTo(cur, 'y', { duration: .12, ease: 'power3.out' });
     const prev = document.createElement('div'); prev.className = 'cprev'; prev.setAttribute('aria-hidden', 'true'); prev.innerHTML = '<img alt="">'; document.body.append(prev);
     const pimg = prev.querySelector('img'), px = gsap.quickTo(prev, 'x', { duration: .7, ease: 'power3.out' }), py = gsap.quickTo(prev, 'y', { duration: .7, ease: 'power3.out' }), pr = gsap.quickTo(prev, 'rotation', { duration: .6, ease: 'power3.out' });
     let lx = 0, prevOn = false;
@@ -1281,7 +1285,12 @@ addEventListener('DOMContentLoaded', () => {
       p.addEventListener('pointerleave', clear);
       if (!p.closest('a') && !p.querySelector('a')) p.addEventListener('click', () => { location.href = link.href; });
     });
-    $$('a, button, [tabindex="0"]').filter((a) => !a.closest('.plate') && !a.closest('.Dt')).forEach((a) => { a.addEventListener('pointerenter', () => cur.classList.add('is-link')); a.addEventListener('pointerleave', () => cur.classList.remove('is-link')); });
+    /* native cursor is hidden everywhere (.vc); the square takes its states by delegation, so the project form works too */
+    document.addEventListener('pointerover', (e) => { const t = e.target;
+      const txt = t.closest && t.closest('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]), textarea, [contenteditable=true]');
+      const lnk = !txt && t.closest && t.closest('a, button, select, label, summary, [role=tab], [role=radio], [tabindex="0"], input[type=checkbox], input[type=radio], input[type=range]');
+      cur.classList.toggle('is-text', !!txt); cur.classList.toggle('is-link', !!lnk && !lnk.closest('.plate') && !lnk.closest('.Dt')); });
+    addEventListener('pointerdown', () => cur.classList.add('is-down')); addEventListener('pointerup', () => cur.classList.remove('is-down'));
     $$('.concept-item--support').forEach((it) => { const im = it.querySelector('img');
       it.addEventListener('pointerenter', (e) => { pimg.src = im.currentSrc || im.src; prevOn = true; gsap.set(prev, { x: e.clientX - prev.offsetWidth - 32, y: e.clientY - prev.offsetHeight / 2 }); gsap.to(prev, { opacity: 1, scale: 1, duration: .5, ease: 'expo.out', overwrite: 'auto' }); });
       it.addEventListener('pointerleave', () => { prevOn = false; gsap.to(prev, { opacity: 0, scale: .9, duration: .35, ease: 'power3.in', overwrite: 'auto' }); pr(0); }); });

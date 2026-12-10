@@ -122,6 +122,24 @@
     gsap.fromTo('.next > .container', { yPercent: -22 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.next', start: 'top bottom', end: () => document.querySelector('.next').offsetHeight > innerHeight ? 'top top' : 'bottom bottom', scrub: true } });
 
     addEventListener('tabs:change', (e) => { $$('[data-plate] .plate__f, [data-plate].plate__f, .rv', e.detail.panel).forEach((el) => gsap.set(el, { clearProps: 'clipPath,opacity,visibility,transform' })); $$('[data-plate] img', e.detail.panel).forEach((i) => gsap.set(i, { scale: 1.02 })); });
+    /* square cursor replaces the native one; labels over screens; states by delegation (form, lightbox, tabs included) */
+    if (fine) {
+      root.classList.add('vc');
+      const cur = document.createElement('div'); cur.className = 'vcur'; cur.setAttribute('aria-hidden', 'true'); cur.innerHTML = '<div class="vcur__b"><span></span></div>'; document.body.append(cur);
+      const lab = cur.querySelector('span');
+      const cx = gsap.quickTo(cur, 'x', { duration: .12, ease: 'power3.out' }), cy = gsap.quickTo(cur, 'y', { duration: .12, ease: 'power3.out' });
+      addEventListener('pointermove', (e) => { cx(e.clientX); cy(e.clientY); cur.classList.add('is-in'); }, { passive: true });
+      document.documentElement.addEventListener('pointerleave', () => cur.classList.remove('is-in'));
+      document.addEventListener('pointerover', (e) => { const t = e.target; if (!t.closest) return;
+        const shot = t.closest('.shot'), next = t.closest('.next__big');
+        const txt = t.closest('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]), textarea, [contenteditable=true]');
+        const lnk = !txt && !shot && !next && t.closest('a, button, select, label, summary, [role=tab], [role=radio], [tabindex="0"], input[type=checkbox], input[type=radio], input[type=range]');
+        const ba = t.closest('.ba');
+        const lbl = shot ? 'Open ↗' : next ? 'Next ↗' : ba ? '← Drag →' : '';
+        if (lbl) { lab.textContent = lbl; cur.style.setProperty('--lw', (lbl.length * 7.4 + 30) + 'px'); }
+        cur.classList.toggle('is-label', !!lbl); cur.classList.toggle('is-text', !!txt); cur.classList.toggle('is-link', !!lnk && !lbl); });
+      addEventListener('pointerdown', () => cur.classList.add('is-down')); addEventListener('pointerup', () => cur.classList.remove('is-down'));
+    }
     dispatchEvent(new CustomEvent('case:ready', { detail: { gsap, lenis, fine, SX: hasSplit ? SX : null } }));
     document.fonts.ready.then(() => ScrollTrigger.refresh()); addEventListener('load', () => ScrollTrigger.refresh());
   });
