@@ -1,7 +1,7 @@
 /* CONTENT: edit this file to change images, boarding features, kitten profiles, standards and FAQs.
    Contact details, vet arrangements and hours are example copy: confirm with the client before launch.
    Images are Unsplash stand-ins; swap for art-directed photography (assets/images/*.webp). */
-const U=(id,w=1600)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=85`;
+const U=(id,w=1600)=>`/concepts/cloud-and-coat/assets/img/photo-${id}-w${w}.webp`;
 export const IMG={
  rooms:U("1511044568932-338cba0ad803"),rest:U("1519052537078-e6302a4968d4"),play:U("1543852786-1cf6624b9987"),
  feed:U("1574158622682-e40e69881006"),care:U("1548247416-ec66f4900b2e"),updates:U("1518791841217-8f162f1e1131"),

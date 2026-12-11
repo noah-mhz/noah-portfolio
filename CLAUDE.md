@@ -59,6 +59,9 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   official site" chip and noindex. More: Hippopotato (`concepts/hippopotato/`, real name, real photos/address/IG from Noah's draft; replaced Little Rösti, Noah 11 Dec 2026),
   Pixel Pull, Mochi's Card Nook, Afterpace (`concepts/afterpace/`, anonymised social running club; Unsplash stand-in photos; the real club's
   name, partners and handles must never appear), Common Table, Crumb & Kin. Little Rösti's files stay, unlinked (The Other Side uses them).
+  Stand-in photos (Unsplash) are self-hosted since 11 Dec 2026: `concepts/<slug>/assets/img/photo-<id>-w<w>[-h<h>].webp` (WebP q80,
+  downloaded at the width the page asked for). Cloud & Coat's `U(id, w)` in each direction's `js/content.js` and UOHARU's `IMG` prefix
+  point there; a new `U("id", w)` needs its file added. No page loads from images.unsplash.com.
   Hover = live iframe preview (1440×900 scaled, made on first hover); click = viewer with Desktop / Phone.
   Homepage Concepts section: the three featured as posters in each concept's own palette/type (`.cfeat`; fonts loaded from the
   concepts' own files), live iframe on hover (fine pointers, motion allowed); the anonymised ones follow under "More concepts".

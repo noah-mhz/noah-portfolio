@@ -1,7 +1,7 @@
 /* CONTENT: edit this file to change images, boarding features, kitten profiles, standards and FAQs.
    Kitten profiles are fictional sample content. Bracketed text is a placeholder to confirm before launch.
    Images are Unsplash stand-ins; swap for art-directed photography (assets/images/*.webp). */
-const U=(id,w=1600)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=85`;
+const U=(id,w=1600)=>`/concepts/cloud-and-coat/assets/img/photo-${id}-w${w}.webp`;
 export const IMG={
  suite:U("1513360371669-4adf3dd7dff8"),rest:U("1526336024174-e58f5cdd8e13"),play:U("1543852786-1cf6624b9987"),
  care:U("1548247416-ec66f4900b2e"),feed:U("1574158622682-e40e69881006"),updates:U("1518791841217-8f162f1e1131"),
