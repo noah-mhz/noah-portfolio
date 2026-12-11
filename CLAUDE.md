@@ -124,6 +124,14 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   The current one becomes an accent pill and shows its name while scrolling (`.is-moving`, 1.2 s); hover shows all names; click scrolls
   there via Lenis (Voyagaer's closed tab panels open through their tab first; closed panels never count as current). New pages: add
   `data-dot` to their sections and the dots.js tag.
+  Navigation bar (Noah, 11 Dec 2026; `js/navbar.js`, `header.masthead.hb`, CSS block in index.html + cs.css): at the top a studio bar
+  (logo left; links in an outlined capsule in the middle, no slashes; `.hb-clock` "Singapore HH:MM" with a pulsing accent dot and the
+  accent "Start a project →" button `.hb-cta` on the right, which opens the project form via data-pf-open). Past 120px at 1024px+
+  (`.hb-cap`) it condenses into one floating capsule: navbar.js measures offsets and sets `--hb-b/--hb-n/--hb-r` (translateX for
+  logo, links, right group) and `--hb-l/--hb-w` (the `.hb-bg` capsule); the clock fades; the bar background is dropped. Link text rolls
+  into an accent copy on hover (`.hb-t` / `.hb-t2`, wrapped by navbar.js); the accent `.hb-pill` slides to the link with `.is-active`
+  (homepage: the section script; case studies: Work; concepts: Concepts). Homepage links: Work, Services, Concepts, Experience, Résumé ↗
+  (Contact is the button). Below 1024px: links hidden, button + (homepage) the Menu pill; the clock hides below 1180px.
   Iris page change (`js/iris.js`, v3 pages, motion allowed): internal link clicks grow the accent from the pointer to cover the screen;
   sessionStorage `noah-iris` + the head snippet (`html.iris-in::after`) keep the cover at first paint, then the page opens out of the
   header shutter (mask hole on registered `--ir`). Skips hash links, new tabs, `[data-pf-open]`, `[data-no-iris]`, files and
@@ -224,7 +232,7 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   Videos play only while on screen. No backdrop-filter on moving elements.
 - Intro (homepage, first visit per session, motion allowed, `intro()` at the end of `js/hero.js`): the full stop appears
   mid-screen and drops into the cube while the cube fades in. Text is never hidden (LCP). The old loader was removed (git history).
-- The top nav collapses into the Menu pill below 1280px; the six links don't fit beside the buttons.
+- The nav links hide below 1024px (homepage shows the Menu pill there); the clock hides below 1180px.
 - Test scripts must not write files into the repo.
 - Homepage Lighthouse (11 Dec 2026, local run, simulated mobile, fonts served locally): mobile 66–74, desktop 94–98; case studies
   94–99, concepts 95–96; CLS 0. Mobile is held back by Lantern counting the hero images, fonts and the large inline document before
