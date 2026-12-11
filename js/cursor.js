@@ -69,15 +69,21 @@
       const a = t.closest('a[href]'); let ext = false;
       if (a) { try { const u = new URL(a.href, location.href); ext = (u.origin !== location.origin && /^https?:$/.test(u.protocol)) || a.target === '_blank'; } catch (e) {} }
       el.classList.toggle('is-ext', ext); el.classList.toggle('is-ba', !!t.closest('.ba, [data-cur="slide"]'));
+      linkEl = t.closest('a[href], button, [role=tab], summary, label'); clash();
       halves = t.closest('[data-cur-halves]'); side(); };
-    let halves = null;
+    let halves = null, linkEl = null;
+    /* a link drawn in the same colour as the cursor: the cursor takes the page's ink for that ground (dark on light, light on dark) */
+    const clash = () => { let on = false;
+      if (linkEl && mode !== 'media') { const [r, g, b] = parse(getComputedStyle(linkEl).color), [R, G, B] = parse(mode === 'light' ? 'rgb(52,73,216)' : 'rgb(197,243,106)');
+        on = Math.hypot(r - R, g - G, b - B) < 110; }
+      el.classList.toggle('is-clash', on); el.style.setProperty('--ic', mode === 'light' ? '#11130F' : '#F4F1E9'); };
     const side = () => { const on = !!halves && !el.classList.contains('is-label'); let k = '';
       if (on) { const r = halves.getBoundingClientRect(); k = tx < r.left + r.width / 2 ? 'prev' : 'next'; }
       el.classList.toggle('is-prev', k === 'prev'); el.classList.toggle('is-next', k === 'next');
       glyph.textContent = k === 'prev' ? '‹' : k === 'next' ? '›' : el.classList.contains('is-ext') ? '↗' : ''; };
     const tone = (t) => { if (!t || !t.closest) return; const m = t.closest(MEDIA) ? 'media' : bgLum(t) > .55 ? 'light' : 'dark';
       if (m === mode) return; mode = m; el.classList.toggle('is-media', m === 'media'); el.style.setProperty('--cc', m === 'light' ? LIGHT : m === 'dark' ? DARK : '#fff');
-      el.style.setProperty('--oc', m === 'light' ? '#F4F1E9' : '#11130F'); };
+      el.style.setProperty('--oc', m === 'light' ? '#F4F1E9' : '#11130F'); clash(); };
     let st = 0; const retone = () => { clearTimeout(st); st = setTimeout(() => { if (seen) tone(document.elementFromPoint(tx, ty)); }, 140); };
 
     /* idle: blades part after 2.5 s, the cursor fades after 8 s; any movement wakes it */

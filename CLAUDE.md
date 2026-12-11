@@ -114,7 +114,8 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   other origins or target=_blank rotate it to 135° with ↗ inside (`is-ext`); `NoahCursor.busy()` (called by iris.js) spins it until the page
   changes; leaving the window closes the blades and shrinks it; idle 2.5 s parts the blades, 8 s fades it (`is-idle` / `is-asleep`);
   Tab shows `.vfocus`, a split frame that travels to the focused element (native outline hidden under `html.kbf`; pointer movement ends it);
-  touch screens get a small shutter tap flash (`.vtap`) instead of a cursor. CSS inline in index.html and in cs.css (identical blocks). Reduced motion or no GSAP
+  touch screens get a small shutter tap flash (`.vtap`) instead of a cursor. Over a link or button whose text is close to the
+  cursor's colour (rgb distance < 110) the cursor takes the ink for that ground instead (`is-clash`, `--ic`: #11130F on light, #F4F1E9 on dark). CSS inline in index.html and in cs.css (identical blocks). Reduced motion or no GSAP
   keeps the native cursor.
   Iris page change (`js/iris.js`, v3 pages, motion allowed): internal link clicks grow the accent from the pointer to cover the screen;
   sessionStorage `noah-iris` + the head snippet (`html.iris-in::after`) keep the cover at first paint, then the page opens out of the
