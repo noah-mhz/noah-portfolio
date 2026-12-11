@@ -52,6 +52,12 @@ README.md has the file-by-file structure and the motion tiers; read it before la
 - Craftism and Evnergy: real projects, sites and case studies not live yet ("In progress" list,
   no links). No brand colours yet.
 - No metrics and no client quotes are available.
+- Concepts page (v3, 11 Dec 2026): a type index (`concepts/index.html`, `css/cx.css`, `js/cx.js`, chrome from cs.css/cs.js).
+  Featured, under real names (Noah's call, 11 Dec 2026): NGÂN NAILS (`concepts/ngan-nails/`), UOHARU 魚治 (`concepts/uoharu/`,
+  his single-file build; the restaurant's phone and map embed removed), Cloud & Coat (`concepts/cloud-and-coat/`, three directions
+  copied from noah-mhz/cloud-and-coat without READMEs; labelled Concept). These three carry a fixed "Design concept by Noah · not an
+  official site" chip and noindex. More: Pixel Pull, Mochi's Card Nook (back on the list), Little Rösti, Common Table, Crumb & Kin.
+  Hover = live iframe preview (1440×900 scaled, made on first hover); click = viewer with Desktop / Phone.
 - Concepts (`/concepts/`): homepages Noah designed and built to pitch small businesses (two card
   shops, a rösti café, a restaurant, a bakery). Pitched, not commissioned. Shown only anonymised (Pixel Pull, Mochi's Card
   Nook, Little Rösti, Common Table, Crumb & Kin in `concepts/<slug>/`, noindex). The real names, logos, photos, posters,
@@ -80,7 +86,7 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   Custom cursor (homepage + case studies, fine pointers with motion allowed): `.vc` hides the native cursor everywhere; the
   square `.vcur` (z-index above the form) takes link / text / label / pressed states by delegated `pointerover`. Reduced motion or
   no GSAP keeps the native cursor.
-  Still in the v2 design: /concepts/, /colophon/, /404.html (base.css/site.css).
+  Still in the v2 design: /colophon/, /404.html (base.css/site.css).
 - **v2**: the peach / deep teal / apricot design, kept on branch `v2`. Its notes below (Design system (v2), hero, travelling stop,
   page transitions, gallery engine) describe that branch and the pages still on it.
 - **v1**: the previous site (Darkroom / Daylight, mint accent) is kept on branch `v1`. To revert the live
