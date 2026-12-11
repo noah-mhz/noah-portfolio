@@ -559,7 +559,13 @@ a.Dnum{text-decoration:none}
 
 
 </style>
-<div class="vel" aria-hidden="true"><div class="vel__row"><div class="vel__track"><span>New website</span><i class="vel__sq"></i><span>Redesign</span><i class="vel__sq"></i><span>Custom front-end</span><i class="vel__sq"></i><span>Ongoing improvements</span><i class="vel__sq"></i></div></div><div class="vel__row vel__row--alt"><div class="vel__track"><span>WordPress &amp; Elementor</span><i class="vel__sq"></i><span>GSAP &amp; ScrollTrigger</span><i class="vel__sq"></i><span>HTML, CSS &amp; JavaScript</span><i class="vel__sq"></i><span>Responsive layout</span><i class="vel__sq"></i><span>Unity AR</span><i class="vel__sq"></i></div></div></div>
+<section class="sd" aria-label="What I take on">
+  <div class="sd__cut" aria-hidden="true"></div>
+  <div class="sd__row"><div class="sd__track"><span class="sd__w" data-i="0" tabindex="0" aria-describedby="sd-tip">New website</span><i class="sd__sq" aria-hidden="true"></i><span class="sd__w" data-i="1" tabindex="0" aria-describedby="sd-tip">Redesign</span><i class="sd__sq" aria-hidden="true"></i><span class="sd__w" data-i="2" tabindex="0" aria-describedby="sd-tip">Custom front‑end</span><i class="sd__sq" aria-hidden="true"></i><span class="sd__w" data-i="3" tabindex="0" aria-describedby="sd-tip">Ongoing improvements</span><i class="sd__sq" aria-hidden="true"></i></div></div>
+  <div class="sd__tools mono-label"><div class="sd__ttrack">WordPress / Elementor · GSAP / ScrollTrigger · HTML / CSS / JavaScript · Responsive layout · Unity / AR Foundation · WordPress / Elementor · GSAP / ScrollTrigger · HTML / CSS / JavaScript · Responsive layout · Unity / AR Foundation</div></div>
+  <div class="sd__tip" id="sd-tip" role="tooltip" aria-hidden="true"><span class="mono-label"></span><p></p></div>
+  <div hidden><p data-tip="0" data-for="For businesses that need a proper online presence.">From first sketch to a launched site.</p><p data-tip="1" data-for="For businesses that have outgrown their site.">Clearer navigation, better content, consistent on every screen.</p><p data-tip="2" data-for="For when a template won't do.">Hand-coded pages, motion and interactive components.</p><p data-tip="3" data-for="For a site you already have.">New pages, layout and content updates, performance and new features.</p></div>
+</section>
 
 <section class="services" id="services" aria-labelledby="services-heading">
   <div class="container">
@@ -739,14 +745,21 @@ a.Dnum{text-decoration:none}
 .bpc{position:absolute;translate:-50% -50%;font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--bg);color:var(--copper-ink);padding:5px 7px;white-space:nowrap;opacity:0}
 .plate__frame::after{content:'';position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 55%,transparent);opacity:0;transition:opacity .5s var(--ease);pointer-events:none}
 .plate.bp-on .plate__frame::after{opacity:1}
-/* speed-linked marquee */
-.vel{padding:clamp(40px,5vw,72px) 0;border-block:1px solid var(--line);overflow:hidden;display:grid;gap:clamp(4px,1vw,14px);margin-top:clamp(96px,10vw,160px)}
-.vel__row{white-space:nowrap;display:flex}
-.vel__track{display:inline-flex;align-items:center;gap:clamp(20px,2.4vw,40px);padding-right:clamp(20px,2.4vw,40px);will-change:transform;flex:none}
-.vel__row span{font:700 clamp(44px,7vw,120px)/1 var(--sans);letter-spacing:-.035em;text-transform:uppercase}
-.vel__row--alt span{font:400 italic clamp(40px,6.2vw,108px)/1.1 var(--serif);letter-spacing:-.01em;text-transform:none;color:var(--copper-ink)}
-.vel__sq{display:inline-block;flex:none;width:.16em;height:.16em;font-size:clamp(44px,7vw,120px);background:var(--copper)}
-.vel__row--alt .vel__sq{background:transparent;border:2px solid var(--copper)}
+/* services line: moves only with the scroll; letters fill as they cross the centre cut */
+.sd{position:relative;margin-top:clamp(96px,10vw,160px);padding:clamp(48px,6vw,96px) 0;border-block:1px solid var(--line);overflow:hidden}
+.sd__cut{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--copper);opacity:.7}
+.sd__cut::before,.sd__cut::after{content:'';position:absolute;left:-5px;width:11px;height:11px;background:var(--copper)}.sd__cut::before{top:-6px}.sd__cut::after{bottom:-6px}
+.sd__row{white-space:nowrap}
+.sd__track{display:inline-flex;align-items:center;gap:clamp(28px,3vw,56px);padding-inline:50vw;will-change:transform}
+.sd__w{font:700 clamp(56px,10vw,190px)/1 var(--sans);letter-spacing:-.04em;text-transform:uppercase;outline:none}
+.sd__w .ch{display:inline-block;color:color-mix(in srgb,var(--ink) calc(var(--f,1)*100%),transparent);-webkit-text-stroke:1px color-mix(in srgb,var(--ink) 35%,transparent)}
+.sd__w:focus-visible{text-decoration:underline;text-decoration-color:var(--copper);text-underline-offset:.12em}
+.sd__sq{flex:none;width:.14em;height:.14em;font-size:clamp(56px,10vw,190px);border:2px solid var(--copper)}
+.sd__tools{margin-top:clamp(20px,2.4vw,36px);white-space:nowrap;color:var(--muted)}
+.sd__ttrack{display:inline-block;will-change:transform}
+.sd__tip{position:absolute;left:0;top:0;z-index:5;width:min(320px,80vw);padding:16px 18px;background:var(--bg-2);border:1px solid var(--line);border-top:2px solid var(--copper);pointer-events:none;opacity:0;transition:opacity .3s}
+.sd__tip.on{opacity:1}.sd__tip p{margin:8px 0 0;color:var(--soft,var(--ink));font-size:15px}
+.js:not(.gs) .sd__track{padding-inline:var(--pad);flex-wrap:wrap;white-space:normal}.js:not(.gs) .sd__w,.js:not(.gs) .sd__sq{font-size:clamp(34px,9.4vw,150px)}.js:not(.gs) .sd__tools,.js:not(.gs) .sd__sq{display:none}.js:not(.gs) .sd__track{gap:6px 0;flex-direction:column;align-items:flex-start}.js:not(.gs) .sd__row{white-space:normal}.js:not(.gs) .sd__cut{display:none}
 /* experience timeline */
 .gs .exp-list{position:relative;padding-left:clamp(30px,3.4vw,52px)}
 .exp-rail{position:absolute;left:4px;top:0;bottom:0;width:1px;background:var(--line)}
@@ -1213,20 +1226,25 @@ addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  /* 5 · Marquee: drifts by itself, speeds up with the scroll and turns round with its direction */
-  $$('.vel__row').forEach((row, ri) => {
-    const tr = row.querySelector('.vel__track'), unit = tr.innerHTML;
-    let n = 1; while (tr.scrollWidth < innerWidth * 1.2 && n < 12) { tr.insertAdjacentHTML('beforeend', unit); n++; }
-    const cl = tr.cloneNode(true); row.append(cl);
-    let x = 0, spd = 0, dir = ri ? 1 : -1, on = false; const wrap = () => tr.offsetWidth;
-    let W = wrap(); addEventListener('resize', () => { W = wrap(); });
-    ScrollTrigger.create({ trigger: row, start: 'top bottom', end: 'bottom top', onToggle: (st) => { on = st.isActive; } });
-    gsap.ticker.add((t, dt) => { if (!on || !W) return; const v = lenis ? lenis.velocity : 0, d = lenis && lenis.direction ? lenis.direction : 1;
-      dir = (ri ? 1 : -1) * d; spd = lerp(spd, 0.9 + Math.min(Math.abs(v), 60) * .55, .08);
-      x = gsap.utils.wrap(-W, 0, x + dir * spd * (dt / 16.7));
-      const sk = gsap.utils.clamp(-7, 7, -v * .12) * (ri ? -1 : 1);
-      tr.style.transform = cl.style.transform = `translate3d(${x}px,0,0) skewX(${sk.toFixed(2)}deg)`; });
-  });
+  /* 5 · Services line: no loop; the line moves only with the scroll, letters fill as they cross the centre cut */
+  {
+    const sec = document.querySelector('.sd');
+    if (sec) {
+      const tr = sec.querySelector('.sd__track'), tt = sec.querySelector('.sd__ttrack'), tip = sec.querySelector('.sd__tip');
+      const chs = []; $$('.sd__w', sec).forEach((w) => { const t = w.textContent; w.setAttribute('aria-label', t); w.innerHTML = t.split('').map((c) => c === ' ' ? ' ' : `<span class="ch" aria-hidden="true">${c}</span>`).join(''); chs.push(...$$('.ch', w)); });
+      let cx = [], W = 0, cut = 0, x = 0;
+      const measure = () => { const tx = gsap.getProperty(tr, 'x') || 0, r0 = tr.getBoundingClientRect().left - tx; cx = chs.map((c) => { const r = c.getBoundingClientRect(); return r.left - r0 + r.width / 2; }); W = tr.scrollWidth; cut = sec.clientWidth / 2; };
+      const paint = () => { const R = innerWidth * .32; chs.forEach((c, i) => { const d = Math.abs(cx[i] + x - cut); const f = Math.max(.08, 1 - d / R); c.style.setProperty('--f', f.toFixed(2)); }); };
+      document.fonts.ready.then(() => { measure(); paint(); });
+      ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'bottom top', onRefresh: () => { measure(); paint(); },
+        onUpdate: (s) => { x = -(W - innerWidth) * s.progress; tr.style.transform = `translate3d(${x}px,0,0)`; tt.style.transform = `translate3d(${(-x * .35 - tt.scrollWidth * .25).toFixed(1)}px,0,0)`; paint(); } });
+      const tips = $$('[data-tip]', sec);
+      const show = (w, e) => { const i = +w.dataset.i, t = tips[i]; tip.querySelector('span').textContent = t.dataset.for; tip.querySelector('p').textContent = t.textContent;
+        const sr = sec.getBoundingClientRect(), wr = w.getBoundingClientRect(); const left = Math.min(sr.width - tip.offsetWidth - 16, Math.max(16, (e ? e.clientX : wr.left + wr.width / 2) - sr.left - tip.offsetWidth / 2));
+        tip.style.transform = `translate(${left}px, ${wr.bottom - sr.top + 12}px)`; tip.classList.add('on'); };
+      $$('.sd__w', sec).forEach((w) => { w.addEventListener('pointermove', (e) => show(w, e)); w.addEventListener('pointerleave', () => tip.classList.remove('on')); w.addEventListener('focus', () => show(w)); w.addEventListener('blur', () => tip.classList.remove('on')); });
+    }
+  }
 
   /* 7 · Experience: the rail draws down as you read; each role's marker fills; the year at the rail's head ticks */
   {
