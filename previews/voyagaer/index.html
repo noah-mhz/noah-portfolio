@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voyagaer – Homepage</title>
+<style>
+
+  /* ============================================
+     FONTS — self-hosted on voyagaer.com (was craftism.com.sg).
+     One family, three real weight files (100 / 400 / 700) — the
+     hero eyebrow used to pull a separate "Artifakt Thin" family;
+     that's been folded into this single family at weight 100,
+     matching the convention used on every other current page.
+  ============================================ */
+  @font-face {
+    font-family: 'Artifakt';
+    src: url('/previews/voyagaer/assets/hanken-grotesk.woff2') format('woff2');
+    font-weight: 100;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'Artifakt';
+    src: url('/previews/voyagaer/assets/hanken-grotesk.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'Artifakt';
+    src: url('/previews/voyagaer/assets/hanken-grotesk.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'Aptos';
+    src: url('/previews/voyagaer/assets/hanken-grotesk.woff2') format('woff2');
+    font-weight: 300;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'Aptos';
+    src: url('/previews/voyagaer/assets/hanken-grotesk.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'Aptos';
+    src: url('/previews/voyagaer/assets/hanken-grotesk.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: block;
+  }
+
+  :root {
+    --pad-x: 3vw;
+    --content-max: 1760px;
+    --media-max: 1984px;
+
+    --section-space: clamp(64px, 9vw, 120px);
+
+    /* legacy fixed heading size — still used by the product carousel
+       (h3 / subheading level) and the CTA row grid so those layouts
+       don't reflow; true H2-level headings use --h2-size below */
+    --h-major-size: 34px;
+    --h-major-line: 32px;
+    --h-major-tracking: -1.2px;
+
+    /* sitewide H2 scale (Industries / Marine / Lifecycle / Solutions / About / Sustainability) */
+    --h2-size: clamp(2rem, 1rem + 3vw, 3.75rem);
+    --h2-line: 1.15;
+    --h2-tracking: -0.03em;
+
+    --body-size: 16px;
+    --body-line: 18px;
+    --body-tracking: -0.3px;
+
+    --caption-size: 12px;
+    --caption-line: 14px;
+    --caption-tracking: -0.1px;
+
+    /* design tokens */
+    --dark:       #002E3B;
+    --deep:       #005966;
+    --teal:       #2BC9AF;
+    --teal-light: #7AF0B3;
+    --mint:       #C4F2DA;
+    --ink:        #201F1E;
+    --muted:      rgba(32,31,30,0.6);
+    --border:     #d8d8d8;
+    --teal-wash:  rgba(43,201,175,0.08);
+
+    --gap-xs: 8px;
+    --gap-sm: 16px;
+    --gap-md: 24px;
+    --gap-lg: 32px;
+    --gap-xl: 48px;
+
+    --t-hero: 2.6s;
+    --t-card: 1.4s;
+    --t-image: 1.9s;
+    --t-btn: 0.7s;
+    --t-btn-hover: 0.25s;
+    --t-large: 2.6s;
+    --t-hover: 0.6s;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* motion layer (Voyagaer config of Noah Motion) */
+    --vm-mark: var(--dark);     /* corner marks on light sections */
+    --vm-accent: var(--teal);   /* fills, progress bar, hover rules */
+  }
+
+  @media (min-width: 768px)  { :root { --pad-x: 24px; } }
+  @media (min-width: 960px)  { :root { --pad-x: 32px; } }
+  @media (min-width: 1248px) { :root { --pad-x: 80px; } }
+
+  * , *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; }
+
+  .voyagaer-page {
+    font-family: 'Aptos', sans-serif;
+    color: var(--ink);
+    background: #ffffff;
+  }
+
+  .v-container {
+    width: 100%;
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding-left: var(--pad-x);
+    padding-right: var(--pad-x);
+    transition: padding 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .v-container--media {
+    width: 100%;
+    max-width: var(--media-max);
+    margin: 0 auto;
+    padding-left: var(--pad-x);
+    padding-right: var(--pad-x);
+    transition: padding 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .v-heading {
+    font-family: 'Artifakt', sans-serif !important;
+    font-size: var(--h2-size);
+    line-height: var(--h2-line);
+    letter-spacing: var(--h2-tracking);
+    font-weight: 400 !important;
+  }
+  .v-subheading {
+    font-family: 'Artifakt', sans-serif !important;
+    font-weight: 400 !important;
+  }
+  .v-body {
+    font-size: var(--body-size);
+    line-height: var(--body-line);
+    letter-spacing: var(--body-tracking);
+  }
+  .v-caption {
+    font-size: var(--caption-size);
+    line-height: var(--caption-line);
+    letter-spacing: var(--caption-tracking);
+  }
+
+  .v-btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 24px;
+    font-family: 'Aptos', sans-serif !important;
+    font-size: var(--body-size);
+    letter-spacing: var(--body-tracking);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    line-height: 1;
+    border-radius: 2px;
+    transition: background var(--t-btn-hover) var(--ease-out), color 0.5s var(--ease-out), border-color var(--t-btn-hover) var(--ease-out), transform var(--t-btn-hover) var(--ease-out);
+  }
+  .v-btn--light {
+    border: 1px solid rgba(255,255,255,0.85);
+    color: #ffffff;
+    background: transparent;
+  }
+  .v-btn--light:hover { background: var(--teal); color: #ffffff; border-color: var(--teal); transform: translateY(-1px); }
+  .v-btn--dark {
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    background: transparent;
+  }
+  .v-btn--dark:hover { background: var(--ink); color: var(--teal); transform: translateY(-1px); }
+
+  /* ── Fill-wipe (JS adds .vm-fill + .vm-fill-ready; without JS the
+        plain :hover background above still applies) ── */
+  .vm-fill { position: absolute; inset: -1px; z-index: -1; transform: translateY(101%); pointer-events: none; }
+  .v-btn--light .vm-fill { background: var(--vm-accent); }
+  .v-btn--dark  .vm-fill { background: var(--ink); }
+  .v-btn.vm-fill-ready:hover { background: transparent; }
+  /* label sits in its own layer above the fill; colours are !important
+     so Elementor/theme link-hover rules can't paint it the fill colour */
+  .vm-fill-label { position: relative; z-index: 1; transition: color 0.5s var(--ease-out); }
+  .voyagaer-page .v-btn--light.vm-fill-ready .vm-fill-label { color: #ffffff !important; }
+  .voyagaer-page .v-btn--dark.vm-fill-ready .vm-fill-label  { color: var(--ink) !important; }
+  .voyagaer-page .v-btn--dark.vm-fill-ready.is-filled .vm-fill-label { color: #ffffff !important; }
+  .v-btn--light.vm-fill-ready.is-filled { border-color: var(--vm-accent); }
+
+  /* ============================================
+     PS-LINK — arrow-swap hover link (GSAP-animated)
+  ============================================ */
+  .ps-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Aptos', sans-serif !important;
+    font-size: var(--body-size);
+    letter-spacing: var(--body-tracking);
+    font-weight: 400;
+    color: var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .ps-link:hover { color: var(--teal); }
+  .ps-arrow-wrap {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .ps-arrow {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform, opacity;
+  }
+  .arrow-out {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .arrow-in {
+    opacity: 0;
+    transform: translateX(-13px);
+  }
+  .ps-arrow svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+  }
+
+
+  /* ============================================
+     MOTION PRIMITIVES (shared)
+  ============================================ */
+  .vm-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+  .vm-inner { display: inline-block; will-change: transform; }
+  /* SplitText masks (class = split class + "-mask"); the bottom padding
+     keeps descenders (y, g, p) from being clipped by the mask */
+  .vm-char-mask, .vm-word-mask, .vm-line-mask { padding-bottom: 0.12em; margin-bottom: -0.12em; }
+
+  /* Hide animated content only once JS + motion are confirmed
+     (html.vm-js is set by the inline boot script below). */
+  .vm-js .ps-hero__eyebrow,
+  .vm-js .ps-hero__tagline,
+  .vm-js .ps-hero__btns .v-btn,
+  .vm-js [data-vm-reveal="fade"] { visibility: hidden; }
+
+  /* Corner marks — the homepage's one signature device */
+  .vm-marks {
+    --m: 14px;
+    --c: var(--vm-mark);
+    position: absolute;
+    inset: 12px;
+    z-index: 3;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--c), var(--c)) 0 0 / var(--m) 1px, linear-gradient(var(--c), var(--c)) 0 0 / 1px var(--m),
+      linear-gradient(var(--c), var(--c)) 100% 0 / var(--m) 1px, linear-gradient(var(--c), var(--c)) 100% 0 / 1px var(--m),
+      linear-gradient(var(--c), var(--c)) 0 100% / var(--m) 1px, linear-gradient(var(--c), var(--c)) 0 100% / 1px var(--m),
+      linear-gradient(var(--c), var(--c)) 100% 100% / var(--m) 1px, linear-gradient(var(--c), var(--c)) 100% 100% / 1px var(--m);
+    background-repeat: no-repeat;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 0.6s var(--ease-out), transform 0.9s var(--ease-out);
+  }
+
+  /* Scroll progress */
+  .vm-progress { position: fixed; top: 0; left: 0; right: 0; z-index: 9997; height: 1px; pointer-events: none; }
+  .vm-progress span { display: block; height: 100%; background: var(--vm-accent); transform: scaleX(0); transform-origin: left; }
+
+
+  /* ============================================
+     2. PRODUCT RANGE CAROUSEL
+     — replaces the static 4-col grid. Shows 4
+       products at a time on desktop, 2 on tablet,
+       1 on mobile, sliding via a translateX track.
+     — every cell now has EQUAL padding (no more
+       first-child/last-child zeroing), because
+       alignment to the page edge is handled by the
+       .v-container wrapping the whole carousel, not
+       by individual cells (cells scroll in and out,
+       so a "first cell gets zero padding" rule would
+       only be correct on page load, not after
+       navigating).
+     — image wrap has NO padding/margin at all and
+       is left-aligned, so every product photo's left
+       edge lines up exactly with its product name
+       and links above it, regardless of the image's
+       own intrinsic width.
+     — hairlines are pseudo-elements (not borders)
+       so they can draw in on first view.
+  ============================================ */
+  #cr-range { width: 100%; background: #ffffff; padding: 0 0 var(--section-space); }
+
+  #cr-range .cr-media-box {
+    position: relative;
+    width: 100%;
+    max-width: var(--media-max);
+    margin: 0 auto;
+  }
+  #cr-range .cr-media-box::before,
+  #cr-range .cr-media-box::after {
+    content: '';
+    position: absolute; left: 0; right: 0; height: 1px;
+    background: var(--border);
+    transform-origin: left center;
+    transition: transform 1.4s var(--ease-out);
+  }
+  #cr-range .cr-media-box::before { top: 0; }
+  #cr-range .cr-media-box::after  { bottom: 0; transition-delay: 0.15s; }
+
+  .cr-carousel {
+    width: 100%;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+  .cr-carousel.is-dragging { user-select: none; -webkit-user-select: none; }
+  .cr-carousel img { -webkit-user-drag: none; user-select: none; }
+  .cr-track {
+    display: flex;
+    will-change: transform;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  #cr-range .cr-cell {
+    position: relative;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    flex-shrink: 0;
+    padding: var(--gap-lg) var(--gap-md) 0;
+    overflow: hidden;
+    min-height: 520px;
+    background: #ffffff;
+  }
+  #cr-range .cr-cell::after {
+    content: '';
+    position: absolute; top: 0; bottom: 0; right: 0; width: 1px;
+    background: var(--border);
+    transform-origin: center top;
+    transition: transform 1.2s var(--ease-out) calc(var(--i, 0) * 0.1s + 0.2s);
+  }
+  #cr-range .cr-cell:last-child::after { display: none; }
+
+  /* first-view draw state (only when motion is on) */
+  .vm-js #cr-range .cr-media-box::before,
+  .vm-js #cr-range .cr-media-box::after { transform: scaleX(0); }
+  .vm-js #cr-range .cr-cell::after { transform: scaleY(0); }
+  .vm-js #cr-range.is-drawn .cr-media-box::before,
+  .vm-js #cr-range.is-drawn .cr-media-box::after { transform: scaleX(1); }
+  .vm-js #cr-range.is-drawn .cr-cell::after { transform: scaleY(1); }
+
+  /* grey at rest → colour on hover (desktop) / when centred (touch) */
+  .vm-js #cr-range .cr-img-wrap img { filter: grayscale(0.9); transition: filter 1s var(--ease-out); }
+  #cr-range .cr-cell.is-focus .cr-img-wrap img { filter: none; }
+  #cr-range .cr-cell.is-focus .vm-marks { opacity: 1; transform: scale(1); }
+  @media (hover: hover) and (pointer: fine) {
+    #cr-range .cr-cell:hover .cr-img-wrap img { filter: none; }
+    #cr-range .cr-cell:hover .vm-marks { opacity: 1; transform: scale(1); }
+  }
+
+  #cr-range .cr-text {
+    flex-shrink: 0; margin-bottom: var(--gap-sm);
+  }
+
+  #cr-range .cr-model {
+    font-family: 'Artifakt', sans-serif !important;
+    font-size: var(--h-major-size);
+    line-height: var(--h-major-line);
+    letter-spacing: var(--h-major-tracking);
+    font-weight: 400 !important;
+    color: var(--dark);
+    margin: 0 0 4px;
+    min-height: calc(var(--h-major-line) * 2);
+  }
+  #cr-range .cr-tagline {
+    font-family: 'Aptos', sans-serif !important;
+    font-size: var(--body-size);
+    line-height: var(--body-line);
+    letter-spacing: var(--body-tracking);
+    font-weight: 400;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  #cr-range .cr-links { display: flex; flex-wrap: wrap; gap: var(--gap-sm); align-items: center; }
+
+  /* Image wrap — zero padding/margin, flush left, no bleed */
+  #cr-range .cr-img-wrap {
+    flex: 1; min-height: 300px; margin: 0; padding: 0;
+    display: flex; align-items: flex-end; justify-content: flex-start; overflow: hidden;
+  }
+  #cr-range .cr-img-wrap img {
+    width: 100%; height: 100%; object-fit: contain; object-position: left bottom; display: block;
+  }
+
+  /* ── Carousel controls ── */
+  .cr-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap-md);
+    margin-top: var(--gap-lg);
+  }
+  .cr-nav {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--ink);
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+    flex-shrink: 0;
+  }
+  .cr-nav:hover { border-color: var(--teal); color: var(--teal); }
+  .cr-nav:disabled { opacity: 0.3; cursor: default; }
+  .cr-nav:disabled:hover { border-color: var(--border); color: var(--ink); }
+  .cr-dots { display: flex; align-items: center; gap: 8px; }
+  .cr-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--border);
+    border: none; cursor: pointer; padding: 0;
+    transition: background 0.3s;
+  }
+  .cr-dot.is-active { background: var(--dark); }
+
+  @media (max-width: 1200px) and (min-width: 768px) {
+    #cr-range .cr-cell { min-height: 460px; }
+  }
+
+  @media (max-width: 767px) {
+    #cr-range { padding: 0 0 calc(var(--section-space) * 0.6); }
+    #cr-range .cr-cell { min-height: 420px; padding: var(--gap-lg) var(--gap-md) 0; }
+    .cr-controls { margin-top: var(--gap-md); }
+  }
+
+
+  /* ============================================
+     3. CTA LARGE (big link list)
+  ============================================ */
+  .ps-cta-large { width: 100%; background: #ffffff; padding: calc(var(--section-space) * 0.6) 0; }
+  .ps-cta-large__list { list-style: none; margin: 0; padding: 0; }
+  .ps-cta-large__item {
+    border: none;
+  }
+  .ps-cta-large__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+    text-decoration: none;
+    color: var(--ink);
+    line-height: 1;
+    transition: color 0.2s;
+  }
+  .ps-cta-large__link:hover { color: var(--teal); }
+
+  /* label wrapper carries the hover underline (outside the reveal mask) */
+  .ps-cta-large__text { position: relative; display: inline-block; }
+  .ps-cta-large__text::after {
+    content: '';
+    position: absolute; left: 0; right: 0; bottom: 0.02em;
+    height: 2px;
+    background: var(--vm-accent);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.6s var(--ease-out);
+  }
+  .ps-cta-large__link:hover .ps-cta-large__text::after { transform: scaleX(1); transform-origin: left center; }
+
+  .ps-cta-large__label {
+    font-family: 'Artifakt', sans-serif !important;
+    font-size: clamp(44px, 8.5vw, 100px);
+    font-weight: 700 !important;
+    letter-spacing: -0.02em;
+    display: inline-block;
+  }
+
+  .ps-cta-large__magnet { display: inline-block; flex-shrink: 0; will-change: transform; }
+  .ps-cta-large__arrow {
+    font-family: 'Aptos', sans-serif !important;
+    font-size: clamp(34px, 4.4vw, 64px);
+    font-weight: 100;
+    color: var(--ink);
+    flex-shrink: 0;
+    margin-left: -4px;
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s;
+  }
+  .ps-cta-large__link:hover .ps-cta-large__arrow { transform: rotate(45deg); color: var(--teal); }
+
+  @media (max-width: 600px) { .ps-cta-large { padding: var(--gap-xl) 0; } }
+
+
+  /* ============================================
+     4. SUSTAINABILITY
+  ============================================ */
+  .ps-sustain {
+    width: 100%;
+    background: #ffffff;
+    padding: 0;
+  }
+  .ps-sustain__box {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: var(--media-max);
+    margin: 0 auto;
+    background: #d8d8d8;
+    height: 85vh;
+    min-height: auto;
+    max-height: 720px;
+  }
+  @media (min-width: 768px)  { .ps-sustain__box { max-height: 820px; } }
+  @media (min-width: 960px)  { .ps-sustain__box { min-height: 520px; max-height: 600px; } }
+  @media (min-width: 1248px) { .ps-sustain__box { min-height: 560px; max-height: 910px; } }
+  .vm-js .ps-sustain__box { clip-path: inset(100% 0% 0% 0%); }
+
+  .ps-sustain__bg { position: absolute; inset: -6% 0; width: 100%; height: 112%; z-index: 0; will-change: transform; }
+  .ps-sustain__bg img { width: 100%; height: 100%; object-fit: cover; object-position: right center; display: block; transform-origin: center center; }
+
+  .ps-sustain__box .v-container {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  .ps-sustain__content {
+    max-width: 560px;
+  }
+  /* eyebrow — 24px (same as the eyebrows on Industries / Solutions /
+     About), tracked, teal; lowercase, authored in the HTML */
+  .ps-sustain__eyebrow {
+    display: inline-block;
+    font-family: 'Aptos', sans-serif !important;
+    font-size: var(--gap-md);
+    line-height: 1.4;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--teal);
+    margin: 0 0 12px;
+  }
+  .ps-sustain__title {
+    font-family: 'Artifakt', sans-serif !important;
+    font-weight: 400 !important;
+    font-size: var(--h2-size);
+    line-height: var(--h2-line);
+    letter-spacing: var(--h2-tracking);
+    color: var(--dark);
+    /* optical alignment: Artifakt's left side-bearing grows with the
+       fluid size, so the pull is in em (≈ -6px at 60px, -3px at 32px)
+       to keep the heading's ink flush with the label, body and button */
+    margin: 0 0 16px -0.1em;
+  }
+  .ps-sustain__body {
+    font-family: 'Aptos', sans-serif !important;
+    font-size: var(--body-size);
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    font-weight: 400;
+    color: var(--ink);
+    margin: 0 0 24px;
+    max-width: 480px;
+  }
+
+  @media (max-width: 640px) {
+    .ps-sustain__box {
+      height: auto;
+      min-height: 0;
+      max-height: none;
+      display: flex;
+      flex-direction: column;
+    }
+    .ps-sustain__bg { position: relative; height: 300px; inset: 0; flex-shrink: 0; }
+    .ps-sustain__box .v-container {
+      height: auto;
+      display: block;
+      padding-top: var(--gap-xl);
+      padding-bottom: var(--gap-xl);
+    }
+    .ps-sustain__content { max-width: 100%; }
+  }
+
+
+  /* ============================================
+     5. CTA ROW (handoff links)
+  ============================================ */
+  .ps-cta-row { width: 100%; background: #ffffff; padding-bottom: var(--section-space); }
+  .ps-cta-row__grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 var(--gap-md); }
+  .ps-cta-row__item { position: relative; padding: var(--gap-sm) 0; }
+  .ps-cta-row__item::after {
+    content: '';
+    position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+    background: var(--border);
+    transform-origin: left center;
+    transition: transform 1.2s var(--ease-out) calc(var(--i, 0) * 0.12s), background-color 0.3s;
+  }
+  .ps-cta-row__item:hover::after { background: var(--vm-accent); }
+  .vm-js .ps-cta-row__item::after { transform: scaleX(0); }
+  .vm-js .ps-cta-row__item.is-drawn::after { transform: scaleX(1); }
+
+  .ps-cta-row__link {
+    display: flex; align-items: center; justify-content: space-between;
+    text-decoration: none; color: var(--dark);
+    transition: color 0.2s;
+  }
+  .ps-cta-row__link:hover { color: var(--teal); }
+  .ps-cta-row__label {
+    font-family: 'Artifakt', sans-serif !important;
+    font-size: var(--h-major-size);
+    line-height: var(--h-major-line);
+    letter-spacing: var(--h-major-tracking);
+    font-weight: 700 !important;
+    display: inline-block;
+  }
+  .ps-cta-row__arrow {
+    font-size: 34px; display: inline-block; flex-shrink: 0; margin-left: 12px !important;
+    padding: 4px;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s;
+  }
+  .ps-cta-row__link:hover .ps-cta-row__arrow { transform: rotate(45deg); color: var(--teal); }
+
+  @media (max-width: 600px) {
+    .ps-cta-row__grid { grid-template-columns: 1fr; gap: 0; }
+  }
+
+
+  /* ============================================
+     1. HERO
+  ============================================ */
+  .ps-hero {
+    width: 100%;
+    background: #ffffff;
+    padding: 0;
+  }
+  .ps-hero__box {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: var(--media-max);
+    margin: 0 auto;
+    background: #201F1E;
+    height: 85vh;
+    min-height: auto;
+    max-height: 720px;
+  }
+  @media (min-width: 768px)  { .ps-hero__box { max-height: 820px; } }
+  @media (min-width: 960px)  { .ps-hero__box { min-height: 520px; max-height: 600px; } }
+  @media (min-width: 1248px) { .ps-hero__box { min-height: 560px; max-height: 910px; } }
+
+  .ps-hero__video { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; overflow: hidden; }
+  .ps-hero__video video,
+  .ps-hero__video img { width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block; transform-origin: center center; }
+  .ps-hero__overlay {
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.10) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.22) 100%);
+  }
+  .ps-hero__content {
+    position: absolute;
+    bottom: clamp(48px, 7vh, 96px);
+    left: 0;
+    right: 0;
+    z-index: 2;
+    color: #ffffff;
+  }
+  .ps-hero__eyebrow {
+    font-family: 'Artifakt', sans-serif !important;
+    font-weight: 400 !important;
+    font-size: clamp(36px, 6vw, 68px);
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+    margin: 0 -3px var(--gap-xs);
+  }
+  .ps-hero__tagline {
+    font-family: 'Aptos', sans-serif !important;
+    font-weight: 300;
+    font-size: clamp(17px, 1.5vw, 22px);
+    line-height: 1.45;
+    color: rgba(255,255,255,0.9);
+    margin: 0 0 var(--gap-lg);
+    max-width: 680px;
+  }
+  .ps-hero__btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .ps-hero__pause {
+    position: absolute; bottom: 24px; right: 24px; z-index: 2;
+    background: none; border: 1.5px solid rgba(255,255,255,0.5); border-radius: 50%;
+    width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; gap: 3px; transition: border-color 0.2s;
+  }
+  .ps-hero__pause:hover { border-color: rgba(255,255,255,0.9); }
+  .ps-hero__pause span { display: block; width: 2.5px; height: 10px; background: #ffffff; border-radius: 1px; }
+  .ps-hero__pause .play-icon {
+    display: none; width: 0; height: 0; border-style: solid;
+    border-width: 6px 0 6px 10px; border-color: transparent transparent transparent #ffffff; margin-left: 2px;
+  }
+
+  @media (max-width: 600px) {
+    .ps-hero__box { height: auto; min-height: 0; max-height: none; }
+    .ps-hero__box { height: 78vh; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cr-track, .vm-marks, .v-btn,
+    #cr-range .cr-cell::after, #cr-range .cr-media-box::before, #cr-range .cr-media-box::after,
+    .ps-cta-row__item::after, .ps-cta-large__text::after {
+      transition: none !important;
+    }
+  }
+
+  /* Elementor editor: everything visible, nothing moves */
+  .elementor-editor-active .ps-hero__eyebrow,
+  .elementor-editor-active .ps-hero__tagline,
+  .elementor-editor-active .ps-hero__btns .v-btn,
+  .elementor-editor-active [data-vm-reveal] { visibility: visible !important; }
+  .elementor-editor-active .ps-sustain__box { clip-path: none !important; }
+
+</style>
+</head>
+<body>
+<!-- Motion boot: marks the page as motion-ready before first paint,
+     so animated elements start hidden instead of flashing. Skipped
+     for reduced motion and inside the Elementor editor. -->
+<script>
+  (function () {
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var editor = document.body && document.body.classList.contains('elementor-editor-active');
+    if (!reduced && !editor) document.documentElement.classList.add('vm-js');
+    // failsafe: never leave content hidden if the motion layer doesn't start
+    setTimeout(function () {
+      if (!window.__vmStarted) document.documentElement.classList.remove('vm-js');
+    }, 4000);
+  })();
+</script>
+<div class="voyagaer-page">
+
+  <!-- 1. HERO -->
+  <section class="ps-hero" id="voyagaer-hero">
+    <div class="ps-hero__box">
+      <div class="ps-hero__video">
+        <video id="heroVideo" autoplay muted loop playsinline
+          poster="/previews/voyagaer/assets/variant--front-view-render.webp"
+          src="/previews/voyagaer/assets/kling-20260525-video-create-a-c-3037-0.mp4"></video>
+      </div>
+      <div class="ps-hero__overlay"></div>
+      <div class="ps-hero__content">
+        <div class="v-container">
+          <h1 class="ps-hero__eyebrow">voyagaer</h1>
+          <p class="ps-hero__tagline">Engineering systems for environments where reliability matters most</p>
+          <div class="ps-hero__btns">
+            <a class="v-btn v-btn--light" href="https://voyagaer.com/industries/">Industries we serve &nbsp;→</a>
+            <a class="v-btn v-btn--light" href="https://voyagaer.com/contact/">Tell us your needs &nbsp;→</a>
+          </div>
+        </div>
+      </div>
+      <button class="ps-hero__pause" id="heroPause" aria-label="Pause video">
+        <span></span><span></span>
+        <span class="play-icon"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 2. PRODUCT RANGE CAROUSEL -->
+  <section id="cr-range">
+    <div class="cr-media-box">
+      <div class="v-container">
+
+        <div class="cr-carousel">
+          <div class="cr-track" id="crTrack">
+
+            <!-- Product 1 -->
+            <div class="cr-cell">
+              <div class="cr-text">
+                <h3 class="cr-model">sewage treatment plant</h3>
+                <div class="cr-links">
+                  <a class="ps-link" href="https://voyagaer.com/product-sewage-treatment-plants">
+                    <span class="ps-label">Discover the product</span>
+                    <span class="ps-arrow-wrap">
+                      <span class="ps-arrow arrow-out"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span class="ps-arrow arrow-in"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </span>
+                  </a>
+                  <a class="ps-link" href="https://voyagaer.com/contact/">
+                    <span class="ps-label">Enquire</span>
+                    <span class="ps-arrow-wrap">
+                      <span class="ps-arrow arrow-out"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span class="ps-arrow arrow-in"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+              <div class="cr-img-wrap">
+                <!-- TODO: stand-in image — replace with the sewage treatment plant render -->
+                <img src="/previews/voyagaer/assets/hydrophore-2.webp" alt="Voyagaer sewage treatment plant">
+              </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="cr-cell">
+              <div class="cr-text">
+                <h3 class="cr-model">oily water separator</h3>
+                <div class="cr-links">
+                  <a class="ps-link" href="https://voyagaer.com/product-oily-water-separator">
+                    <span class="ps-label">Discover the product</span>
+                    <span class="ps-arrow-wrap">
+                      <span class="ps-arrow arrow-out"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span class="ps-arrow arrow-in"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </span>
+                  </a>
+                  <a class="ps-link" href="https://voyagaer.com/contact/">
+                    <span class="ps-label">Enquire</span>
+                    <span class="ps-arrow-wrap">
+                      <span class="ps-arrow arrow-out"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span class="ps-arrow arrow-in"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+              <div class="cr-img-wrap">
+                <!-- TODO: stand-in image — replace with the oily water separator render -->
+                <img src="/previews/voyagaer/assets/evaporator.webp" alt="Voyagaer oily water separator">
+              </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="cr-cell">
+              <div class="cr-text">
+                <h3 class="cr-model">reverse osmosis freshwater maker</h3>
+                <div class="cr-links">
+                  <a class="ps-link" href="https://voyagaer.com/product-reverse-osmosis-freshwater-maker">
+                    <span class="ps-label">Discover the product</span>
+                    <span class="ps-arrow-wrap">
+                      <span class="ps-arrow arrow-out"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span class="ps-arrow arrow-in"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </span>
+                  </a>
+                  <a class="ps-link" href="https://voyagaer.com/contact/">
+                    <span class="ps-label">Enquire</span>
+                    <span class="ps-arrow-wrap">
+                      <span class="ps-arrow arrow-out"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span class="ps-arrow arrow-in"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+              <div class="cr-img-wrap">
+                <img src="/previews/voyagaer/assets/ro.webp" alt="Voyagaer reverse osmosis freshwater maker">
+              </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="cr-cell">
+              <div class="cr-text">
+                <h3 class="cr-model">hydrophore system</h3>
+                <div class="cr-links">
+                  <a class="ps-link" href="https://voyagaer.com/product-hydrophore-system">
+                    <span class="ps-label">Discover the product</span>
+                    <span class="ps-arrow-wrap">
+                      <span class="ps-arrow arrow-out"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span class="ps-arrow arrow-in"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </span>
+                  </a>
+                  <a class="ps-link" href="https://voyagaer.com/contact/">
+                    <span class="ps-label">Enquire</span>
+                    <span class="ps-arrow-wrap">
+                      <span class="ps-arrow arrow-out"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span class="ps-arrow arrow-in"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+              <div class="cr-img-wrap">
+                <img src="/previews/voyagaer/assets/hydrophore.webp" alt="Voyagaer hydrophore system">
+              </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="cr-cell">
+              <div class="cr-text">
+                <h3 class="cr-model">calorifier</h3>
+                <div class="cr-links">
+                  <a class="ps-link" href="https://voyagaer.com/product-calorifier">
+                    <span class="ps-label">Discover the product</span>
+                    <span class="ps-arrow-wrap">
+                      <span class="ps-arrow arrow-out"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span class="ps-arrow arrow-in"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </span>
+                  </a>
+                  <a class="ps-link" href="https://voyagaer.com/contact/">
+                    <span class="ps-label">Enquire</span>
+                    <span class="ps-arrow-wrap">
+                      <span class="ps-arrow arrow-out"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span class="ps-arrow arrow-in"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+              <div class="cr-img-wrap">
+                <!-- TODO: stand-in image — replace with the calorifier render -->
+                <img src="/previews/voyagaer/assets/evaporator.webp" alt="Voyagaer calorifier">
+              </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="cr-cell">
+              <div class="cr-text">
+                <h3 class="cr-model">ultra violet steriliser</h3>
+                <div class="cr-links">
+                  <a class="ps-link" href="https://voyagaer.com/product-catalog/">
+                    <span class="ps-label">Discover the product</span>
+                    <span class="ps-arrow-wrap">
+                      <span class="ps-arrow arrow-out"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span class="ps-arrow arrow-in"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </span>
+                  </a>
+                  <a class="ps-link" href="https://voyagaer.com/contact/">
+                    <span class="ps-label">Enquire</span>
+                    <span class="ps-arrow-wrap">
+                      <span class="ps-arrow arrow-out"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span class="ps-arrow arrow-in"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+              <div class="cr-img-wrap">
+                <!-- TODO: stand-in image — replace with the ultra violet steriliser render -->
+                <img src="/previews/voyagaer/assets/hydrophore.webp" alt="Voyagaer ultra violet steriliser">
+              </div>
+            </div>
+          <!-- Product 7 -->
+            <div class="cr-cell">
+              <div class="cr-text">
+                <h3 class="cr-model">freshwater distiller</h3>
+                <div class="cr-links">
+                  <a class="ps-link" href="https://voyagaer.com/product-freshwater-distiller">
+                    <span class="ps-label">Discover the product</span>
+                    <span class="ps-arrow-wrap">
+                      <span class="ps-arrow arrow-out"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span class="ps-arrow arrow-in"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </span>
+                  </a>
+                  <a class="ps-link" href="https://voyagaer.com/contact/">
+                    <span class="ps-label">Enquire</span>
+                    <span class="ps-arrow-wrap">
+                      <span class="ps-arrow arrow-out"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span class="ps-arrow arrow-in"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+              <div class="cr-img-wrap">
+                <img src="/previews/voyagaer/assets/evaporator.webp" alt="Voyagaer freshwater distiller">
+              </div>
+            </div>
+          <!-- Product 8 -->
+            <div class="cr-cell">
+              <div class="cr-text">
+                <h3 class="cr-model">fuel oil booster unit</h3>
+                <div class="cr-links">
+                  <a class="ps-link" href="https://voyagaer.com/product-fuel-oil-booster-unit">
+                    <span class="ps-label">Discover the product</span>
+                    <span class="ps-arrow-wrap">
+                      <span class="ps-arrow arrow-out"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span class="ps-arrow arrow-in"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </span>
+                  </a>
+                  <a class="ps-link" href="https://voyagaer.com/contact/">
+                    <span class="ps-label">Enquire</span>
+                    <span class="ps-arrow-wrap">
+                      <span class="ps-arrow arrow-out"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span class="ps-arrow arrow-in"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+              <div class="cr-img-wrap">
+                <!-- TODO: stand-in image — replace with the fuel oil booster unit render -->
+                <img src="/previews/voyagaer/assets/hydrophore.webp" alt="Voyagaer fuel oil booster unit">
+              </div>
+            </div>
+          <!-- Product 9 -->
+            <div class="cr-cell">
+              <div class="cr-text">
+                <h3 class="cr-model">bilge alarm monitoring system</h3>
+                <div class="cr-links">
+                  <a class="ps-link" href="https://voyagaer.com/product-catalog/">
+                    <span class="ps-label">Discover the product</span>
+                    <span class="ps-arrow-wrap">
+                      <span class="ps-arrow arrow-out"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span class="ps-arrow arrow-in"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </span>
+                  </a>
+                  <a class="ps-link" href="https://voyagaer.com/contact/">
+                    <span class="ps-label">Enquire</span>
+                    <span class="ps-arrow-wrap">
+                      <span class="ps-arrow arrow-out"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span class="ps-arrow arrow-in"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 5.5L13 9L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+              <div class="cr-img-wrap">
+                <!-- TODO: stand-in image — replace with the bilge alarm monitoring system render -->
+                <img src="/previews/voyagaer/assets/hydrophore.webp" alt="Voyagaer bilge alarm monitoring system">
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="cr-controls">
+          <button class="cr-nav cr-nav--prev" id="crPrev" aria-label="Previous products">‹</button>
+          <div class="cr-dots" id="crDots"></div>
+          <button class="cr-nav cr-nav--next" id="crNext" aria-label="Next products">›</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CTA LARGE -->
+  <section class="ps-cta-large" id="cta-large">
+    <div class="v-container">
+      <ul class="ps-cta-large__list">
+        <li class="ps-cta-large__item">
+          <a class="ps-cta-large__link" href="https://voyagaer.com/lifecycle-services/"><span class="ps-cta-large__label">lifecycle services</span><span class="ps-cta-large__arrow">›</span></a>
+        </li>
+        <li class="ps-cta-large__item">
+          <a class="ps-cta-large__link" href="https://voyagaer.com/product-catalog/"><span class="ps-cta-large__label">product catalog</span><span class="ps-cta-large__arrow">›</span></a>
+        </li>
+        <li class="ps-cta-large__item">
+          <a class="ps-cta-large__link" href="https://voyagaer.com/about/"><span class="ps-cta-large__label">our values</span><span class="ps-cta-large__arrow">›</span></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. SUSTAINABILITY -->
+  <section class="ps-sustain" id="sustainability">
+    <div class="ps-sustain__box">
+      <div class="ps-sustain__bg">
+        <img src="/previews/voyagaer/assets/02-scaled-1.webp"
+          alt="Engineering illustration of marine systems, efficiency and environmental technology">
+      </div>
+      <div class="v-container">
+        <div class="ps-sustain__content">
+          <span class="ps-sustain__eyebrow" data-vm-reveal="fade">sustainability</span>
+          <h2 class="ps-sustain__title" data-vm-reveal="lines" data-vm-delay="0.1">building long-term partnerships, responsibly.</h2>
+          <p class="ps-sustain__body" data-vm-reveal="fade" data-vm-delay="0.3">Sustainability is central to our purpose. We design systems that reduce environmental impact and support our customers with sustainable business practices — creating lasting value across every region we serve.</p>
+          <a class="v-btn v-btn--dark" href="https://voyagaer.com/sustainability/" data-vm-reveal="fade" data-vm-delay="0.45">Our sustainability strategy &nbsp;→</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CTA ROW -->
+  <section class="ps-cta-row" id="cta-row">
+    <div class="v-container">
+      <div class="ps-cta-row__grid">
+        <div class="ps-cta-row__item">
+          <a class="ps-cta-row__link" href="https://voyagaer.com/newsfeed"><span class="ps-cta-row__label">current &amp; latest news</span><span class="ps-cta-row__arrow">→</span></a>
+        </div>
+        <div class="ps-cta-row__item">
+          <a class="ps-cta-row__link" href="https://voyagaer.com/design/"><span class="ps-cta-row__label">design challenge</span><span class="ps-cta-row__arrow">→</span></a>
+        </div>
+        <div class="ps-cta-row__item">
+          <a class="ps-cta-row__link" href="https://voyagaer.com/contact/"><span class="ps-cta-row__label">consult with us</span><span class="ps-cta-row__arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  (function () {
+    var btn = document.getElementById('heroPause');
+    var video = document.getElementById('heroVideo');
+    if (!btn || !video) return;
+    var bars = btn.querySelectorAll('span:not(.play-icon)');
+    var play = btn.querySelector('.play-icon');
+    btn.addEventListener('click', function () {
+      if (video.paused) {
+        video.play();
+        bars.forEach(function(b){ b.style.display = 'block'; });
+        play.style.display = 'none';
+      } else {
+        video.pause();
+        bars.forEach(function(b){ b.style.display = 'none'; });
+        play.style.display = 'block';
+      }
+    });
+  })();
+</script>
+
+<!-- ============================================
+     PRODUCT RANGE CAROUSEL LOGIC
+     Shows 4 cells at a time on desktop, 2 on
+     tablet, 1 on mobile. Slides by full "page"
+     widths, but the final page snaps so the last
+     product is flush with the right edge instead
+     of leaving empty space after it.
+     + drag / swipe (touch, mouse) and horizontal
+       trackpad scroll, snapping to the same pages.
+     + fires "cr:change" on the track so the
+       motion layer knows which cells are visible.
+============================================ -->
+<script>
+(function () {
+  var track = document.getElementById('crTrack');
+  var dotsWrap = document.getElementById('crDots');
+  var prevBtn = document.getElementById('crPrev');
+  var nextBtn = document.getElementById('crNext');
+  if (!track || !dotsWrap || !prevBtn || !nextBtn) return;
+  var carousel = track.parentElement;
+
+  var cells = Array.prototype.slice.call(track.children);
+  var total = cells.length;
+  var perView = 4;
+  var starts = [0];
+  var pageIndex = 0;
+
+  function getPerView() {
+    var w = window.innerWidth;
+    if (w >= 1200) return 4;
+    if (w >= 768) return 2;
+    return 1;
+  }
+
+  function computeStarts() {
+    var list = [];
+    var i = 0;
+    var maxStart = Math.max(0, total - perView);
+    while (i < total) {
+      list.push(Math.min(i, maxStart));
+      i += perView;
+    }
+    // remove consecutive duplicate start indices (happens when the
+    // last chunk gets clamped to the same start as the one before it)
+    var deduped = [];
+    list.forEach(function (v) {
+      if (deduped.length === 0 || deduped[deduped.length - 1] !== v) deduped.push(v);
+    });
+    return deduped;
+  }
+
+  function buildDots() {
+    dotsWrap.innerHTML = '';
+    starts.forEach(function (_, i) {
+      var dot = document.createElement('button');
+      dot.className = 'cr-dot' + (i === pageIndex ? ' is-active' : '');
+      dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+      dot.addEventListener('click', function () { goTo(i); });
+      dotsWrap.appendChild(dot);
+    });
+  }
+
+  function updateNavState() {
+    prevBtn.disabled = pageIndex === 0;
+    nextBtn.disabled = pageIndex === starts.length - 1;
+  }
+
+  function shiftPercent() { return starts[pageIndex] * (100 / perView); }
+
+  function render() {
+    cells.forEach(function (cell, i) {
+      cell.style.flex = '0 0 ' + (100 / perView) + '%';
+      cell.style.maxWidth = (100 / perView) + '%';
+      cell.style.setProperty('--i', Math.min(i, perView));
+    });
+    track.style.transform = 'translateX(-' + shiftPercent() + '%)';
+    Array.prototype.forEach.call(dotsWrap.children, function (dot, i) {
+      dot.classList.toggle('is-active', i === pageIndex);
+    });
+    updateNavState();
+    track.dispatchEvent(new CustomEvent('cr:change', { detail: { start: starts[pageIndex], perView: perView } }));
+  }
+
+  function goTo(i) {
+    pageIndex = Math.max(0, Math.min(starts.length - 1, i));
+    render();
+  }
+
+  function relayout() {
+    var newPerView = getPerView();
+    var changed = newPerView !== perView;
+    perView = newPerView;
+    starts = computeStarts();
+    pageIndex = Math.min(pageIndex, starts.length - 1);
+    if (changed) buildDots();
+    render();
+  }
+
+  prevBtn.addEventListener('click', function () { goTo(pageIndex - 1); });
+  nextBtn.addEventListener('click', function () { goTo(pageIndex + 1); });
+
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(relayout, 150);
+  });
+
+  /* ── Drag / swipe ── */
+  var drag = null, suppressClick = false;
+
+  carousel.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  carousel.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    drag = { x0: e.clientX, y0: e.clientY, dx: 0, axis: null, lx: e.clientX, lt: e.timeStamp, v: 0 };
+  });
+
+  window.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if (!drag.axis) {
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if (drag.axis === 'y') { drag = null; return; }   // vertical: let the page scroll
+      carousel.classList.add('is-dragging');
+      track.style.transition = 'none';
+    }
+    // pointer velocity (px/ms), smoothed — drives the throw on release
+    var dt = e.timeStamp - drag.lt;
+    if (dt > 0) { drag.v = drag.v * 0.6 + ((e.clientX - drag.lx) / dt) * 0.4; drag.lx = e.clientX; drag.lt = e.timeStamp; }
+    // rubber-band at the ends
+    var atStart = pageIndex === 0 && dx > 0, atEnd = pageIndex === starts.length - 1 && dx < 0;
+    drag.dx = (atStart || atEnd) ? dx * 0.35 : dx;
+    track.style.transform = 'translateX(calc(-' + shiftPercent() + '% + ' + drag.dx + 'px))';
+  }, { passive: true });
+
+  function endDrag(e) {
+    if (!drag) return;
+    var d = drag; drag = null;
+    if (d.axis !== 'x') return;
+    carousel.classList.remove('is-dragging');
+    track.style.transition = '';
+    suppressClick = Math.abs(d.dx) > 8;
+    setTimeout(function () { suppressClick = false; }, 60);
+
+    // momentum: project where the throw would carry the track, then snap
+    // to the nearest page start — a hard flick can skip several pages
+    var v = (e && e.timeStamp - d.lt > 80) ? 0 : d.v;      // held still = no throw
+    var cellW = carousel.offsetWidth / perView;
+    var target = starts[pageIndex] - (d.dx + v * 200) / cellW;
+    var best = pageIndex, bestDist = Infinity;
+    starts.forEach(function (st, i) { var dd = Math.abs(st - target); if (dd < bestDist) { bestDist = dd; best = i; } });
+    if (best === pageIndex) {
+      var threshold = Math.min(80, carousel.offsetWidth * 0.12), flick = Math.abs(v) > 0.4;
+      if (d.dx < -threshold || (flick && v < 0)) best = pageIndex + 1;
+      else if (d.dx > threshold || (flick && v > 0)) best = pageIndex - 1;
+    }
+    best = Math.max(pageIndex - 2, Math.min(pageIndex + 2, best));   // cap a throw at 2 pages
+    var pages = Math.abs(best - pageIndex);
+    if (pages > 1) track.style.transition = 'transform ' + Math.min(1.1, 0.6 + pages * 0.12) + 's cubic-bezier(0.16, 1, 0.3, 1)';
+    if (best === pageIndex) render(); else goTo(best);
+  }
+  // a long throw uses a longer glide; restore the default afterwards
+  track.addEventListener('transitionend', function (e) { if (e.target === track) track.style.transition = ''; });
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  // a drag that ends on a link shouldn't open it
+  carousel.addEventListener('click', function (e) {
+    if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; }
+  }, true);
+
+  /* ── Horizontal trackpad scroll ── */
+  var wheelAcc = 0, wheelLock = false, wheelReset = null;
+  carousel.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    if (wheelLock) return;
+    wheelAcc += e.deltaX;
+    clearTimeout(wheelReset);
+    wheelReset = setTimeout(function () { wheelAcc = 0; }, 200);
+    if (Math.abs(wheelAcc) > 60) {
+      goTo(pageIndex + (wheelAcc > 0 ? 1 : -1));
+      wheelAcc = 0; wheelLock = true;
+      setTimeout(function () { wheelLock = false; }, 650);
+    }
+  }, { passive: false });
+
+  perView = getPerView();
+  starts = computeStarts();
+  buildDots();
+  render();
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+
+<script>
+(function () {
+
+    if (typeof gsap === 'undefined') return;
+
+    var links = document.querySelectorAll(".ps-link");
+
+    links.forEach(function (link) {
+
+        var out = link.querySelector(".arrow-out");
+        var incoming = link.querySelector(".arrow-in");
+
+        var tl = gsap.timeline({
+            paused: true
+        });
+
+        tl.to(out, {
+            x: 13.5,
+            opacity: 0,
+            duration: 0.42,
+            ease: "power3.out"
+        }, 0)
+
+        .to(incoming, {
+            x: 13.5,
+            duration: 0
+        }, 0)
+
+        .to(incoming, {
+            x: 0,
+            opacity: 1,
+            duration: 0.56,
+            ease: "power3.out"
+        }, 0.1);
+
+        link.addEventListener("mouseenter", function () {
+            tl.play();
+        });
+
+        link.addEventListener("mouseleave", function () {
+            tl.reverse();
+        });
+
+    });
+
+})();
+</script>
+
+<!-- ============================================
+     VOYAGAER MOTION LAYER
+     Voyagaer config of Noah Motion. Signature
+     device for this page: the viewfinder (corner
+     marks on product cells). Native cursor — the
+     custom cursor was removed by request.
+     Everything else is the standard reveal:
+     ~1s, expo.out (= cubic-bezier(0.16, 1, 0.3, 1)),
+     masked text rises use power4.out.
+     Three versions per effect: desktop (fine
+     pointer), touch, reduced motion (static).
+     Replaces the old "cinematic motion layer".
+============================================ -->
+<script>
+(function () {
+  var root = document.documentElement;
+  var unhide = function () { root.classList.remove('vm-js'); };
+
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || typeof SplitText === 'undefined') { unhide(); return; }
+  if (document.body.classList.contains('elementor-editor-active')) { unhide(); return; }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { unhide(); return; }
+
+  window.__vmStarted = true;
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  var $  = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var make = function (tag, cls, text) { var el = document.createElement(tag); if (cls) el.className = cls; if (text != null) el.textContent = text; return el; };
+  var on = function (el, type, fn, opts) { el.addEventListener(type, fn, opts); return function () { el.removeEventListener(type, fn, opts); }; };
+
+  var isMobile = window.matchMedia('(max-width: 767px)').matches;
+  var START = isMobile ? 'top 92%' : 'top 85%';
+
+  /* ------------------------------------------
+     Text splitting — GSAP SplitText (masked).
+     type: 'chars' | 'words' | 'lines'. Returns the
+     split pieces; SplitText adds the aria-label to
+     the parent and aria-hidden to the pieces.
+  ------------------------------------------ */
+  function split(el, type, opts) {
+    var cfg = { type: type === 'chars' ? 'words,chars' : type, mask: type };
+    cfg[type + 'Class'] = 'vm-' + type.slice(0, -1);
+    if (opts) for (var k in opts) cfg[k] = opts[k];
+    return SplitText.create(el, cfg);
+  }
+
+  /* ------------------------------------------
+     1. HERO — video settles, wordmark rises
+        letter by letter, everything in by ~2.4s
+  ------------------------------------------ */
+  (function hero() {
+    var video = $('#heroVideo');
+    var title = $('.ps-hero__eyebrow');
+    var tagline = $('.ps-hero__tagline');
+    var btns = $$('.ps-hero__btns .v-btn');
+    if (!title) return;
+    var chars = split(title, 'chars').chars;
+    gsap.set(title, { autoAlpha: 1 });
+    gsap.set(chars, { yPercent: 110 });
+    gsap.set(btns, { autoAlpha: 0, y: 24 });
+
+    var tl = gsap.timeline({ delay: 0.2 });
+    if (video) tl.fromTo(video, { scale: 1.08 }, { scale: 1, duration: 3.2, ease: 'power2.out' }, 0);
+    tl.to(chars, { yPercent: 0, duration: 1.4, ease: 'power4.out', stagger: 0.04 }, 0.2)
+      .to(btns, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.12, clearProps: 'transform' }, 1.3);
+
+    // tagline rises line by line; re-splits if the width changes mid-intro
+    if (tagline) split(tagline, 'lines', {
+      autoSplit: true,
+      onSplit: function (self) {
+        gsap.set(tagline, { autoAlpha: 1 });
+        return gsap.from(self.lines, { yPercent: 110, duration: 1.1, ease: 'power4.out', stagger: 0.08, delay: 1.2 });
+      }
+    });
+  })();
+
+  /* ------------------------------------------
+     1b. HERO SCROLL-OUT — video pushes in, copy
+         lifts and fades as the hero leaves
+  ------------------------------------------ */
+  (function heroOut() {
+    var box = $('.ps-hero__box');
+    if (!box) return;
+    gsap.timeline({ scrollTrigger: { trigger: box, start: 'top top', end: 'bottom top', scrub: 0.6 } })
+      .to('.ps-hero__video', { scale: 1.1, yPercent: 4, ease: 'none', duration: 1 }, 0)
+      .to('.ps-hero__content', { y: -80, autoAlpha: 0, ease: 'none', duration: 0.6 }, 0);
+  })();
+
+  /* ------------------------------------------
+     Generic reveals: data-vm-reveal="fade | words"
+  ------------------------------------------ */
+  $$('[data-vm-reveal]').forEach(function (el) {
+    var mode = el.dataset.vmReveal;
+    var delay = parseFloat(el.dataset.vmDelay) || 0;
+    var trigger = { trigger: el, start: START, once: true };
+    if (mode === 'fade') {
+      gsap.fromTo(el, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1, delay: delay, ease: 'expo.out', clearProps: 'transform', scrollTrigger: trigger });
+    } else if (mode === 'lines') {
+      // line masks re-split on resize / font load, so the animation lives in onSplit
+      split(el, 'lines', {
+        autoSplit: true,
+        onSplit: function (self) {
+          return gsap.from(self.lines, { yPercent: 110, duration: 1.1, delay: delay, ease: 'power4.out', stagger: 0.1, scrollTrigger: trigger });
+        }
+      });
+    } else {
+      gsap.fromTo(split(el, mode)[mode], { yPercent: 110 }, { yPercent: 0, duration: 0.95, delay: delay, ease: 'power4.out', stagger: 0.035, scrollTrigger: trigger });
+    }
+  });
+
+  /* ------------------------------------------
+     2. PRODUCT CAROUSEL — hairlines draw, names
+        rise, corner marks + grey→colour
+  ------------------------------------------ */
+  var range = $('#cr-range');
+  var cells = $$('#cr-range .cr-cell');
+  var track = $('#crTrack');
+
+  cells.forEach(function (cell) {
+    var m = make('span', 'vm-marks'); m.setAttribute('aria-hidden', 'true'); cell.appendChild(m);
+  });
+
+  if (range) {
+    var names = cells.map(function (c) { return split($('.cr-model', c), 'words').words; });
+    names.forEach(function (n) { gsap.set(n, { yPercent: 110 }); });
+    ScrollTrigger.create({
+      trigger: range, start: START, once: true,
+      onEnter: function () {
+        range.classList.add('is-drawn');
+        names.forEach(function (n, i) {
+          gsap.to(n, { yPercent: 0, duration: 0.95, ease: 'power4.out', stagger: 0.035, delay: 0.35 + Math.min(i, 4) * 0.08 });
+        });
+      }
+    });
+  }
+
+  /* ------------------------------------------
+     3. CTA LARGE — masked rise + magnetic arrow
+  ------------------------------------------ */
+  var ctaLabels = [];
+  $$('.ps-cta-large__link').forEach(function (link) {
+    var label = $('.ps-cta-large__label', link);
+    var arrow = $('.ps-cta-large__arrow', link);
+    // label → text wrapper (carries underline) > mask > label
+    var text = make('span', 'ps-cta-large__text');
+    var mask = make('span', 'vm-mask');
+    label.parentNode.insertBefore(text, label);
+    text.appendChild(mask); mask.appendChild(label);
+    // arrow → magnet wrapper (moves) > arrow (rotates on hover)
+    var magnet = make('span', 'ps-cta-large__magnet');
+    arrow.parentNode.insertBefore(magnet, arrow); magnet.appendChild(arrow);
+    ctaLabels.push({ link: link, label: label, magnet: magnet });
+  });
+  if (ctaLabels.length) {
+    gsap.set(ctaLabels.map(function (c) { return c.label; }), { yPercent: 110 });
+    gsap.set(ctaLabels.map(function (c) { return c.magnet; }), { autoAlpha: 0 });
+    ScrollTrigger.create({
+      trigger: '.ps-cta-large__list', start: START, once: true,
+      onEnter: function () {
+        ctaLabels.forEach(function (c, i) {
+          gsap.to(c.label, { yPercent: 0, duration: 1, ease: 'power4.out', delay: i * 0.15 });
+          gsap.to(c.magnet, { autoAlpha: 1, duration: 1, ease: 'expo.out', delay: 0.3 + i * 0.15 });
+        });
+      }
+    });
+  }
+
+  /* ------------------------------------------
+     4. SUSTAINABILITY — frame opens, image
+        settles, gentle parallax (no rotation)
+  ------------------------------------------ */
+  var sBox = $('.ps-sustain__box'), sBg = $('.ps-sustain__bg'), sImg = $('.ps-sustain__bg img');
+  if (sBox) {
+    var sTl = gsap.timeline({ scrollTrigger: { trigger: sBox, start: isMobile ? 'top 90%' : 'top 82%', once: true } })
+      .fromTo(sBox, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut' }, 0);
+    if (sImg) sTl.fromTo(sImg, { scale: 1.12 }, { scale: 1, duration: 2, ease: 'expo.out' }, 0);
+  }
+  if (sBox && sBg && !isMobile) {
+    gsap.fromTo(sBg, { yPercent: 6 }, {
+      yPercent: -6, ease: 'none',
+      scrollTrigger: { trigger: sBox, start: 'top bottom', end: 'bottom top', scrub: 1.2 }
+    });
+  }
+
+  /* ------------------------------------------
+     5. CTA ROW — hairlines draw, labels rise
+  ------------------------------------------ */
+  var rowItems = $$('.ps-cta-row__item');
+  var rowWords = rowItems.map(function (item, i) {
+    item.style.setProperty('--i', i);
+    var words = split($('.ps-cta-row__label', item), 'words').words;
+    gsap.set(words, { yPercent: 110 });
+    return words;
+  });
+  if (rowItems.length) {
+    ScrollTrigger.create({
+      trigger: '.ps-cta-row__grid', start: START, once: true,
+      onEnter: function () {
+        rowItems.forEach(function (item, i) {
+          item.classList.add('is-drawn');
+          gsap.to(rowWords[i], { yPercent: 0, duration: 0.95, ease: 'power4.out', stagger: 0.035, delay: 0.2 + i * 0.12 });
+        });
+      }
+    });
+  }
+
+  /* ------------------------------------------
+     Fill-wipe buttons (all .v-btn)
+     mouse hover / keyboard focus; finger press on touch
+  ------------------------------------------ */
+  $$('.v-btn').forEach(function (btn) {
+    // move the button's text into a label span so it layers above the fill
+    var lab = make('span', 'vm-fill-label');
+    while (btn.firstChild) lab.appendChild(btn.firstChild);
+    btn.appendChild(lab);
+    var fill = make('span', 'vm-fill'); fill.setAttribute('aria-hidden', 'true');
+    btn.insertBefore(fill, btn.firstChild);
+    btn.classList.add('vm-fill-ready');
+    // y: 0 clears the CSS translateY(101%), which GSAP would otherwise read
+    // as a fixed pixel offset and leave the fill parked over the label
+    gsap.set(fill, { y: 0, yPercent: 101 });
+    var held = false, later = null;
+    var enter = function (d) { btn.classList.add('is-filled'); gsap.fromTo(fill, { yPercent: 101 }, { yPercent: 0, duration: d || 0.7, ease: 'expo.out', overwrite: true }); };
+    var leave = function () { btn.classList.remove('is-filled'); gsap.to(fill, { yPercent: -101, duration: 0.7, ease: 'expo.out', overwrite: true }); };
+    on(btn, 'pointerenter', function (e) { if (e.pointerType === 'mouse') enter(); });
+    on(btn, 'pointerleave', function (e) { if (e.pointerType === 'mouse') leave(); });
+    on(btn, 'focus', function () { if (btn.matches(':focus-visible')) enter(); });
+    on(btn, 'blur', function () { if (btn.classList.contains('is-filled')) leave(); });
+    on(btn, 'pointerdown', function (e) { if (e.pointerType === 'mouse') return; held = true; if (later) later.kill(); enter(0.45); }, { passive: true });
+    var release = function () { if (!held) return; held = false; later = gsap.delayedCall(0.25, leave); };
+    on(btn, 'pointerup', release, { passive: true });
+    on(btn, 'pointercancel', release, { passive: true });
+  });
+
+  /* ------------------------------------------
+     Scroll progress — 1px teal
+  ------------------------------------------ */
+  (function () {
+    var bar = make('div', 'vm-progress'); bar.setAttribute('aria-hidden', 'true');
+    var fill = make('span'); bar.appendChild(fill); document.body.appendChild(bar);
+    gsap.to(fill, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+  })();
+
+  /* ------------------------------------------
+     Pointer-specific layers
+  ------------------------------------------ */
+  var mm = gsap.matchMedia();
+
+  // DESKTOP — card lean, magnetic arrows
+  mm.add('(hover: hover) and (pointer: fine) and (min-width: 1024px)', function () {
+    var kills = [];
+
+    // product cells: image scales + leans towards the pointer
+    cells.forEach(function (cell) {
+      var img = $('.cr-img-wrap img', cell);
+      if (!img) return;
+      var ix = gsap.quickTo(img, 'xPercent', { duration: 1.2, ease: 'power3' });
+      var iy = gsap.quickTo(img, 'yPercent', { duration: 1.2, ease: 'power3' });
+      var r = null;
+      kills.push(
+        on(cell, 'pointerenter', function () { r = null; gsap.to(img, { scale: 1.03, duration: 1.4, ease: 'expo.out', overwrite: 'auto' }); }),
+        on(cell, 'pointermove', function (e) { r = r || cell.getBoundingClientRect(); ix(((e.clientX - r.left) / r.width - 0.5) * -3); iy(((e.clientY - r.top) / r.height - 0.5) * -3); }),
+        on(cell, 'pointerleave', function () { ix(0); iy(0); gsap.to(img, { scale: 1, duration: 1.4, ease: 'expo.out', overwrite: 'auto' }); })
+      );
+      kills.push(function () { gsap.set(img, { clearProps: 'transform' }); });
+    });
+
+    // CTA large: arrow pulls towards the pointer, fading out with distance
+    ctaLabels.forEach(function (c) {
+      var x = gsap.quickTo(c.magnet, 'x', { duration: 0.9, ease: 'power3' });
+      var y = gsap.quickTo(c.magnet, 'y', { duration: 0.9, ease: 'power3' });
+      kills.push(
+        on(c.link, 'pointermove', function (e) {
+          var r = c.magnet.getBoundingClientRect();
+          var cx = r.left - gsap.getProperty(c.magnet, 'x') + r.width / 2;
+          var cy = r.top - gsap.getProperty(c.magnet, 'y') + r.height / 2;
+          var dx = e.clientX - cx, dy = e.clientY - cy;
+          var t = Math.max(0, 1 - Math.hypot(dx, dy) / 240);
+          x(dx * 0.35 * t); y(dy * 0.35 * t);
+        }),
+        on(c.link, 'pointerleave', function () { x(0); y(0); })
+      );
+      kills.push(function () { gsap.set(c.magnet, { clearProps: 'transform' }); });
+    });
+
+    return function () { kills.forEach(function (k) { k(); }); };
+  });
+
+  // TOUCH — product cells on screen go to colour + marks when the carousel is centred
+  mm.add('(hover: none), (max-width: 1023px)', function () {
+    var active = false, start = 0, per = 1;
+    var paint = function () {
+      cells.forEach(function (c, i) { c.classList.toggle('is-focus', active && i >= start && i < start + per); });
+    };
+    var onChange = function (e) { start = e.detail.start; per = e.detail.perView; paint(); };
+    if (track) track.addEventListener('cr:change', onChange);
+    var t = ScrollTrigger.create({
+      trigger: '.cr-carousel', start: 'top 70%', end: 'bottom 30%',
+      onToggle: function (self) { active = self.isActive; paint(); }
+    });
+    return function () {
+      t.kill();
+      if (track) track.removeEventListener('cr:change', onChange);
+      cells.forEach(function (c) { c.classList.remove('is-focus'); });
+    };
+  });
+
+  // re-measure once fonts and images settle
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+  window.addEventListener('load', function () { ScrollTrigger.refresh(); }, { once: true });
+})();
+</script>
+
+<a class="pv-chip" href="/" data-pv-keep>Preview copy · built by <b>Noah</b></a>
+<script>
+/* preview copy: links stay put (this page is shown inside the portfolio); the chip only shows when opened directly */
+(function(){var inFrame=window.self!==window.top;var chip=document.querySelector('.pv-chip');if(inFrame&&chip)chip.remove();
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&!a.hasAttribute('data-pv-keep')&&!/^#/.test(a.getAttribute('href')))e.preventDefault();},true);
+document.addEventListener('submit',function(e){e.preventDefault();},true);})();
+</script>
+</body>
+</html>

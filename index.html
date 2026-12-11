@@ -495,7 +495,7 @@ a.Dnum{text-decoration:none}
       </div>
     </article>
 
-    <article class="project project--voyagaer" data-dot="Voyagaer" aria-labelledby="proj-voyagaer">
+    <article class="project project--voyagaer" data-dot="Voyagaer" data-live="/previews/voyagaer/" aria-labelledby="proj-voyagaer">
       <span class="project__watermark" aria-hidden="true" data-parallax="-32">03</span>
       <div class="project__top-bar">
         <h3 id="proj-voyagaer" class="project__title">Voyagaer</h3>
@@ -511,7 +511,7 @@ a.Dnum{text-decoration:none}
       </div>
     </article>
 
-    <article data-dot="Industmarine" class="project project--industmarine blueprint-grid" aria-labelledby="proj-industmarine">
+    <article data-dot="Industmarine" data-live="/previews/industmarine/" class="project project--industmarine blueprint-grid" aria-labelledby="proj-industmarine">
       <div class="project__left">
         <span class="project__num" data-parallax="-18">04</span>
         <h3 id="proj-industmarine" class="project__title">Industmarine</h3>
@@ -526,6 +526,14 @@ a.Dnum{text-decoration:none}
           <figcaption class="plate__tag">Spec plate // industmarine.com</figcaption>
         </figure>
       </div>
+    </article>
+    <article class="project project--evnergy pj-ip" data-dot="Evnergy" data-live="/previews/evnergy/" aria-labelledby="proj-evnergy">
+      <div class="pj-ip__text">
+        <span class="badge">Status // In progress · Not live</span>
+        <h3 id="proj-evnergy" class="project__title">Evnergy</h3>
+        <div class="project__meta"><span class="mono-label accent">In-house · Pomar Engineering</span><span class="mono-label">Marine · Website design &amp; build</span></div>
+      </div>
+      <figure class="plate plate--primary pj-ip__plate"><div class="plate__frame plate__frame--landscape"><img src="/assets/images/home/evnergy.webp" srcset="/assets/images/home/evnergy-800.webp 800w, /assets/images/home/evnergy.webp 1200w" sizes="(max-width: 760px) 100vw, 46vw" alt="The Evnergy homepage, in progress" width="1200" height="750" loading="lazy"></div><figcaption class="plate__tag">In progress // not live yet</figcaption></figure>
     </article>
   </div>
 </section>
@@ -689,8 +697,12 @@ a.Dnum{text-decoration:none}
 .cf-emb{width:15cqw;height:auto}
 .cf-cc{font:400 11cqw/1 'CC Cormorant',Georgia,serif;letter-spacing:.02em}
 .cf-cc-s{font:400 italic 5.2cqw/1.1 'CC Cormorant',Georgia,serif;color:#526B75;text-align:center}
+.pj-ip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,72px);align-items:center;padding:clamp(56px,7vw,110px) 0;border-top:1px solid var(--line)}
+.pj-ip .project__title{font-size:clamp(2.4rem,4.4vw,5rem)}
+.pj-ip__text{display:flex;flex-direction:column;align-items:flex-start}
+@media (max-width:860px){.pj-ip{grid-template-columns:1fr}}
 .project .plate__frame>iframe{position:absolute;left:0;top:0;z-index:2;width:1440px;height:900px;border:0;transform-origin:0 0;opacity:0;transition:opacity .5s;pointer-events:none}
-.project.is-live .plate--primary .plate__frame>iframe.ready{opacity:1}
+.project.is-live .plate__frame>iframe.ready{opacity:1}
 .pj-live{position:absolute;left:14px;top:14px;z-index:3;font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;background:var(--copper);color:var(--on);opacity:0;transition:opacity .3s;pointer-events:none}
 .project.is-live .pj-live{opacity:1}
 .cfeat__poster iframe{position:absolute;left:0;top:0;z-index:2;width:1440px;height:900px;border:0;transform-origin:0 0;opacity:0;transition:opacity .5s;pointer-events:none}
@@ -1051,7 +1063,7 @@ html .pf__panel{font-family:var(--sans)}html .pf .mono,html .pf__close,html .pf_
 
   /* selected work: hovering the main screenshot loads a copy of the real homepage into it (projects with data-live; made once, kept) */
   if (matchMedia('(hover: hover) and (pointer: fine)').matches && !rm) document.querySelectorAll('.project[data-live]').forEach((pj) => {
-    const fr = pj.querySelector('.plate--primary .plate__frame'); if (!fr) return; let f = null;
+    const fr = pj.querySelector('.plate--primary .plate__frame') || pj.querySelector('.plate__frame'); if (!fr) return; let f = null;
     if (getComputedStyle(fr).position === 'static') fr.style.position = 'relative';
     fr.insertAdjacentHTML('beforeend', '<span class="pj-live" aria-hidden="true">Live preview</span>');
     const fit = () => { if (f) f.style.transform = `scale(${fr.clientWidth / 1440})`; };

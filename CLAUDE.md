@@ -119,7 +119,7 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   keeps the native cursor.
   Text selection (`::selection`, index.html + cs.css): lime #C5F36A with #11130F text in dark, ultramarine #3449D8 with #F4F1E9 in light.
   Section dots (Noah, 11 Dec 2026; `js/dots.js`, CSS in index.html + cs.css): on fine pointers at 1024px+ the scrollbar is hidden
-  (`html.sdots-on`) and a column of dots down the right edge stands in, one per `[data-dot="Name"]` (homepage: Intro, the four projects,
+  (`html.sdots-on`) and a column of dots down the right edge stands in, one per `[data-dot="Name"]` (homepage: Intro, the four projects, Evnergy,
   Services, Concepts, Experience, Contact; case studies: Intro + their sections + Next; concepts: Intro, Featured, More, About, Next).
   The current one becomes an accent pill and shows its name while scrolling (`.is-moving`, 1.2 s); hover shows all names; click scrolls
   there via Lenis (Voyagaer's closed tab panels open through their tab first; closed panels never count as current). New pages: add
@@ -136,8 +136,12 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   supplied (noindex; assets self-hosted in `previews/<slug>/assets/`, images WebP; licensed fonts swapped for the case-study stand-ins:
   Luumens Aptos/Archia → Poppins; links and forms inert; a "Preview copy · built by Noah" chip only when opened directly; phone numbers and
   emails removed). Homepage: `.project[data-live]` loads the copy into the primary plate on hover (1440×900 scaled, made once, `.pj-live`
-  chip), like the concept posters. Live now: Luumens. Voyagaer, Industmarine and Evnergy (in progress, not live; marine homepage) wait for
-  their media from voyagaer.com / industmarine.com. Ganko: no code (GoDaddy), screenshot only. Builder scripts live in /tmp (not in repo).
+  chip), like the concept posters. All four with code are live: Luumens, Voyagaer, Industmarine (primary plate = the spec plate), and
+  Evnergy (Noah, 11 Dec 2026: in progress, not live; `.project--evnergy.pj-ip` card after Industmarine with "Status // In progress · Not
+  live", still `assets/images/home/evnergy(-800).webp` captured from the copy, no case-study link, dot "Evnergy"). Fonts: Voyagaer
+  Artifakt/Aptos → Hanken Grotesk, Industmarine Myriad Pro → Source Sans 3, Evnergy Poppins self-hosted. Videos re-encoded to 1280w
+  H.264 CRF 30 (1.3–1.8 MB). Industmarine: phone/fax/email removed; region-map.jpg and services.jpg don't exist under those names on the
+  server, so offshore-1 / industrial-1 stand in. Ganko: no code (GoDaddy), screenshot only. Builder scripts live in /tmp (not in repo).
   Iris page change (`js/iris.js`, v3 pages, motion allowed): internal link clicks grow the accent from the pointer to cover the screen;
   sessionStorage `noah-iris` + the head snippet (`html.iris-in::after`) keep the cover at first paint, then the page opens out of the
   header shutter (mask hole on registered `--ir`). Skips hash links, new tabs, `[data-pf-open]`, `[data-no-iris]`, files and
