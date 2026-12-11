@@ -204,7 +204,14 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   mid-screen and drops into the cube while the cube fades in. Text is never hidden (LCP). The old loader was removed (git history).
 - The top nav collapses into the Menu pill below 1280px; the six links don't fit beside the buttons.
 - Test scripts must not write files into the repo.
-- Homepage load performance (Lighthouse mobile 95–98): home.js setup is split with `await yieldTask()` between
+- Homepage Lighthouse (11 Dec 2026, local run, simulated mobile, fonts served locally): mobile 66–74, desktop 94–98; case studies
+  94–99, concepts 95–96; CLS 0. Mobile is held back by Lantern counting the hero images, fonts and the large inline document before
+  first paint (observed FCP/LCP ≈ 0.33 s unthrottled). Homepage fonts are self-hosted (`assets/fonts/space-grotesk.woff2`,
+  `instrument-serif-italic.woff2`, `jetbrains-mono.woff2`, Fontsource latin subsets, OFL) with metric-matched fallbacks
+  ('SG Fallback', 'IS Fallback'); keep them, the Google swap caused CLS 0.16. On phones (≤760px) the hero text is never hidden or
+  split (it is the LCP); only the frame and screenshots animate. The motion setup is async with `yieldTask()` between sections
+  (phones yield right after the intro; desktop keeps the hero→work pin in the first task).
+- (v2 note) Homepage load performance (Lighthouse mobile 95–98): home.js setup is split with `await yieldTask()` between
   sections (services, case, deck, timeline, closing reveals). Keep the hero, nav, loader and hero→case pin in the
   first task (moving the pin later caused layout shift). The loader never hides `.hero__intro` (only moves it),
   so the lede counts as the first paint (LCP). Large images on the homepage have `-800.webp` versions with srcset;
