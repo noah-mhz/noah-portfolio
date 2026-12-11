@@ -56,8 +56,14 @@
   const lb = document.querySelector('.lb');
   if (lb) { const lbImg = lb.querySelector('img'), lbCap = lb.querySelector('[data-lb-cap]'), lbClose = lb.querySelector('.lb__close'); let from = null;
     const close = () => { lb.hidden = true; root.style.overflow = ''; window.lenis && window.lenis.start(); from && from.focus(); };
-    $$('.shot').forEach((b) => b.addEventListener('click', () => { from = b; const i = b.querySelector('img'); lbImg.src = i.currentSrc || i.src; lbImg.alt = i.alt; lbCap.textContent = b.dataset.cap || '';
-      lb.hidden = false; root.style.overflow = 'hidden'; window.lenis && window.lenis.stop(); lb.querySelector('.lb__img').scrollTop = 0; lbClose.focus(); }));
+    /* ‹ › : click the left or right half of the screen (or the arrow keys) for the previous / next screen */
+    const shots = $$('.shot'), lbBox = lb.querySelector('.lb__img'); let at = 0;
+    const showShot = (k) => { at = (k + shots.length) % shots.length; const b = shots[at], i = b.querySelector('img');
+      lbImg.src = i.currentSrc || i.src; lbImg.alt = i.alt; lbCap.textContent = b.dataset.cap || ''; lbBox.scrollTop = 0; };
+    if (shots.length > 1) { lbBox.dataset.curHalves = ''; lbBox.addEventListener('click', (e) => { const r = lbBox.getBoundingClientRect(); showShot(at + (e.clientX < r.left + r.width / 2 ? -1 : 1)); }); }
+    shots.forEach((b, k) => b.addEventListener('click', () => { from = b; showShot(k);
+      lb.hidden = false; root.style.overflow = 'hidden'; window.lenis && window.lenis.stop(); lbClose.focus(); }));
+    addEventListener('keydown', (e) => { if (lb.hidden || shots.length < 2) return; if (e.key === 'ArrowLeft') showShot(at - 1); if (e.key === 'ArrowRight') showShot(at + 1); });
     lbClose.addEventListener('click', close); lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
     addEventListener('keydown', (e) => { if (!lb.hidden && (e.key === 'Escape')) close(); if (!lb.hidden && e.key === 'Tab') { e.preventDefault(); lbClose.focus(); } }); }
 
@@ -131,8 +137,7 @@
         const shot = t.closest('.shot'), next = t.closest('.next__big');
         const txt = t.closest('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]), textarea, [contenteditable=true]');
         const lnk = !txt && !shot && !next && t.closest('a, button, select, label, summary, [role=tab], [role=radio], [tabindex="0"], input[type=checkbox], input[type=radio], input[type=range]');
-        const ba = t.closest('.ba');
-        const lbl = shot ? 'Open ↗' : next ? 'Next ↗' : ba ? '← Drag →' : '';
+        const lbl = shot ? 'Open ↗' : next ? 'Next ↗' : '';
         if (lbl) { if (cur.dataset.l !== lbl) C.label(lbl); } else if (cur.classList.contains('is-label')) C.clear(); cur.dataset.l = lbl;
         cur.classList.toggle('is-text', !!txt); cur.classList.toggle('is-link', !!lnk && !lbl); });
     }

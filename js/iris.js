@@ -14,6 +14,7 @@
     if (calm) { location.href = href; return; }
     let x = e && e.detail !== 0 ? e.clientX : NaN, y = e && e.detail !== 0 ? e.clientY : NaN;
     if (!(x >= 0) || !(y >= 0)) { const r = (el || document.body).getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
+    if (window.NoahCursor && NoahCursor.busy) NoahCursor.busy();
     const c = accent(), R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 2;
     if (/^\/(work\/[^/]+\/|concepts\/)?$/.test(new URL(href, location.href).pathname)) try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), c })); } catch (err) {}
     const d = layer(c), leave = () => { location.href = href; };

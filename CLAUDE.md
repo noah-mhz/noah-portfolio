@@ -107,7 +107,14 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   scrolls by distance from the press point (through `window.lenis.scrollTo(…, { immediate: true })`; the homepage's `html{scroll-behavior:smooth}`
   is off under Lenis, it made every programmatic scroll animate and stutter); the split slides up or down with the direction (`--gy`: both blades are the whole ring,
   clipped above / below the split at 53.75% ± --gy);
-  release after a drag, any click or Esc stops; middle-clicks on links keep the browser default. CSS inline in index.html and in cs.css (identical blocks). Reduced motion or no GSAP
+  release after a drag, any click or Esc stops; middle-clicks on links keep the browser default.
+  More (Noah, 11 Dec 2026, all in cursor.js): ordinary scrolling slides the split from the scroll velocity (the loop stays awake 200 ms
+  after the last scroll event); `.ba` sliders turn the O 90° with ‹ › beside it (`.vcur__ar`); `[data-cur-halves]` (the case-study
+  lightbox, which now steps through the page's `.shot`s by clicking either half or ←/→) shows ‹ or › inside it (`.vcur__g`); links to
+  other origins or target=_blank rotate it to 135° with ↗ inside (`is-ext`); `NoahCursor.busy()` (called by iris.js) spins it until the page
+  changes; leaving the window closes the blades and shrinks it; idle 2.5 s parts the blades, 8 s fades it (`is-idle` / `is-asleep`);
+  Tab shows `.vfocus`, a split frame that travels to the focused element (native outline hidden under `html.kbf`; pointer movement ends it);
+  touch screens get a small shutter tap flash (`.vtap`) instead of a cursor. CSS inline in index.html and in cs.css (identical blocks). Reduced motion or no GSAP
   keeps the native cursor.
   Iris page change (`js/iris.js`, v3 pages, motion allowed): internal link clicks grow the accent from the pointer to cover the screen;
   sessionStorage `noah-iris` + the head snippet (`html.iris-in::after`) keep the cover at first paint, then the page opens out of the
