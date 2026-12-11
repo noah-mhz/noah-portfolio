@@ -104,6 +104,10 @@
   --copper:#3449D8;--copper-ink:#3449D8;--acc-hover:#2638B8;--acc-muted:#3449D8;--on:#F4F1E9;--tint:#E1E5FC;
   --num-fill:transparent;--num-stroke:#3449D8;--hov:#3449D8;--hov-ink:#F4F1E9;--hov-muted:#E1E5FC;
   --s1-bg:#E9E6DC;--s2-bg:#E9E6DC;--s3-bg:#E9E6DC;--s-line:#D4D0C5;--d-stroke:#A5A296;--cta:#E9E6DC}
+/* text selection in the brand pair: lime on near-black (dark), ultramarine on warm white (light) */
+::selection{background:#C5F36A;color:#11130F}
+[data-theme=light] ::selection{background:#3449D8;color:#F4F1E9}
+
 .slot1,.slot2,.slot3{background-color:var(--bg);color:var(--ink)}
 .slot1{--bg:var(--s1-bg)}.slot2{--bg:var(--s2-bg)}.slot3{--bg:var(--s3-bg)}
 :root{--soft:color-mix(in srgb,var(--ink) 86%,var(--bg))}

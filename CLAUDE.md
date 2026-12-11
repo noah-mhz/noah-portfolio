@@ -117,6 +117,7 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   touch screens get a small shutter tap flash (`.vtap`) instead of a cursor. Over a link or button whose text is close to the
   cursor's colour (rgb distance < 110) the cursor takes the ink for that ground instead (`is-clash`, `--ic`: #11130F on light, #F4F1E9 on dark). CSS inline in index.html and in cs.css (identical blocks). Reduced motion or no GSAP
   keeps the native cursor.
+  Text selection (`::selection`, index.html + cs.css): lime #C5F36A with #11130F text in dark, ultramarine #3449D8 with #F4F1E9 in light.
   Iris page change (`js/iris.js`, v3 pages, motion allowed): internal link clicks grow the accent from the pointer to cover the screen;
   sessionStorage `noah-iris` + the head snippet (`html.iris-in::after`) keep the cover at first paint, then the page opens out of the
   header shutter (mask hole on registered `--ir`). Skips hash links, new tabs, `[data-pf-open]`, `[data-no-iris]`, files and

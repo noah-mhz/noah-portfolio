@@ -6,6 +6,10 @@
 [data-theme=light]{color-scheme:light;
   --bg:#F4F1E9;--bg-2:#E9E6DC;--bg-3:#E1DDD1;--ink:#20222A;--muted:#65666B;--line:#D4D0C5;
   --copper:#3449D8;--copper-ink:#3449D8;--acc-hover:#2638B8;--on:#F4F1E9;--num-stroke:#3449D8}
+/* text selection in the brand pair: lime on near-black (dark), ultramarine on warm white (light) */
+::selection{background:#C5F36A;color:#11130F}
+[data-theme=light] ::selection{background:#3449D8;color:#F4F1E9}
+
 :root{--soft:color-mix(in srgb,var(--ink) 86%,var(--bg))}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
