@@ -1340,7 +1340,9 @@ addEventListener('DOMContentLoaded', async () => {
     if (logo) {
       let folded = false, held = false;
       const set = (fold, instant) => { if (instant) { logo.classList.add('lg-now'); requestAnimationFrame(() => requestAnimationFrame(() => logo.classList.remove('lg-now'))); } logo.classList.toggle('is-folded', fold); };
-      const should = () => (lenis ? lenis.scroll : scrollY) > 120 && !held;
+      /* in the floating capsule (1024px+) hover doesn't reopen the lockup: there is no room beside the links */
+      const capW = matchMedia('(min-width: 1024px)');
+      const should = () => (lenis ? lenis.scroll : scrollY) > 120 && (!held || capW.matches);
       const sync = () => { const n = should(); if (n === folded) return; folded = n; set(folded); };
       let q = 0; addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(() => { q = 0; sync(); }); }, { passive: true });
       if (should()) { folded = true; set(true, true); }

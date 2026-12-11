@@ -94,7 +94,9 @@
     /* wordmark: once you scroll, N, A, H are drawn into the shutter as it turns (CSS, .is-folded); hover opens it */
     { const logo = document.querySelector('.brand'); let folded = false, held = false, first = true;
       const set = (fold) => { if (first) { first = false; logo.classList.add('lg-now'); requestAnimationFrame(() => requestAnimationFrame(() => logo.classList.remove('lg-now'))); } logo.classList.toggle('is-folded', fold); };
-      const sync = () => { const n = (lenis ? lenis.scroll : scrollY) > 120 && !held; if (n !== folded) { folded = n; set(n); } };
+      /* in the floating capsule (1024px+) hover doesn't reopen the lockup: there is no room beside the links */
+      const capW = matchMedia('(min-width: 1024px)');
+      const sync = () => { const n = (lenis ? lenis.scroll : scrollY) > 120 && (!held || capW.matches); if (n !== folded) { folded = n; set(n); } };
       addEventListener('scroll', sync, { passive: true }); sync(); first = false;
       if (fine) { logo.addEventListener('pointerenter', () => { held = true; sync(); }); logo.addEventListener('pointerleave', () => { held = false; sync(); }); } }
 
