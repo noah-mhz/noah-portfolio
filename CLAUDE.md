@@ -58,6 +58,8 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   copied from noah-mhz/cloud-and-coat without READMEs; labelled Concept). These three carry a fixed "Design concept by Noah · not an
   official site" chip and noindex. More: Pixel Pull, Mochi's Card Nook (back on the list), Little Rösti, Common Table, Crumb & Kin.
   Hover = live iframe preview (1440×900 scaled, made on first hover); click = viewer with Desktop / Phone.
+  Homepage Concepts section: the three featured as posters in each concept's own palette/type (`.cfeat`; fonts loaded from the
+  concepts' own files), live iframe on hover (fine pointers, motion allowed); the anonymised ones follow under "More concepts".
 - Concepts (`/concepts/`): homepages Noah designed and built to pitch small businesses (two card
   shops, a rösti café, a restaurant, a bakery). Pitched, not commissioned. Shown only anonymised (Pixel Pull, Mochi's Card
   Nook, Little Rösti, Common Table, Crumb & Kin in `concepts/<slug>/`, noindex). The real names, logos, photos, posters,

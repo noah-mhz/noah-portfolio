@@ -585,6 +585,38 @@ a.Dnum{text-decoration:none}
 
 <style>
 .concepts{padding:clamp(96px,10vw,160px) 0}
+@font-face{font-family:'NN Display';src:url(/concepts/ngan-nails/fonts/noto-serif-display-latin-standard-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'NN Display';src:url(/concepts/ngan-nails/fonts/noto-serif-display-latin-standard-italic.woff2) format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'CC Cormorant';src:url(/concepts/cloud-and-coat/01-cloud-slate/assets/fonts/cormorant-garamond-normal.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'CC Cormorant';src:url(/concepts/cloud-and-coat/01-cloud-slate/assets/fonts/cormorant-garamond-italic.woff2) format('woff2');font-weight:300 700;font-style:italic;font-display:swap}
+/* featured concepts: each poster is set in that concept's own palette and type; hovering loads the live homepage into it */
+.cfeat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
+.cfeat__card{text-decoration:none;display:block;min-width:0}
+.cfeat__poster{position:relative;aspect-ratio:16/10;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4em;padding:24px;container-type:inline-size;transition:transform .8s var(--ease)}
+.cfeat__card:hover .cfeat__poster{transform:translateY(-4px)}
+.cf-c{position:absolute;top:14px;font:500 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.cf-tl{left:16px}.cf-tr{right:16px}
+.cf-live{position:absolute;right:14px;bottom:14px;z-index:3;font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;background:var(--copper);color:var(--on);opacity:0;transition:opacity .3s}
+.cfeat__card.is-live .cf-live{opacity:1}
+.cfeat--ngan{background:#461428;color:#F5EAE3}
+.cf-ngan{font:300 11.5cqw/1 'NN Display',Georgia,serif;letter-spacing:.04em;white-space:nowrap}
+.cf-ngan-s{font:300 italic 6cqw/1 'NN Display',Georgia,serif;color:#D9B4BA}
+.cfeat--uoharu{background:#191A19;color:#EDE5D7}
+.cf-hanko{display:grid;place-items:center;width:15cqw;height:15cqw;background:#963F32;color:#EDE5D7;font:400 5.6cqw/1 'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif;writing-mode:vertical-rl;margin-bottom:.2em}
+.cf-uo{font:400 11cqw/1 'CC Cormorant',Georgia,serif;letter-spacing:.14em}
+.cf-uo-s{font:300 italic 5.4cqw/1 'CC Cormorant',Georgia,serif;color:#D69B50}
+.cfeat--cc{background:#F7F7F3;color:#29363B}
+.cf-emb{width:15cqw;height:auto}
+.cf-cc{font:400 11cqw/1 'CC Cormorant',Georgia,serif;letter-spacing:.02em}
+.cf-cc-s{font:400 italic 5.2cqw/1.1 'CC Cormorant',Georgia,serif;color:#526B75;text-align:center}
+.cfeat__poster iframe{position:absolute;left:0;top:0;z-index:2;width:1440px;height:900px;border:0;transform-origin:0 0;opacity:0;transition:opacity .5s;pointer-events:none}
+.cfeat__card.is-live iframe.ready{opacity:1}
+.cfeat__body{padding-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cfeat__body .concept-item__title{font-size:clamp(26px,2.2vw,36px)}
+.cfeat__card:hover .concept-item__title{color:var(--acc-hover)}
+.cmore{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:clamp(64px,7vw,112px) 0 clamp(24px,3vw,40px);padding-bottom:14px;border-bottom:1px solid var(--line)}
+@media (max-width:1023px){.cfeat{grid-template-columns:1fr 1fr}.cfeat__card:last-child{grid-column:1/-1}}
+@media (max-width:640px){.cfeat{grid-template-columns:1fr}}
 .contact-sheet{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,3vw,56px)}
 .concept-item{text-decoration:none;display:block}
 .concept-item__body{padding-top:18px}
@@ -605,8 +637,23 @@ a.Dnum{text-decoration:none}
   <div class="container">
     <div class="section-header section-header--split">
       <div><span class="mono-label accent">Concepts</span><h2 id="concepts-heading" class="section-title">Concepts</h2></div>
-      <p class="section-lead">Homepages I designed and built to pitch to small businesses. Pitched, not commissioned; names and photos are placeholders.</p>
+      <p class="section-lead">Homepages I designed and built to pitch businesses. Pitched, not commissioned: the first three by name, the rest anonymised.</p>
     </div>
+    <div class="cfeat">
+      <a class="cfeat__card" href="/concepts/ngan-nails/" data-live="/concepts/ngan-nails/">
+        <div class="cfeat__poster cfeat--ngan" aria-hidden="true"><span class="cf-c cf-tl">Nail &amp; head spa</span><span class="cf-c cf-tr">VN · EN</span><b class="cf-ngan">NGÂN NAILS</b><i class="cf-ngan-s">Beauty in Bloom</i><span class="cf-live">Live preview</span></div>
+        <div class="cfeat__body"><h3 class="concept-item__title">NGÂN NAILS</h3><span class="mono-label">Concept · Nail &amp; head spa</span></div>
+      </a>
+      <a class="cfeat__card" href="/concepts/uoharu/" data-live="/concepts/uoharu/">
+        <div class="cfeat__poster cfeat--uoharu" aria-hidden="true"><span class="cf-c cf-tl">Izakaya · Singapore</span><span class="cf-hanko" lang="ja">魚治</span><b class="cf-uo">UOHARU</b><i class="cf-uo-s">Ink, Timber &amp; Fire</i><span class="cf-live">Live preview</span></div>
+        <div class="cfeat__body"><h3 class="concept-item__title">UOHARU <span lang="ja">魚治</span></h3><span class="mono-label">Concept · Japanese izakaya</span></div>
+      </a>
+      <a class="cfeat__card" href="/concepts/cloud-and-coat/01-cloud-slate/" data-live="/concepts/cloud-and-coat/01-cloud-slate/">
+        <div class="cfeat__poster cfeat--cc" aria-hidden="true"><span class="cf-c cf-tl">Feline hospitality &amp; care</span><img class="cf-emb" src="/concepts/cloud-and-coat/01-cloud-slate/assets/brand/emblem.webp" width="199" height="192" alt="" loading="lazy"><b class="cf-cc">Cloud &amp; Coat</b><i class="cf-cc-s">A softer place for every kind of cat.</i><span class="cf-live">Live preview</span></div>
+        <div class="cfeat__body"><h3 class="concept-item__title">Cloud &amp; Coat</h3><span class="mono-label">Concept · Cat boarding</span></div>
+      </a>
+    </div>
+    <div class="cmore"><span class="mono-label">More concepts · anonymised</span><a class="case-link" href="/concepts/">ALL CONCEPTS →</a></div>
     <div class="contact-sheet">
       <a class="concept-item concept-item--dominant" href="/concepts/">
         <figure class="plate reveal-clip" data-reveal><div class="plate__frame plate__frame--landscape"><img src="/assets/images/home/pp.webp" alt="Pixel Pull concept homepage" width="1200" height="750" loading="lazy"></div></figure>
@@ -881,6 +928,16 @@ html .pf__panel{font-family:var(--sans)}html .pf .mono,html .pf__close,html .pf_
     document.querySelectorAll('.svc__item[data-scene]').forEach((card) => { card.querySelector('[data-stage]').outerHTML = HTML[card.dataset.scene](); });
   }
 
+  /* featured concepts: hovering loads the live homepage into the poster (fine pointers, motion allowed; made once, kept) */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !rm) document.querySelectorAll('.cfeat__card').forEach((card) => {
+    const po = card.querySelector('.cfeat__poster'); let f = null;
+    const fit = () => { if (f) f.style.transform = `scale(${po.clientWidth / 1440})`; };
+    card.addEventListener('pointerenter', () => { card.classList.add('is-live');
+      if (!f) { f = document.createElement('iframe'); f.src = card.dataset.live; f.tabIndex = -1; f.title = ''; f.setAttribute('aria-hidden', 'true'); f.setAttribute('inert', '');
+        f.addEventListener('load', () => f.classList.add('ready')); po.append(f); fit(); addEventListener('resize', fit); } });
+    card.addEventListener('pointerleave', () => card.classList.remove('is-live'));
+  });
+
   const masthead = document.querySelector('.masthead');
   let mastOn = null; /* read Lenis' scroll value when it exists: scrollY after style writes forces a layout */
   const onMast = () => { const on = (window.lenis ? window.lenis.scroll : scrollY) > 16; if (on !== mastOn) { mastOn = on; masthead.classList.toggle('masthead--scrolled', on); } };
@@ -1141,6 +1198,7 @@ addEventListener('DOMContentLoaded', () => {
   gsap.from('.exp-list__item', { autoAlpha: 0, y: 36, duration: 1.1, ease: 'expo.out', stagger: .1, scrollTrigger: ST('.exp-list', 'top 85%') });
   gsap.from('.matrix__cell', { autoAlpha: 0, y: 14, duration: .9, ease: 'power3.out', stagger: { each: .04, from: 'start' }, scrollTrigger: ST('.matrix', 'top 90%') });
   gsap.from('.contact-footer__cta-wrap > div, .colophon > *', { autoAlpha: 0, y: 20, duration: 1, ease: 'power3.out', stagger: .08, scrollTrigger: ST('.contact-footer', 'top 75%') });
+  gsap.from('.cfeat__card', { autoAlpha: 0, y: 48, duration: 1.2, ease: 'expo.out', stagger: .1, scrollTrigger: ST('.cfeat', 'top 85%') });
   gsap.from('.concept-item__desc, .concept-item .mono-label', { autoAlpha: 0, y: 12, duration: .9, ease: 'power3.out', stagger: .05, scrollTrigger: ST('.contact-sheet', 'top 80%') });
 
   /* Scrubbed depth (desktop only) */
@@ -1334,10 +1392,10 @@ addEventListener('DOMContentLoaded', () => {
     document.documentElement.addEventListener('pointerleave', () => cur.classList.remove('is-in'));
     const label = (t) => { lab.textContent = t; cur.style.setProperty('--lw', (t.length * 7.4 + 30) + 'px'); cur.classList.add('is-label'); };
     const clear = () => cur.classList.remove('is-label');
-    $$('.project .plate, .concept-item .plate, .dh .Dt').forEach((p) => {
+    $$('.project .plate, .concept-item .plate, .dh .Dt, .cfeat__poster').forEach((p) => {
       const link = p.closest('a') || p.querySelector('a') || (p.closest('.project') && p.closest('.project').querySelector('.case-link'));
       if (!link) return;
-      p.addEventListener('pointerenter', () => { if (p.matches('.Dt')) { const r = p.getBoundingClientRect(); label(`${Math.round(r.width)} × ${Math.round(r.height)} · View`); } else label(p.closest('.concept-item') ? 'Open concepts' : 'View case ↗'); });
+      p.addEventListener('pointerenter', () => { if (p.matches('.Dt')) { const r = p.getBoundingClientRect(); label(`${Math.round(r.width)} × ${Math.round(r.height)} · View`); } else label(p.closest('.cfeat') ? 'Open ↗' : p.closest('.concept-item') ? 'Open concepts' : 'View case ↗'); });
       p.addEventListener('pointerleave', clear);
       if (!p.closest('a') && !p.querySelector('a')) p.addEventListener('click', () => { location.href = link.href; });
     });
