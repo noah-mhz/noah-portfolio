@@ -23,7 +23,7 @@
     if (window.NoahCursor.el) return window.NoahCursor;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const el = document.createElement('div'); el.className = 'vcur'; el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = '<div class="vcur__b"></div><div class="vcur__o"><div class="vcur__tilt"><svg class="vcur__t" viewBox="0 0 32 32"><path fill-rule="evenodd" d="' + TOP + '"/></svg><svg class="vcur__m" viewBox="0 0 32 32"><path fill-rule="evenodd" d="' + BOT + '"/></svg></div><span class="vcur__l"></span><i class="vcur__r"></i></div>';
+    el.innerHTML = '<div class="vcur__b"></div><div class="vcur__o"><div class="vcur__tilt"><svg class="vcur__t" viewBox="0 0 32 32"><path fill-rule="evenodd" d="' + TOP + '"/></svg><svg class="vcur__m" viewBox="0 0 32 32"><path fill-rule="evenodd" d="' + BOT + '"/></svg></div><i class="vcur__r"></i></div><div class="vcur__vf"><svg viewBox="0 0 100 100"><path d="M2.6 44A48 48 0 0 1 97.4 44"/><path d="M2.6 56A48 48 0 0 0 97.4 56"/></svg><span class="vcur__l"></span></div>';
     document.body.append(el);
     const tilt = el.querySelector('.vcur__tilt'), lab = el.querySelector('.vcur__l'), ring = el.querySelector('.vcur__r');
 
@@ -36,7 +36,7 @@
       const kv = 1 - Math.exp(-dt / .07); vx += ((nx - x) / dt - vx) * kv; vy += ((ny - y) / dt - vy) * kv; x = nx; y = ny;
       const s = Math.hypot(vx, vy), still = el.classList.contains('is-label') || calm || auto.on;
       if (auto.on) { const d = ty - auto.ay, m = Math.max(0, Math.abs(d) - 10), v = Math.sign(d) * Math.min(4200, Math.pow(m, 1.5) * 1.5);
-        if (v) scrollBy(0, v * dt);
+        if (v) { const L = window.lenis; if (L && L.scrollTo) L.scrollTo(L.animatedScroll + v * dt, { immediate: true, force: true }); else scrollBy(0, v * dt); }
         const want = Math.sign(d) * Math.min(6, 2 + m / 16) * (m > 0); auto.sv += (want - auto.sv) * (1 - Math.exp(-dt / .07)); }
       else auto.sv += (0 - auto.sv) * (1 - Math.exp(-dt / .09));
       tilt.style.setProperty('--gy', auto.sv.toFixed(2) + 'px');
@@ -55,7 +55,8 @@
     /* colour from what is under the pointer */
     let mode = '';
     const tone = (t) => { if (!t || !t.closest) return; const m = t.closest(MEDIA) ? 'media' : bgLum(t) > .55 ? 'light' : 'dark';
-      if (m === mode) return; mode = m; el.classList.toggle('is-media', m === 'media'); el.style.setProperty('--cc', m === 'light' ? LIGHT : m === 'dark' ? DARK : '#fff'); };
+      if (m === mode) return; mode = m; el.classList.toggle('is-media', m === 'media'); el.style.setProperty('--cc', m === 'light' ? LIGHT : m === 'dark' ? DARK : '#fff');
+      el.style.setProperty('--oc', m === 'light' ? '#F4F1E9' : '#11130F'); };
     let st = 0; const retone = () => { clearTimeout(st); st = setTimeout(() => { if (seen) tone(document.elementFromPoint(tx, ty)); }, 140); };
 
     addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; if (!seen) { seen = true; x = tx; y = ty; } el.classList.add('is-in'); wake(); }, { passive: true });
@@ -86,7 +87,7 @@
 
     const api = window.NoahCursor;
     api.el = el;
-    api.label = (t) => { lab.textContent = t; el.style.setProperty('--vw', Math.round(Math.min(150, Math.max(78, t.length * 6.6 + 30))) + 'px'); el.classList.add('is-label'); wake(); };
+    api.label = (t) => { lab.textContent = t; el.style.setProperty('--vw', Math.round(Math.min(176, Math.max(92, t.length * 6.6 + 64))) + 'px'); el.classList.add('is-label'); wake(); };
     api.clear = () => { el.classList.remove('is-label'); wake(); };
     return api;
   };

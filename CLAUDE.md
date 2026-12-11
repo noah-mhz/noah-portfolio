@@ -102,9 +102,10 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   `.vcur` is the logo's shutter, built by `js/cursor.js` (`NoahCursor.init()` from index.html / cs.js; pages only toggle is-link /
   is-text and call label/clear). One self-stopping rAF loop: the gap tilts to the direction of travel and the blades part with speed
   (`.vcur__tilt` rotate + `--sp`). Click = capture (blades snap shut via registered `--bo`, ring `.vcur__r` expands). Labels = viewfinder
-  (O grows to `--vw`, text in the gap). Colour by what's under it: #3449D8 on light, #C5F36A on dark, white + difference over media
+  (`.vcur__vf`: a thin 1.5px split ring, `--vw` wide, turns in from -90°; the label is a solid chip in `--cc` with `--oc` text; the blades hide). Colour by what's under it: #3449D8 on light, #C5F36A on dark, white + difference over media
   (re-checked on pointerover and after scroll). Middle-button scroll (Noah, 11 Dec 2026): middle press + drag, or a middle click then move,
-  scrolls by distance from the press point; the split slides up or down with the direction (`--gy`: both blades are the whole ring,
+  scrolls by distance from the press point (through `window.lenis.scrollTo(…, { immediate: true })`; the homepage's `html{scroll-behavior:smooth}`
+  is off under Lenis, it made every programmatic scroll animate and stutter); the split slides up or down with the direction (`--gy`: both blades are the whole ring,
   clipped above / below the split at 53.75% ± --gy);
   release after a drag, any click or Esc stops; middle-clicks on links keep the browser default. CSS inline in index.html and in cs.css (identical blocks). Reduced motion or no GSAP
   keeps the native cursor.
