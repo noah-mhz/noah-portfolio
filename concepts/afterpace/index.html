@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Afterpace — homepage concept</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#850F05;--fg:#fff;--lime:#fff;--grey:#EBC9C2;--char:#A5382E;--red:#850F05;--off:#F4EEE8;--ink:#29201D;--logo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 28'%3E%3Ccircle cx='12' cy='14' r='10' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M20 14h18M31 7l7 7-7 7' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E");box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#850F05;--fg:#fff}}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.5 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.d{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;line-height:.92}
+.lab{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+nav{position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;transition:.3s}
+nav.s{background:rgba(133,15,5,.94);backdrop-filter:blur(10px)}
+nav .links{display:flex;gap:24px;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.btn{background:#fff;color:var(--red);padding:12px 18px;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:inline-block;min-height:44px;border:0;cursor:pointer}
+.logo{font-family:Anton;font-size:20px;letter-spacing:.04em}.logo b{color:var(--lime)}
+#burger{display:none;background:none;border:0;color:var(--fg);font-size:13px;letter-spacing:.1em;min-height:44px}
+#menu{position:fixed;inset:0;background:#fff;color:var(--red);z-index:19;display:flex;flex-direction:column;justify-content:center;padding:5vw;clip-path:inset(0 0 100% 0);transition:clip-path .5s}
+#menu.o{clip-path:inset(0)}#menu a{font:56px/1.05 Anton;text-transform:uppercase}
+section{padding:96px 5vw;position:relative}
+.hero{min-height:100svh;display:grid;align-content:end;padding-bottom:6vw;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:var(--red) center/cover;filter:grayscale(1) contrast(1.1)}
+.hero .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(#850F05bb,#850F0566 45%,#850F05)}
+.hero h1{font-size:clamp(64px,15vw,230px);position:relative}.hero h1 span{display:block;overflow:hidden}.hero h1 i{display:block;font-style:normal}
+.hero h1 .l{color:transparent;-webkit-text-stroke:2px #fff}
+.meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:28px;align-items:center;position:relative}
+.hero p{max-width:420px;position:relative;margin-top:20px;color:#ddd}
+.marq{background:#fff;color:var(--red);overflow:hidden;white-space:nowrap;padding:10px 0}.marq div{display:inline-block;animation:m 25s linear infinite;font:22px Anton;text-transform:uppercase}
+@keyframes m{to{transform:translateX(-50%)}}
+h2{font-size:clamp(48px,9vw,130px)}
+.wk{display:flex;gap:8px;overflow-x:auto;padding:24px 0 8px;scrollbar-width:none}
+.dt{flex:0 0 auto;min-width:64px;min-height:64px;border:1px solid var(--char);background:none;color:var(--fg);padding:8px;text-align:center;cursor:pointer}
+.dt b{display:block;font:26px Anton}.dt small{font-size:10px;letter-spacing:.12em;color:var(--grey)}
+.dt.on{background:var(--red);color:#fff}.dt.on small{color:#fff}.dt.has:after{content:"";display:block;width:5px;height:5px;background:var(--lime);margin:4px auto 0;border-radius:9px}.dt.on:after{background:#fff}
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.chip{border:1px solid var(--grey);background:none;color:var(--fg);padding:10px 14px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;min-height:44px}.chip.on{border-color:var(--lime);color:var(--lime)}
+#tl{position:relative;padding-left:28px;margin-top:24px}
+#tl:before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--lime);transform-origin:top;transform:scaleY(var(--p,1))}
+.day{margin-bottom:40px;position:relative}.day:before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;background:var(--lime);border-radius:50%}
+.day h3{font-size:clamp(40px,7vw,72px);margin-bottom:14px}.day h3 small{font:11px Inter;letter-spacing:.14em;color:var(--grey);margin-left:10px}
+.ev{border-top:1px solid var(--char);padding:18px 0;cursor:pointer}
+.ev .row{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:baseline}
+.ev .t{font:24px Anton;color:var(--lime)}.ev .n{font:clamp(26px,4vw,44px) Anton;text-transform:uppercase}
+.tag{font-size:10px;letter-spacing:.1em;border:1px solid var(--grey);padding:3px 7px;color:var(--grey);text-transform:uppercase;white-space:nowrap}.tag.v{border-color:var(--lime);color:var(--lime)}
+.det{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}.ev.o .det{grid-template-rows:1fr}.det>div{overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;padding:20px 0}.grid p{font-size:14px}
+.note{font-size:12px;color:var(--grey);border-left:2px solid var(--lime);padding-left:10px;margin:10px 0 16px}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:5vw;align-items:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--char);margin-top:48px}.steps div{background:var(--bg);padding:28px 20px 48px}.steps b{font:64px Anton;color:var(--lime);display:block}.steps h3{font-size:28px;margin:12px 0 8px}
+.col{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;margin-top:40px}
+.col .im{overflow:hidden;clip-path:inset(0 0 0 0)}.col img{width:100%;height:100%;object-fit:cover;filter:grayscale(.4) contrast(1.05)}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:40px}
+.fm div{padding:26px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s}.fm div:hover{transform:translate(6px,-6px)}
+.faq details{border-top:1px solid var(--char);padding:20px 0}.faq summary{font:28px Anton;text-transform:uppercase;cursor:pointer;list-style:none;display:flex;justify-content:space-between}.faq summary:after{content:"+";color:var(--lime)}.faq details[open] summary:after{content:"–"}.faq p{margin-top:10px;color:#F4EEE8;max-width:600px}
+.cta{text-align:center;background:var(--off);color:var(--red)}.cta h2{font-size:clamp(52px,11vw,170px)}.cta .btn{background:var(--red);color:#fff;margin-top:32px}
+footer{padding:40px 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+@media(max-width:760px){nav .links,nav .btn{display:none}#burger{display:block}.two{grid-template-columns:1fr}.ev .row{grid-template-columns:62px 1fr}.ev .tag{grid-column:2}section{padding:72px 5vw}.col .im{grid-column:span 12!important;aspect-ratio:4/3}}
+
+.hero{position:relative;overflow:hidden}.rg{position:absolute;border-radius:50%;background:#fff1;border:2px solid #fff3;width:70vmax;height:70vmax;pointer-events:none}.rg.a{right:-18vmax;top:-10vmax}.rg.b{right:8vmax;top:-26vmax}
+.lg{display:inline-block;width:40px;height:28px;background:var(--logo) center/contain no-repeat;vertical-align:middle;margin-right:8px}
+.no{display:inline-grid;place-items:center;width:34px;height:34px;border:2px solid currentColor;border-radius:50%;font:12px Inter;font-weight:600;letter-spacing:0;margin-right:12px;vertical-align:middle;top:0}
+#runs{background:var(--off);color:var(--ink)}#runs .lab,#runs .day h3 small{color:#7d6760}#runs .note{border-color:var(--red)}
+#runs .dt{border-color:#d6c9c0;color:var(--ink)}#runs .dt small{color:#7d6760}#runs .dt.on{background:var(--red);color:#fff}#runs .dt.on small{color:#fff}#runs .dt.has:after{background:var(--red)}#runs .dt.on:after{background:#fff}
+#runs .chip{border-color:#b7a79e;color:var(--ink)}#runs .chip.on{border-color:var(--red);background:var(--red);color:#fff}
+#runs #tl:before,#runs .day:before{background:var(--red)}#runs .day:before{width:20px;height:20px;left:-31px;box-shadow:0 0 0 5px var(--off)}
+#runs .ev{border-color:#d6c9c0}#runs .ev .t{color:var(--red)}#runs .tag{border-color:#8b7a73;color:#6d5d57}#runs .tag.v{border-color:var(--red);color:var(--red)}
+#runs .btn{background:var(--red);color:#fff}#runs .chip.btn{background:none;color:var(--red)}#runs h2{color:var(--red)}
+</style></head><body>
+<nav id="nav"><a class="logo" href="#top"><span class="lg"></span>AFTERPACE</a><div class="links"><a href="#runs">Runs</a><a href="#concept">Concept</a><a href="#community">Community</a><a href="#faq">FAQ</a></div><a class="btn" href="#runs">Join the next run</a><button id="burger" aria-label="Menu">MENU</button></nav>
+<div id="menu"><a href="#runs">Runs &amp; Events</a><a href="#concept">The Concept</a><a href="#community">Community</a><a href="#faq">FAQ</a></div>
+
+<header class="hero" id="top"><div class="rg a"></div><div class="rg b"></div><div class="bg" style="background-image:url(https://images.unsplash.com/photo-1771166388723-7b418d91e734?auto=format&fit=crop&w=1800&q=70)"></div>
+<span class="lab" style="position:relative;margin-bottom:12px">Singapore / Social running community</span>
+<h1><span><i>Run first.</i></span><span><i class="l">Drink after.</i></span></h1>
+<p>A social running crew for people who like the after-party as much as the run. Show up, move together, earn the round.</p>
+<div class="meta"><a class="btn" href="#runs">Next: Hawker Strides — Sat 9 Jan, 6PM</a><span class="lab">Scroll ↓</span></div></header>
+<div class="marq"><div>Run first ✦ Drink after ✦ Everyone’s welcome ✦ Run first ✦ Drink after ✦ Everyone’s welcome ✦ Run first ✦ Drink after ✦ Everyone’s welcome ✦ Not your usual run club ✦ Good people ✦ Better energy ✦</div></div>
+
+<section id="runs"><span class="lab">01 — Schedule</span><h2>Upcoming<br>runs</h2>
+<p class="note"><b>Sample data.</b> Every run, place and partner here is a placeholder for this concept.</p>
+<div class="wk" id="wk"></div>
+<div class="fl" id="fl"><button class="chip on" data-f="all">All dates</button><button class="chip" data-f="today">Today</button><button class="chip" data-f="week">This week</button><button class="chip" data-f="wknd">Weekend</button><span style="width:16px"></span><button class="chip on" data-c="all">Any type</button><button class="chip" data-c="Social">Social</button><button class="chip" data-c="Special">Special</button></div>
+<div id="tl"></div></section>
+
+<section id="concept"><div class="two"><div><span class="lab">02 — The concept</span><h2>Not a race.<br>A night out.</h2></div><div><p style="font-size:20px">Running is better when it brings people together. Music, bars, food and a crowd that’s there to meet each other — not to chase a PB.</p><p style="margin-top:14px;color:var(--grey)">Partner runs come with a post-run reward from the venue. <span class="tag">Sample copy</span></p></div></div>
+<div class="steps"><div><b>01</b><h3>Show up</h3><p>Pick a session that suits your pace.</p></div><div><b>02</b><h3>Move together</h3><p>Run, walk, sprint — everyone’s welcome.</p></div><div><b>03</b><h3>Earn your moment</h3><p>Celebrate with a post-run drink.</p></div><div><b>04</b><h3>Meet your people</h3><p>Stay for food, music and conversation.</p></div></div></section>
+
+<section id="community"><span class="lab">03 — Community</span><h2>Easy pace.<br>Good company.</h2>
+<div class="col"><div class="im" style="grid-column:span 7;grid-row:span 2"><img src="https://images.unsplash.com/photo-1691051446635-40cdfa582e39?auto=format&fit=crop&w=1200&h=1200&q=72" alt="Stand-in photo: friends toasting with beers"></div><div class="im" style="grid-column:span 5"><img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&h=900&q=72" alt="Stand-in photo: three runners on a road"></div><div class="im" style="grid-column:span 5"><img src="https://images.unsplash.com/photo-1541690049034-77d988e033ed?auto=format&fit=crop&w=900&h=600&q=72" alt="Stand-in photo: two runners"></div></div>
+<p style="margin-top:24px"><a class="btn" href="#">Follow [@handle]</a></p></section>
+
+<section><span class="lab">04 — Formats</span><h2>Ways to run</h2>
+<div class="fm"><div style="background:var(--off);color:var(--ink)"><span class="lab" style="color:var(--red)">Weekly</span><h3 style="font-size:40px">Social Run</h3><p>Wednesday 7PM. Easy pace, big group.</p></div><div style="background:#fff;color:var(--red)"><span class="lab" style="color:var(--red)">Partner</span><h3 style="font-size:40px">Bar &amp; venue runs</h3><p>Hawker Strides at a hawker-centre partner, 3 / 5 km.</p></div><div style="background:var(--char)"><span class="lab">Brand collab</span><h3 style="font-size:40px">Beat Runs</h3><p>Music-led sessions with partners.</p></div><div style="border:1px solid var(--lime)"><span class="lab">Annual</span><h3 style="font-size:40px;color:var(--lime)">Costume Bar Run</h3><p>Costumes, solo &amp; twin tickets.</p></div></div></section>
+
+<section class="faq" id="faq"><span class="lab">05 — FAQ</span><h2>Questions</h2><p class="note">Draft copy — all answers need organiser confirmation.</p>
+<details><summary>Do I need to be an experienced runner?</summary><p>Draft: No. Walk, jog or run at your pace.</p></details>
+<details><summary>Are the runs free?</summary><p>[Confirm] Some sessions are free; special events (e.g. the Costume Bar Run) use tickets.</p></details>
+<details><summary>Can I join alone?</summary><p>Draft: Yes — most people meet on the night.</p></details>
+<details><summary>Non-alcoholic options?</summary><p>[Confirm with organisers]</p></details></section>
+
+<section class="cta"><h2>Your next night out starts here.</h2><a class="btn" href="#runs">Find your next run</a></section>
+<footer><span class="logo"><span class="lg"></span>AFTERPACE</span><span class="lab">Homepage concept. Name, photos, partners and handles are placeholders.</span><span class="lab"><a href="#">Instagram [TBC]</a> · Telegram [TBC]</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+// Swap this array for a CMS / API later.
+const EVENTS=[
+{id:1,name:"Hawker Strides",date:"2027-01-09",time:"18:00",place:"[Hawker centre partner]",dist:"3 / 5 km",pace:"All paces",cat:"Special",src:"Featured",desc:"Run through the CBD and finish at the hawker centre. Supported by [drinks partner].",post:"Post-run round from the drinks partner [mechanic TBC]. Every runner gets a tote [TBC].",reg:"[Registration link TBC]"},
+{id:2,name:"Social Run",date:"2027-01-13",time:"19:00",place:"[Meeting point TBC]",dist:"[TBC]",pace:"Social",cat:"Social",src:"Sample",desc:"Weekly Wednesday social run at an easy pace.",post:"Drinks and hangs after.",reg:"[Registration link TBC]"},
+{id:3,name:"Saturday Shakeout",date:"2027-01-16",time:"18:00",place:"[Meeting point TBC]",dist:"[TBC]",pace:"Easy",cat:"Social",src:"Sample",desc:"Saturday evening session.",post:"[TBC]",reg:"[Registration link TBC]"},
+{id:4,name:"Social Run",date:"2027-01-20",time:"19:00",place:"[Meeting point TBC]",dist:"[TBC]",pace:"Social",cat:"Social",src:"Sample",desc:"Weekly Wednesday social run.",post:"Drinks and hangs after.",reg:"[Registration link TBC]"},
+{id:5,name:"Midweek Miles",date:"2027-01-20",time:"19:00",place:"[Meeting point TBC]",dist:"[TBC]",pace:"[TBC]",cat:"Social",src:"Sample",desc:"A second Wednesday option.",post:"[TBC]",reg:"[Registration link TBC]"}];
+const $=s=>document.querySelector(s),D=d=>new Date(d+"T00:00"),iso=d=>d.toLocaleDateString("en-CA");
+const today=iso(new Date()),dn=d=>D(d).toLocaleDateString("en-SG",{weekday:"long"}),dm=d=>D(d).toLocaleDateString("en-SG",{day:"numeric",month:"short"});
+let sel=null,f="all",c="all";
+const dates=[...new Set(EVENTS.map(e=>e.date))].sort();
+function inRange(e){const d=D(e.date),t=D(today),w=(d-t)/864e5;
+ if(f=="today")return e.date==today;if(f=="week")return w>=0&&w<7;if(f=="wknd")return[0,6].includes(d.getDay());return true}
+function render(){
+ $("#wk").innerHTML=dates.map(d=>`<button class="dt has ${sel==d?"on":""}" data-d="${d}"><small>${dn(d).slice(0,3).toUpperCase()}</small><b>${D(d).getDate()}</b><small>${D(d).toLocaleDateString("en-SG",{month:"short"}).toUpperCase()}</small></button>`).join("");
+ const list=EVENTS.filter(e=>inRange(e)&&(c=="all"||e.cat==c)&&(!sel||e.date==sel));
+ const by={};list.forEach(e=>(by[e.date]=by[e.date]||[]).push(e));
+ $("#tl").innerHTML=Object.keys(by).sort().map(d=>`<div class="day"><h3>${dn(d)}<small>${dm(d)}</small></h3>${by[d].map(e=>`<div class="ev" data-id="${e.id}"><div class="row"><span class="t">${e.time}</span><span class="n"><sup class="no">00${e.id}</sup>${e.name}</span><span class="tag ${e.src=="Featured"?"v":""}">${e.src}</span></div><div class="det"><div><div class="grid"><p><span class="lab">Meet</span><br>${e.place}</p><p><span class="lab">Distance</span><br>${e.dist}</p><p><span class="lab">Pace</span><br>${e.pace}</p><p><span class="lab">After</span><br>${e.post}</p></div><p>${e.desc}</p><p style="margin:14px 0"><a class="btn" href="#">${e.reg}</a> <a class="chip" style="display:inline-block;line-height:20px" href="https://www.google.com/maps/search/${encodeURIComponent(e.place.split("—")[0])}" target="_blank" rel="noopener">Directions</a></p><p class="lab">Bring: water, light layers, ID for drinks [confirm]</p></div></div></div>`).join("")}</div>`).join("")||`<p class="lab">No runs match — try another filter.</p>`;
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-d],[data-f],[data-c],.ev");if(!b)return;
+ if(b.dataset.d){sel=sel==b.dataset.d?null:b.dataset.d}
+ else if(b.dataset.f){f=b.dataset.f;sel=null;document.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("on",x==b))}
+ else if(b.dataset.c){c=b.dataset.c;document.querySelectorAll("[data-c]").forEach(x=>x.classList.toggle("on",x==b))}
+ else if(!e.target.closest("a")){b.classList.toggle("o");return}
+ render()});
+render();
+$("#burger").onclick=()=>{$("#menu").classList.toggle("o");$("#burger").textContent=$("#menu").classList.contains("o")?"CLOSE":"MENU"};
+document.querySelectorAll("#menu a").forEach(a=>a.onclick=()=>{$("#menu").classList.remove("o");$("#burger").textContent="MENU"});
+addEventListener("scroll",()=>$("#nav").classList.toggle("s",scrollY>40));
+if(window.gsap&&!matchMedia("(prefers-reduced-motion:reduce)").matches){gsap.registerPlugin(ScrollTrigger);
+ gsap.from(".hero h1 i",{yPercent:110,duration:1,stagger:.15,ease:"power4.out"});
+ gsap.from("#tl",{"--p":0,duration:1.4,ease:"none",scrollTrigger:{trigger:"#tl",start:"top 80%"}});
+ gsap.utils.toArray(".col .im img").forEach(i=>gsap.fromTo(i,{yPercent:-8,scale:1.15},{yPercent:8,ease:"none",scrollTrigger:{trigger:i,scrub:true}}));
+ gsap.from(".steps div",{opacity:0,y:40,stagger:.1,scrollTrigger:{trigger:".steps",start:"top 85%"}});}
+</script><style>.nx-chip{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;background:#11130F;color:#F1F0E8;padding:10px 12px;text-decoration:none;border:1px solid #353D32}.nx-chip b{width:7px;height:7px;background:#C5F36A}.nx-chip:hover{background:#C5F36A;color:#11130F}.nx-chip:focus-visible{outline:2px solid #C5F36A;outline-offset:3px}@media (max-width:767px){.nx-chip{bottom:72px;left:8px;font-size:10px;padding:8px 10px}}@media print{.nx-chip{display:none}}</style>
+<a class="nx-chip" href="/concepts/" target="_top"><b aria-hidden="true"></b>Design concept by Noah · not an official site</a>
+</body></html>

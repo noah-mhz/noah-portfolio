@@ -56,7 +56,9 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   Featured, under real names (Noah's call, 11 Dec 2026): NGÂN NAILS (`concepts/ngan-nails/`), UOHARU 魚治 (`concepts/uoharu/`,
   his single-file build; the restaurant's phone and map embed removed), Cloud & Coat (`concepts/cloud-and-coat/`, three directions
   copied from noah-mhz/cloud-and-coat without READMEs; labelled Concept). These three carry a fixed "Design concept by Noah · not an
-  official site" chip and noindex. More: Pixel Pull, Mochi's Card Nook (back on the list), Little Rösti, Common Table, Crumb & Kin.
+  official site" chip and noindex. More: Hippopotato (`concepts/hippopotato/`, real name, real photos/address/IG from Noah's draft; replaced Little Rösti, Noah 11 Dec 2026),
+  Pixel Pull, Mochi's Card Nook, Afterpace (`concepts/afterpace/`, anonymised social running club; Unsplash stand-in photos; the real club's
+  name, partners and handles must never appear), Common Table, Crumb & Kin. Little Rösti's files stay, unlinked (The Other Side uses them).
   Hover = live iframe preview (1440×900 scaled, made on first hover); click = viewer with Desktop / Phone.
   Homepage Concepts section: the three featured as posters in each concept's own palette/type (`.cfeat`; fonts loaded from the
   concepts' own files), live iframe on hover (fine pointers, motion allowed); the anonymised ones follow under "More concepts".
