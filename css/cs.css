@@ -38,9 +38,22 @@ p{margin:0}
 .masthead--scrolled{background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border-color:var(--line)}
 .masthead__inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px;transition:height .7s var(--ease)}
 .masthead--scrolled .masthead__inner{height:54px}
-.brand{text-decoration:none;font:700 22px/1 var(--sans);letter-spacing:-.01em;display:inline-flex;align-items:baseline;white-space:nowrap}
+.brand{text-decoration:none;font:700 22px/1 var(--sans);letter-spacing:-.01em;display:inline-flex;align-items:center;white-space:nowrap}
 .brand b{color:var(--copper)}
 .logo__rest{display:inline-block;clip-path:inset(-0.3em 0 -0.3em 0)}.logo__restin{display:inline-block}
+.lgo{display:inline-flex;align-items:center;height:1em}
+.lgo .logo__restin{display:inline-flex;align-items:center}
+.lgo .logo__m,.lgo .logo__l{display:inline-flex}
+.lg{display:block;height:.8em;fill:currentColor;overflow:visible}
+.lg-n{width:.6em;margin-right:.184em}.lg-s{width:.8em;fill:var(--copper)}.lg-a{width:.72em;margin-left:.168em}.lg-h{width:.6em;margin-left:.16em}
+.lg-s path{transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+.lgo .lg-t{animation:lg-t .9s cubic-bezier(.34,1.3,.64,1) .55s both}.lgo .lg-b{animation:lg-b .9s cubic-bezier(.34,1.3,.64,1) .55s both}
+@keyframes lg-t{from{transform:translateY(-4px)}}@keyframes lg-b{from{transform:translateY(4px)}}
+@media (hover:hover){.brand:hover .lg-t{transform:translateY(-1.6px)}.brand:hover .lg-b{transform:translateY(1.6px)}}
+.brand.is-folded .lg-s{width:.92em;height:.92em}
+.lg-s{transition:width .8s cubic-bezier(.87,0,.13,1),height .8s cubic-bezier(.87,0,.13,1)}
+@media (prefers-reduced-motion:reduce){.lgo .lg-t,.lgo .lg-b{animation:none}.lg-s,.lg-s path{transition:none}}
+
 .nav{display:flex;align-items:center;gap:14px}
 .nav a{font:500 12px/1 var(--mono);letter-spacing:.08em;text-decoration:none;padding:10px 0;position:relative}
 .nav a::after{content:'';position:absolute;left:0;right:0;bottom:4px;height:1px;background:var(--copper-ink);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}

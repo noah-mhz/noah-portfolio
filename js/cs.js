@@ -85,11 +85,12 @@
         const t = id === '#top' ? 0 : document.querySelector(id); if (t === null) return; e.preventDefault(); lenis.scrollTo(t, { offset: id === '#top' ? 0 : -72, duration: 1.4 }); });
     }
 
-    /* wordmark: NOAH. folds to N. once you scroll; hover opens it */
-    { const logo = document.querySelector('.brand'), rest = logo.querySelector('.logo__rest'), inner = logo.querySelector('.logo__restin'); let folded = false, held = false;
-      const set = (fold) => { const w = inner.getBoundingClientRect().width;
-        gsap.to(rest, { width: fold ? 0 : w, duration: fold ? .8 : .9, ease: 'expo.inOut', overwrite: true, onComplete: () => { if (!fold) gsap.set(rest, { clearProps: 'width' }); } });
-        gsap.to(inner, { x: fold ? -w : 0, duration: fold ? .8 : .9, ease: 'expo.inOut', overwrite: true }); };
+    /* wordmark: the lockup folds to the shutter mark once you scroll; hover opens it */
+    { const logo = document.querySelector('.brand'), parts = [...logo.querySelectorAll('.logo__rest')].map((r) => [r, r.querySelector('.logo__restin')]); let folded = false, held = false;
+      const set = (fold) => { const d = fold ? .8 : .9; logo.classList.toggle('is-folded', fold);
+        parts.forEach(([rest, inner]) => { const w = inner.getBoundingClientRect().width;
+          gsap.to(rest, { width: fold ? 0 : w, duration: d, ease: 'expo.inOut', overwrite: true, onComplete: () => { if (!fold) gsap.set(rest, { clearProps: 'width' }); } });
+          gsap.to(inner, { x: fold ? -w : 0, duration: d, ease: 'expo.inOut', overwrite: true }); }); };
       const sync = () => { const n = (lenis ? lenis.scroll : scrollY) > 120 && !held; if (n !== folded) { folded = n; set(n); } };
       addEventListener('scroll', sync, { passive: true }); sync();
       if (fine) { logo.addEventListener('pointerenter', () => { held = true; sync(); }); logo.addEventListener('pointerleave', () => { held = false; sync(); }); } }
