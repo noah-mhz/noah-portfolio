@@ -126,7 +126,7 @@
     /* square cursor replaces the native one; labels over screens; states by delegation (form, lightbox, tabs included) */
     if (fine) {
       root.classList.add('vc');
-      const cur = document.createElement('div'); cur.className = 'vcur'; cur.setAttribute('aria-hidden', 'true'); cur.innerHTML = '<div class="vcur__b"><span></span></div>'; document.body.append(cur);
+      const cur = document.createElement('div'); cur.className = 'vcur'; cur.setAttribute('aria-hidden', 'true'); cur.innerHTML = '<div class="vcur__b"><span></span></div><svg class="vcur__o" viewBox="0 0 32 32"><path class="vcur__t" d="M2.05 14.8A14 14 0 0 1 29.95 14.8H26.43A10.5 10.5 0 0 0 5.57 14.8Z"/><path class="vcur__m" d="M2.05 17.2A14 14 0 0 0 29.95 17.2H26.43A10.5 10.5 0 0 1 5.57 17.2Z"/></svg>'; document.body.append(cur);
       const lab = cur.querySelector('span');
       const cx = gsap.quickTo(cur, 'x', { duration: .12, ease: 'power3.out' }), cy = gsap.quickTo(cur, 'y', { duration: .12, ease: 'power3.out' });
       addEventListener('pointermove', (e) => { cx(e.clientX); cy(e.clientY); cur.classList.add('is-in'); }, { passive: true });

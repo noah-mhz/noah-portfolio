@@ -96,7 +96,9 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   (a font-size transition restarts the em width transitions every frame).
   Favicon / apple-touch-icon: lime shutter on #11130F. Colophon and 404 (v2) keep the old `noah■` logo.
   Custom cursor (homepage + case studies, fine pointers with motion allowed): `.vc` hides the native cursor everywhere; the
-  square `.vcur` (z-index above the form) takes link / text / label / pressed states by delegated `pointerover`. Reduced motion or
+  `.vcur` (z-index above the form) is the logo's shutter (`.vcur__o`, 18px, accent; Noah, 11 Dec 2026): over links it grows to 30px, turns
+  half a turn and its blades part; pressed, it shrinks and the blades close; text fields show the bar and labels the pill (`.vcur__b`).
+  States come from delegated `pointerover`. Reduced motion or
   no GSAP keeps the native cursor.
   Still in the v2 design: /colophon/, /404.html (base.css/site.css).
 - **v2**: the peach / deep teal / apricot design, kept on branch `v2`. Its notes below (Design system (v2), hero, travelling stop,
