@@ -85,14 +85,11 @@
         const t = id === '#top' ? 0 : document.querySelector(id); if (t === null) return; e.preventDefault(); lenis.scrollTo(t, { offset: id === '#top' ? 0 : -72, duration: 1.4 }); });
     }
 
-    /* wordmark: the lockup folds to the shutter mark once you scroll; hover opens it */
-    { const logo = document.querySelector('.brand'), parts = [...logo.querySelectorAll('.logo__rest')].map((r) => [r, r.querySelector('.logo__restin')]); let folded = false, held = false;
-      const set = (fold) => { const d = fold ? .8 : .9; logo.classList.toggle('is-folded', fold);
-        parts.forEach(([rest, inner]) => { const w = inner.getBoundingClientRect().width;
-          gsap.to(rest, { width: fold ? 0 : w, duration: d, ease: 'expo.inOut', overwrite: true, onComplete: () => { if (!fold) gsap.set(rest, { clearProps: 'width' }); } });
-          gsap.to(inner, { x: fold ? -w : 0, duration: d, ease: 'expo.inOut', overwrite: true }); }); };
+    /* wordmark: once you scroll, N, A, H are drawn into the shutter as it turns (CSS, .is-folded); hover opens it */
+    { const logo = document.querySelector('.brand'); let folded = false, held = false, first = true;
+      const set = (fold) => { if (first) { first = false; logo.classList.add('lg-now'); requestAnimationFrame(() => requestAnimationFrame(() => logo.classList.remove('lg-now'))); } logo.classList.toggle('is-folded', fold); };
       const sync = () => { const n = (lenis ? lenis.scroll : scrollY) > 120 && !held; if (n !== folded) { folded = n; set(n); } };
-      addEventListener('scroll', sync, { passive: true }); sync();
+      addEventListener('scroll', sync, { passive: true }); sync(); first = false;
       if (fine) { logo.addEventListener('pointerenter', () => { held = true; sync(); }); logo.addEventListener('pointerleave', () => { held = false; sync(); }); } }
 
     const prog = document.createElement('span'); prog.className = 'prog'; mast.append(prog);

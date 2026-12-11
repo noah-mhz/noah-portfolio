@@ -42,17 +42,30 @@ p{margin:0}
 .brand b{color:var(--copper)}
 .logo__rest{display:inline-block;clip-path:inset(-0.3em 0 -0.3em 0)}.logo__restin{display:inline-block}
 .lgo{display:inline-flex;align-items:center;height:1em}
+.lgo .logo__rest{clip-path:none;overflow:visible;transition:width .7s cubic-bezier(.76,0,.24,1)}
+.lgo .logo__rest:first-child{width:.784em}.lgo .logo__rest:last-child{width:1.648em}
 .lgo .logo__restin{display:inline-flex;align-items:center}
 .lgo .logo__m,.lgo .logo__l{display:inline-flex}
 .lg{display:block;height:.8em;fill:currentColor;overflow:visible}
 .lg-n{width:.6em;margin-right:.184em}.lg-s{width:.8em;fill:var(--copper)}.lg-a{width:.72em;margin-left:.168em}.lg-h{width:.6em;margin-left:.16em}
+/* fold: N, A, H are drawn into the shutter while it turns half a turn; the blades click shut */
+.lf{transition:translate .7s cubic-bezier(.76,0,.24,1),scale .7s cubic-bezier(.76,0,.24,1),opacity .45s ease;transform-origin:50% 50%}
+.lf-n{transition-delay:.14s}.lf-a{transition-delay:.2s}.lf-h{transition-delay:.26s}
+.brand.is-folded .lf{scale:.15;opacity:0;transition-timing-function:cubic-bezier(.55,0,.25,1),cubic-bezier(.55,0,.25,1),ease;transition-duration:.65s,.65s,.5s}
+.brand.is-folded .lf-n{translate:.1em 0;transition-delay:.12s}
+.brand.is-folded .lf-a{translate:-.928em 0;transition-delay:.06s}
+.brand.is-folded .lf-h{translate:-1.748em 0;transition-delay:0s}
+.brand.is-folded .logo__rest{width:0;transition-delay:.05s}
+.lg-s{transition:rotate .95s cubic-bezier(.65,0,.2,1),scale .95s cubic-bezier(.65,0,.2,1)}
+.brand.is-folded .lg-s{rotate:180deg;scale:1.15}
 .lg-s path{transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
 .lgo .lg-t{animation:lg-t .9s cubic-bezier(.34,1.3,.64,1) .55s both}.lgo .lg-b{animation:lg-b .9s cubic-bezier(.34,1.3,.64,1) .55s both}
+.brand.is-folded .lg-t{animation:lg-ct .5s cubic-bezier(.3,0,.2,1) .8s both}.brand.is-folded .lg-b{animation:lg-cb .5s cubic-bezier(.3,0,.2,1) .8s both}
 @keyframes lg-t{from{transform:translateY(-4px)}}@keyframes lg-b{from{transform:translateY(4px)}}
+@keyframes lg-ct{45%{transform:translateY(1.3px)}}@keyframes lg-cb{45%{transform:translateY(-1.3px)}}
 @media (hover:hover){.brand:hover .lg-t{transform:translateY(-1.6px)}.brand:hover .lg-b{transform:translateY(1.6px)}}
-.brand.is-folded .lg-s{width:.92em;height:.92em}
-.lg-s{transition:width .8s cubic-bezier(.87,0,.13,1),height .8s cubic-bezier(.87,0,.13,1)}
-@media (prefers-reduced-motion:reduce){.lgo .lg-t,.lgo .lg-b{animation:none}.lg-s,.lg-s path{transition:none}}
+.lg-now *{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){.lgo .lg-t,.lgo .lg-b,.brand.is-folded .lg-t,.brand.is-folded .lg-b{animation:none}.lgo *,.lg-s,.lg-s path{transition:none!important}}
 
 .nav{display:flex;align-items:center;gap:14px}
 .nav a{font:500 12px/1 var(--mono);letter-spacing:.08em;text-decoration:none;padding:10px 0;position:relative}

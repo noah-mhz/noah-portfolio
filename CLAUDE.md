@@ -89,7 +89,11 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   restyled by the alias tokens at the end of cs.css / inline in index.html (`--pink` etc. map to the accent).
   Logo (Noah, 11 Dec 2026): the Shutter lockup N◐AH (files in `assets/brand/`; the shutter replaces the O, two blades). Header markup is
   inline SVG (`.lgo`, `.lg-n/.lg-s/.lg-a/.lg-h`, CSS in index.html and cs.css): shutter in the accent (`--copper`), letters in the text colour;
-  blades settle on load and part on hover; past 120px N and AH fold away (`.logo__rest`, fold JS in index.html / cs.js) leaving the shutter.
+  blades settle on load and part on hover. Past 120px the JS only toggles `.brand.is-folded`; CSS does the rest: N, A, H (`.lf-n/.lf-a/.lf-h`)
+  slide into the shutter's centre, shrinking and fading (H first), the `.logo__rest` widths collapse (em widths .784 / 1.648), the shutter
+  turns half a turn and scales 1.15, then the blades click shut. Unfold reverses (O moves first, letters follow). Offsets are in em from the
+  lockup geometry (1 unit = .04em); change them if the letter widths change. Homepage shrinks the brand with `scale`, not font-size
+  (a font-size transition restarts the em width transitions every frame).
   Favicon / apple-touch-icon: lime shutter on #11130F. Colophon and 404 (v2) keep the old `noah■` logo.
   Custom cursor (homepage + case studies, fine pointers with motion allowed): `.vc` hides the native cursor everywhere; the
   square `.vcur` (z-index above the form) takes link / text / label / pressed states by delegated `pointerover`. Reduced motion or

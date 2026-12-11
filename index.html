@@ -128,32 +128,45 @@ body{padding-top:73px}
 .masthead--scrolled{background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border-color:var(--line);box-shadow:0 12px 30px -24px rgba(0,0,0,.55)}
 .masthead__inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px;transition:height .7s var(--ease)}
 .masthead--scrolled .masthead__inner{height:54px}
-.brand__name{transition:font-size .7s var(--ease)}
-.masthead--scrolled .brand__name{font-size:19px}
+.brand__name{transition:scale .7s var(--ease);transform-origin:0 50%}
+.masthead--scrolled .brand__name{scale:.864}
 .nav-link{transition:padding .7s var(--ease)}
 .masthead--scrolled .menu-toggle{height:38px}
 .menu-toggle{transition:height .7s var(--ease)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .brand__name{font:700 22px/1 var(--sans);letter-spacing:-.01em}
 .brand__name b{color:var(--copper)}
-.brand__name{display:inline-flex;align-items:baseline;white-space:nowrap}
+.brand__name{display:inline-flex;align-items:center;white-space:nowrap}
 /* wordmark (as on the main site): letters rise in, the full stop settles; on scroll NOAH folds to N. */
 .logo__m{display:inline-block;clip-path:inset(-0.3em -0.2em 0 -0.2em)}
 .logo__l{display:inline-block;animation:logo-rise 1.1s var(--ease) both;animation-delay:calc(.3s + var(--i,0) * .07s)}
 .logo__rest{display:inline-block;clip-path:inset(-0.3em 0 -0.3em 0);vertical-align:baseline}
 .logo__restin{display:inline-block}
 .lgo{display:inline-flex;align-items:center;height:1em}
+.lgo .logo__rest{clip-path:none;overflow:visible;transition:width .7s cubic-bezier(.76,0,.24,1)}
+.lgo .logo__rest:first-child{width:.784em}.lgo .logo__rest:last-child{width:1.648em}
 .lgo .logo__restin{display:inline-flex;align-items:center}
 .lgo .logo__m,.lgo .logo__l{display:inline-flex}
 .lg{display:block;height:.8em;fill:currentColor;overflow:visible}
 .lg-n{width:.6em;margin-right:.184em}.lg-s{width:.8em;fill:var(--copper)}.lg-a{width:.72em;margin-left:.168em}.lg-h{width:.6em;margin-left:.16em}
+/* fold: N, A, H are drawn into the shutter while it turns half a turn; the blades click shut */
+.lf{transition:translate .7s cubic-bezier(.76,0,.24,1),scale .7s cubic-bezier(.76,0,.24,1),opacity .45s ease;transform-origin:50% 50%}
+.lf-n{transition-delay:.14s}.lf-a{transition-delay:.2s}.lf-h{transition-delay:.26s}
+.brand.is-folded .lf{scale:.15;opacity:0;transition-timing-function:cubic-bezier(.55,0,.25,1),cubic-bezier(.55,0,.25,1),ease;transition-duration:.65s,.65s,.5s}
+.brand.is-folded .lf-n{translate:.1em 0;transition-delay:.12s}
+.brand.is-folded .lf-a{translate:-.928em 0;transition-delay:.06s}
+.brand.is-folded .lf-h{translate:-1.748em 0;transition-delay:0s}
+.brand.is-folded .logo__rest{width:0;transition-delay:.05s}
+.lg-s{transition:rotate .95s cubic-bezier(.65,0,.2,1),scale .95s cubic-bezier(.65,0,.2,1)}
+.brand.is-folded .lg-s{rotate:180deg;scale:1.15}
 .lg-s path{transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
 .lgo .lg-t{animation:lg-t .9s cubic-bezier(.34,1.3,.64,1) .55s both}.lgo .lg-b{animation:lg-b .9s cubic-bezier(.34,1.3,.64,1) .55s both}
+.brand.is-folded .lg-t{animation:lg-ct .5s cubic-bezier(.3,0,.2,1) .8s both}.brand.is-folded .lg-b{animation:lg-cb .5s cubic-bezier(.3,0,.2,1) .8s both}
 @keyframes lg-t{from{transform:translateY(-4px)}}@keyframes lg-b{from{transform:translateY(4px)}}
+@keyframes lg-ct{45%{transform:translateY(1.3px)}}@keyframes lg-cb{45%{transform:translateY(-1.3px)}}
 @media (hover:hover){.brand:hover .lg-t{transform:translateY(-1.6px)}.brand:hover .lg-b{transform:translateY(1.6px)}}
-.brand.is-folded .lg-s{width:.92em;height:.92em}
-.lg-s{transition:width .8s cubic-bezier(.87,0,.13,1),height .8s cubic-bezier(.87,0,.13,1)}
-@media (prefers-reduced-motion:reduce){.lgo .lg-t,.lgo .lg-b{animation:none}.lg-s,.lg-s path{transition:none}}
+.lg-now *{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){.lgo .lg-t,.lgo .lg-b,.brand.is-folded .lg-t,.brand.is-folded .lg-b{animation:none}.lgo *,.lg-s,.lg-s path{transition:none!important}}
 .logo__dot{display:inline-block;font-style:normal;animation:logo-settle .7s cubic-bezier(.34,1.2,.64,1) .75s both;transform-origin:50% 100%}
 @keyframes logo-rise{from{translate:0 110%}to{translate:0 0}}
 @keyframes logo-settle{0%{scale:0}60%{scale:1.35}100%{scale:1}}
@@ -178,7 +191,7 @@ body{padding-top:73px}
 </style>
 <header class="masthead" id="top">
   <div class="container masthead__inner">
-    <a href="#top" class="brand" data-logo aria-label="Noah, back to top"><span class="brand__name lgo" aria-hidden="true"><span class="logo__rest"><span class="logo__restin"><span class="logo__m"><span class="logo__l" style="--i:0"><svg class="lg lg-n" viewBox="0 0 15 20"><path d="M0 20V0h3.6l8.2 12.8V0H15v20h-3.6L3.2 7.2V20Z"/></svg></span></span></span></span><span class="logo__m"><span class="logo__l" style="--i:1"><svg class="lg lg-s" viewBox="0 0 20 20"><path class="lg-t" d="M.05 9A10 10 0 0 1 19.95 9H16.73A6.8 6.8 0 0 0 3.27 9Z"/><path class="lg-b" d="M.05 11A10 10 0 0 0 19.95 11H16.73A6.8 6.8 0 0 1 3.27 11Z"/></svg></span></span><span class="logo__rest"><span class="logo__restin"><span class="logo__m"><span class="logo__l" style="--i:2"><svg class="lg lg-a" viewBox="0 0 18 20"><path fill-rule="evenodd" d="M0 20 6.6 0h4.8L18 20h-3.5l-1.6-4.8H5.1L3.5 20ZM9 3.4 11.9 12H6.1Z"/></svg></span></span><span class="logo__m"><span class="logo__l" style="--i:3"><svg class="lg lg-h" viewBox="0 0 15 20"><path d="M0 0h3.2v8.4h8.6V0H15v20h-3.2v-8.4H3.2V20H0Z"/></svg></span></span></span></span></span></a>
+    <a href="#top" class="brand" data-logo aria-label="Noah, back to top"><span class="brand__name lgo" aria-hidden="true"><span class="logo__rest"><span class="logo__restin"><span class="logo__m lf lf-n"><span class="logo__l" style="--i:0"><svg class="lg lg-n" viewBox="0 0 15 20"><path d="M0 20V0h3.6l8.2 12.8V0H15v20h-3.6L3.2 7.2V20Z"/></svg></span></span></span></span><span class="logo__m"><span class="logo__l" style="--i:1"><svg class="lg lg-s" viewBox="0 0 20 20"><path class="lg-t" d="M.05 9A10 10 0 0 1 19.95 9H16.73A6.8 6.8 0 0 0 3.27 9Z"/><path class="lg-b" d="M.05 11A10 10 0 0 0 19.95 11H16.73A6.8 6.8 0 0 1 3.27 11Z"/></svg></span></span><span class="logo__rest"><span class="logo__restin"><span class="logo__m lf lf-a"><span class="logo__l" style="--i:2"><svg class="lg lg-a" viewBox="0 0 18 20"><path fill-rule="evenodd" d="M0 20 6.6 0h4.8L18 20h-3.5l-1.6-4.8H5.1L3.5 20ZM9 3.4 11.9 12H6.1Z"/></svg></span></span><span class="logo__m lf lf-h"><span class="logo__l" style="--i:3"><svg class="lg lg-h" viewBox="0 0 15 20"><path d="M0 0h3.2v8.4h8.6V0H15v20h-3.2v-8.4H3.2V20H0Z"/></svg></span></span></span></span></span></a>
     <nav class="nav-desktop" aria-label="Primary navigation">
       <a href="#work" class="nav-link">WORK</a><span class="nav-sep" aria-hidden="true">/</span>
       <a href="#services" class="nav-link">SERVICES</a><span class="nav-sep" aria-hidden="true">/</span>
@@ -1223,15 +1236,12 @@ addEventListener('DOMContentLoaded', () => {
     if (w) gsap.fromTo(w, { xPercent: 8 }, { xPercent: -8, ease: 'none', scrollTrigger: { trigger: w.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
-  /* Wordmark fold: the N ◑ AH lockup folds to the shutter mark past 120px; hover or focus opens it again */
+  /* Wordmark fold: past 120px N, A, H are drawn into the shutter as it turns (CSS, .is-folded); hover or focus opens it again */
   {
-    const logo = document.querySelector('[data-logo]'), parts = logo ? [...logo.querySelectorAll('.logo__rest')].map((r) => [r, r.querySelector('.logo__restin')]) : [];
+    const logo = document.querySelector('[data-logo]');
     if (logo) {
       let folded = false, held = false;
-      const set = (fold, instant) => { const d = instant ? 0 : fold ? .8 : .9; logo.classList.toggle('is-folded', fold);
-        parts.forEach(([rest, inner]) => { const w = inner.getBoundingClientRect().width;
-          gsap.to(rest, { width: fold ? 0 : w, duration: d, ease: 'expo.inOut', overwrite: true, onComplete: () => { if (!fold) gsap.set(rest, { clearProps: 'width' }); } });
-          gsap.to(inner, { x: fold ? -w : 0, duration: d, ease: 'expo.inOut', overwrite: true }); }); };
+      const set = (fold, instant) => { if (instant) { logo.classList.add('lg-now'); requestAnimationFrame(() => requestAnimationFrame(() => logo.classList.remove('lg-now'))); } logo.classList.toggle('is-folded', fold); };
       const should = () => (lenis ? lenis.scroll : scrollY) > 120 && !held;
       const sync = () => { const n = should(); if (n === folded) return; folded = n; set(folded); };
       let q = 0; addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(() => { q = 0; sync(); }); }, { passive: true });
