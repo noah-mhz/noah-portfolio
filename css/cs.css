@@ -9,6 +9,19 @@
 /* text selection in the brand pair: lime on near-black (dark), ultramarine on warm white (light) */
 ::selection{background:#C5F36A;color:#11130F}
 [data-theme=light] ::selection{background:#3449D8;color:#F4F1E9}
+/* section dots replace the scrollbar (js/dots.js; computers with a mouse, 1024px and up) */
+html.sdots-on{scrollbar-width:none}html.sdots-on::-webkit-scrollbar{display:none}
+.sdots{position:fixed;right:18px;top:50%;translate:0 -50%;z-index:70;display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.sdots button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:2px 0;font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sdots span{opacity:0;translate:6px 0;padding:4px 6px;background:#11130F;white-space:nowrap;pointer-events:none;transition:opacity .25s,translate .35s var(--ease)}
+.sdots i{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--muted);transition:height .45s var(--ease),border-radius .45s var(--ease),background-color .3s,border-color .3s}
+[data-theme=light] .sdots span{background:#F4F1E9}
+.sdots button:hover{color:var(--ink)}.sdots button:hover i{border-color:var(--ink)}
+.sdots button.is-cur{color:var(--ink)}.sdots button.is-cur i{height:20px;border-radius:5px;background:var(--copper);border-color:var(--copper)}
+.sdots:hover span,.sdots.is-moving .is-cur span,.sdots button:focus-visible span{opacity:1;translate:0 0}
+@media (max-width:1023px){.sdots{display:none}html.sdots-on{scrollbar-width:auto}html.sdots-on::-webkit-scrollbar{display:initial}}
+@media (prefers-reduced-motion:reduce){.sdots *{transition:none!important}}
+
 
 :root{--soft:color-mix(in srgb,var(--ink) 86%,var(--bg))}
 *{box-sizing:border-box;min-width:0}

@@ -107,6 +107,19 @@
 /* text selection in the brand pair: lime on near-black (dark), ultramarine on warm white (light) */
 ::selection{background:#C5F36A;color:#11130F}
 [data-theme=light] ::selection{background:#3449D8;color:#F4F1E9}
+/* section dots replace the scrollbar (js/dots.js; computers with a mouse, 1024px and up) */
+html.sdots-on{scrollbar-width:none}html.sdots-on::-webkit-scrollbar{display:none}
+.sdots{position:fixed;right:18px;top:50%;translate:0 -50%;z-index:70;display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.sdots button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:2px 0;font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sdots span{opacity:0;translate:6px 0;padding:4px 6px;background:#11130F;white-space:nowrap;pointer-events:none;transition:opacity .25s,translate .35s var(--ease)}
+.sdots i{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--muted);transition:height .45s var(--ease),border-radius .45s var(--ease),background-color .3s,border-color .3s}
+[data-theme=light] .sdots span{background:#F4F1E9}
+.sdots button:hover{color:var(--ink)}.sdots button:hover i{border-color:var(--ink)}
+.sdots button.is-cur{color:var(--ink)}.sdots button.is-cur i{height:20px;border-radius:5px;background:var(--copper);border-color:var(--copper)}
+.sdots:hover span,.sdots.is-moving .is-cur span,.sdots button:focus-visible span{opacity:1;translate:0 0}
+@media (max-width:1023px){.sdots{display:none}html.sdots-on{scrollbar-width:auto}html.sdots-on::-webkit-scrollbar{display:initial}}
+@media (prefers-reduced-motion:reduce){.sdots *{transition:none!important}}
+
 
 .slot1,.slot2,.slot3{background-color:var(--bg);color:var(--ink)}
 .slot1{--bg:var(--s1-bg)}.slot2{--bg:var(--s2-bg)}.slot3{--bg:var(--s3-bg)}
@@ -315,7 +328,7 @@ a.Dnum{text-decoration:none}
   .Dt{width:100%!important;height:auto!important;aspect-ratio:16/10}.Dcta{width:auto}.Dlede{font-size:13px}.Dlede br{display:none}
 }
 </style>
-<section class="hero dh" id="hero" aria-label="Introduction">
+<section class="hero dh" id="hero" data-dot="Intro" aria-label="Introduction">
  <div class="Dfit" id="Dfit"><div class="Dst" id="Dst">
 
   <a class="Dline Dnum" data-k="a" href="/work/ganko/" aria-label="Case 01: Ganko" style="left:74px;top:126px">01</a>
@@ -424,7 +437,7 @@ a.Dnum{text-decoration:none}
   <div class="container">
     <div class="section-header"><span class="mono-label accent">Selected work</span><h2 id="work-heading" class="visually-hidden">Selected work</h2><span class="mono-label">Four sites, designed and built by me</span></div>
 
-    <article class="project project--ganko" aria-labelledby="proj-ganko">
+    <article class="project project--ganko" data-dot="Ganko" aria-labelledby="proj-ganko">
       <div class="project__left">
         <span class="project__num" data-parallax="-20">01</span>
         <h3 id="proj-ganko" class="project__title">Ganko</h3>
@@ -438,7 +451,7 @@ a.Dnum{text-decoration:none}
       </div>
     </article>
 
-    <article class="project project--luumens surface-forest slot1" aria-labelledby="proj-luumens">
+    <article data-dot="Luumens" class="project project--luumens surface-forest slot1" aria-labelledby="proj-luumens">
       <div class="project__left">
         <figure class="plate plate--primary reveal-clip" data-reveal data-parallax="-22"><div class="plate__frame plate__frame--landscape"><img src="/assets/images/home/luumens-a.webp" alt="The Luumens homepage hero" width="1200" height="750" loading="lazy"></div><figcaption class="plate__tag">Primary plate // luumens.com</figcaption></figure>
       </div>
@@ -452,7 +465,7 @@ a.Dnum{text-decoration:none}
       </div>
     </article>
 
-    <article class="project project--voyagaer" aria-labelledby="proj-voyagaer">
+    <article class="project project--voyagaer" data-dot="Voyagaer" aria-labelledby="proj-voyagaer">
       <span class="project__watermark" aria-hidden="true" data-parallax="-32">03</span>
       <div class="project__top-bar">
         <h3 id="proj-voyagaer" class="project__title">Voyagaer</h3>
@@ -468,7 +481,7 @@ a.Dnum{text-decoration:none}
       </div>
     </article>
 
-    <article class="project project--industmarine blueprint-grid" aria-labelledby="proj-industmarine">
+    <article data-dot="Industmarine" class="project project--industmarine blueprint-grid" aria-labelledby="proj-industmarine">
       <div class="project__left">
         <span class="project__num" data-parallax="-18">04</span>
         <h3 id="proj-industmarine" class="project__title">Industmarine</h3>
@@ -604,7 +617,7 @@ a.Dnum{text-decoration:none}
   <div hidden><p data-tip="0" data-for="For businesses that need a proper online presence.">From first sketch to a launched site.</p><p data-tip="1" data-for="For businesses that have outgrown their site.">Clearer navigation, better content, consistent on every screen.</p><p data-tip="2" data-for="For when a template won't do.">Hand-coded pages, motion and interactive components.</p><p data-tip="3" data-for="For a site you already have.">New pages, layout and content updates, performance and new features.</p></div>
 </section>
 
-<section class="services" id="services" aria-labelledby="services-heading">
+<section class="services" id="services" data-dot="Services" aria-labelledby="services-heading">
   <div class="container">
     <div class="section-header section-header--split">
       <div><span class="mono-label accent">Services</span><h2 id="services-heading" class="section-title">Services</h2></div>
@@ -670,7 +683,7 @@ a.Dnum{text-decoration:none}
 @media (max-width:1023px){.contact-sheet{grid-template-columns:1fr}}
 @media (max-width:520px){.concept-item--support{grid-template-columns:1fr}}
 </style>
-<section class="concepts surface-forest slot2" id="concepts" aria-labelledby="concepts-heading">
+<section class="concepts surface-forest slot2" id="concepts" data-dot="Concepts" aria-labelledby="concepts-heading">
   <div class="container">
     <div class="section-header section-header--split">
       <div><span class="mono-label accent">Concepts</span><h2 id="concepts-heading" class="section-title">Concepts</h2></div>
@@ -735,7 +748,7 @@ a.Dnum{text-decoration:none}
 @media (max-width:1023px){.experience__intro{grid-template-columns:1fr}.matrix{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:600px){.exp-list__item{grid-template-columns:1fr;gap:10px}.matrix{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="experience" id="experience" aria-labelledby="experience-heading">
+<section class="experience" id="experience" data-dot="Experience" aria-labelledby="experience-heading">
   <div class="container">
     <div class="section-header"><span class="mono-label accent">Experience</span><h2 id="experience-heading" class="visually-hidden">Experience</h2><span class="mono-label">2021 — now</span></div>
     <div class="experience__intro">
@@ -773,7 +786,7 @@ a.Dnum{text-decoration:none}
 .colophon__nav span{color:var(--line)}
 </style>
 </main>
-<footer class="contact-footer slot3" id="contact">
+<footer class="contact-footer slot3" id="contact" data-dot="Contact">
   <div class="container">
     <div class="section-header"><span class="mono-label accent">Start a conversation</span><span class="mono-label">Singapore</span></div>
     <div class="contact-footer__cta-wrap">
@@ -1494,5 +1507,6 @@ addEventListener('DOMContentLoaded', async () => {
 </script>
 <script src="/js/contact.js" defer></script>
 <script src="/js/iris.js" defer></script>
+<script src="/js/dots.js" defer></script>
 </body>
 </html>

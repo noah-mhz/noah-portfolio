@@ -118,6 +118,12 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   cursor's colour (rgb distance < 110) the cursor takes the ink for that ground instead (`is-clash`, `--ic`: #11130F on light, #F4F1E9 on dark). CSS inline in index.html and in cs.css (identical blocks). Reduced motion or no GSAP
   keeps the native cursor.
   Text selection (`::selection`, index.html + cs.css): lime #C5F36A with #11130F text in dark, ultramarine #3449D8 with #F4F1E9 in light.
+  Section dots (Noah, 11 Dec 2026; `js/dots.js`, CSS in index.html + cs.css): on fine pointers at 1024px+ the scrollbar is hidden
+  (`html.sdots-on`) and a column of dots down the right edge stands in, one per `[data-dot="Name"]` (homepage: Intro, the four projects,
+  Services, Concepts, Experience, Contact; case studies: Intro + their sections + Next; concepts: Intro, Featured, More, About, Next).
+  The current one becomes an accent pill and shows its name while scrolling (`.is-moving`, 1.2 s); hover shows all names; click scrolls
+  there via Lenis (Voyagaer's closed tab panels open through their tab first; closed panels never count as current). New pages: add
+  `data-dot` to their sections and the dots.js tag.
   Iris page change (`js/iris.js`, v3 pages, motion allowed): internal link clicks grow the accent from the pointer to cover the screen;
   sessionStorage `noah-iris` + the head snippet (`html.iris-in::after`) keep the cover at first paint, then the page opens out of the
   header shutter (mask hole on registered `--ir`). Skips hash links, new tabs, `[data-pf-open]`, `[data-no-iris]`, files and
