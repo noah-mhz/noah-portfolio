@@ -77,6 +77,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');var t;try{t=localStorage.getItem('noah-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('gsw')</script>
+<script>try{var ir=JSON.parse(sessionStorage.getItem('noah-iris')||'null');sessionStorage.removeItem('noah-iris');if(ir&&Date.now()-ir.t<5000&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('iris-in');document.documentElement.style.setProperty('--iris',ir.c)}}catch(e){}</script><style>html.iris-in::after{content:'';position:fixed;inset:0;z-index:2147483646;background:var(--iris)}</style>
 <style>
 /* VOICE: editorial exhibition catalogue, quiet and exact.
    IDEA: a printed portfolio spread — plates, captions, service cards that act out each service.
@@ -796,26 +797,23 @@ a.Dnum{text-decoration:none}
 .prog{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--copper);transform:scaleX(0);transform-origin:left;pointer-events:none}
 /* square cursor: the page's full stop; becomes a label over work */
 .vc,.vc *{cursor:none!important}
-.vcur{position:fixed;left:0;top:0;z-index:2147483600;pointer-events:none;will-change:transform;opacity:0;transition:opacity .3s}
-.vcur.is-in{opacity:1}
-.vcur__b{position:absolute;left:0;top:0;translate:-50% -50%;width:10px;height:10px;background:var(--copper);display:grid;place-items:center;overflow:hidden;transition:width .45s var(--ease),height .45s var(--ease),background-color .3s,border-color .3s;border:1px solid var(--copper)}
-.vcur__b span{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--on);white-space:nowrap;opacity:0;transition:opacity .2s}
-.vcur.is-link .vcur__b{width:28px;height:28px;background:transparent;border-color:var(--ink)}
-.vcur.is-text .vcur__b{width:2px;height:24px;border:0;background:var(--ink)}
-.vcur.is-down .vcur__b{scale:.75}
-.vcur__b{transition:width .45s var(--ease),height .45s var(--ease),background-color .3s,border-color .3s,scale .2s var(--ease)}
-.vcur.is-label .vcur__b{width:var(--lw,120px);height:34px}
-.vcur.is-label .vcur__b span{opacity:1;transition-delay:.15s}
+@property --bo{syntax:'<length>';inherits:true;initial-value:0px}
+.vcur{position:fixed;left:0;top:0;z-index:2147483600;pointer-events:none;will-change:transform;opacity:0;--cc:var(--copper);--bo:0px;transition:opacity .3s,--bo .45s cubic-bezier(.34,1.56,.64,1)}
+.vcur.is-in{opacity:1}.vcur.is-media{mix-blend-mode:difference}
+.vcur__b{position:absolute;left:0;top:0;translate:-50% -50%;width:2px;height:24px;background:var(--cc);opacity:0;scale:1 .3;transition:opacity .2s,scale .3s var(--ease)}
+.vcur.is-text .vcur__b{opacity:1;scale:1}
+.vcur__o{position:absolute;left:0;top:0;width:var(--os,18px);height:var(--os,18px);translate:-50% -50%;transition:width .45s var(--ease),height .45s var(--ease),rotate .7s cubic-bezier(.65,0,.2,1),scale .25s var(--ease),opacity .2s}
+.vcur__tilt{position:absolute;inset:0}
+.vcur__tilt svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--cc);overflow:visible;transition:fill .3s}
+.vcur__t{translate:0 calc(-1 * (var(--bo) + var(--sp,0px)))}.vcur__m{translate:0 calc(var(--bo) + var(--sp,0px))}
+.vcur.is-link{--bo:2px}.vcur.is-link .vcur__o{--os:30px;rotate:180deg}
+.vcur.is-label{--bo:6px}.vcur.is-label .vcur__o{--os:var(--vw,90px)}
+.vcur.is-down{--bo:-1px;transition:opacity .3s,--bo .08s ease-out}.vcur.is-down .vcur__o{scale:.82}
+.vcur.is-text .vcur__o{opacity:0;scale:.4}
+.vcur__l{position:absolute;left:50%;top:50%;translate:-50% -50%;font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cc);white-space:nowrap;opacity:0;transition:opacity .2s}
+.vcur.is-label .vcur__l{opacity:1;transition-delay:.18s}
+.vcur__r{position:absolute;inset:0;border:1.5px solid var(--cc);border-radius:50%;opacity:0}
 .vc .project .plate,.vc .concept-item .plate,.vc .dh .Dt,.vc .dh .Dt__a{cursor:none}
-/* cursor = the logo's shutter: blades part and it turns over links, close when pressed; text and labels keep the bar and pill */
-.vcur__o{position:absolute;left:0;top:0;width:18px;height:18px;translate:-50% -50%;fill:var(--copper);overflow:visible;transition:width .45s var(--ease),height .45s var(--ease),rotate .7s cubic-bezier(.65,0,.2,1),scale .25s var(--ease),opacity .2s}
-.vcur__o path{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
-.vcur.is-link .vcur__o{width:30px;height:30px;rotate:180deg}
-.vcur.is-link .vcur__t{transform:translateY(-2.2px)}.vcur.is-link .vcur__m{transform:translateY(2.2px)}
-.vcur.is-down .vcur__o{scale:.8}.vcur.is-down .vcur__t{transform:translateY(1px)}.vcur.is-down .vcur__m{transform:translateY(-1px)}
-.vcur.is-text .vcur__o,.vcur.is-label .vcur__o{opacity:0;scale:.4}
-.vcur:not(.is-text):not(.is-label) .vcur__b{width:0;height:0;border-width:0;opacity:0}
-.vcur.is-link .vcur__b{background:transparent}
 
 /* hero → work: the Ganko screenshot travels from the drawing to its plate */
 .hand{position:fixed;left:0;top:0;z-index:6;overflow:hidden;pointer-events:none;background:var(--bg-2);visibility:hidden;will-change:transform,width,height}
@@ -1026,6 +1024,7 @@ html .pf__panel{font-family:var(--sans)}html .pf .mono,html .pf__close,html .pf_
 }
 </script>
 
+<script src="/js/cursor.js"></script>
 <script>
 /* Motion layer. Runs only when motion is allowed (html.gsw from the head script) and GSAP loaded; otherwise the
    IntersectionObserver reveals in the main script take over and nothing stays hidden. */
@@ -1413,31 +1412,26 @@ addEventListener('DOMContentLoaded', () => {
   /* 11 + 12 · Shutter cursor (the logo's O) and concept previews */
   if (fine) {
     root.classList.add('vc');
-    const cur = document.createElement('div'); cur.className = 'vcur'; cur.setAttribute('aria-hidden', 'true'); cur.innerHTML = '<div class="vcur__b"><span></span></div><svg class="vcur__o" viewBox="0 0 32 32"><path class="vcur__t" d="M2.05 14.8A14 14 0 0 1 29.95 14.8H26.43A10.5 10.5 0 0 0 5.57 14.8Z"/><path class="vcur__m" d="M2.05 17.2A14 14 0 0 0 29.95 17.2H26.43A10.5 10.5 0 0 1 5.57 17.2Z"/></svg>'; document.body.append(cur);
-    const lab = cur.querySelector('span'), box = cur.querySelector('.vcur__b');
-    const cx = gsap.quickTo(cur, 'x', { duration: .12, ease: 'power3.out' }), cy = gsap.quickTo(cur, 'y', { duration: .12, ease: 'power3.out' });
+    const C = NoahCursor.init(), cur = C.el;
     const prev = document.createElement('div'); prev.className = 'cprev'; prev.setAttribute('aria-hidden', 'true'); prev.innerHTML = '<img alt="">'; document.body.append(prev);
     const pimg = prev.querySelector('img'), px = gsap.quickTo(prev, 'x', { duration: .7, ease: 'power3.out' }), py = gsap.quickTo(prev, 'y', { duration: .7, ease: 'power3.out' }), pr = gsap.quickTo(prev, 'rotation', { duration: .6, ease: 'power3.out' });
     let lx = 0, prevOn = false;
-    addEventListener('pointermove', (e) => { cx(e.clientX); cy(e.clientY); cur.classList.add('is-in');
+    addEventListener('pointermove', (e) => {
       if (prevOn) { px(e.clientX - prev.offsetWidth - 32); py(e.clientY - prev.offsetHeight / 2); pr(gsap.utils.clamp(-10, 10, (e.clientX - lx) * .9)); }
       lx = e.clientX; }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => cur.classList.remove('is-in'));
-    const label = (t) => { lab.textContent = t; cur.style.setProperty('--lw', (t.length * 7.4 + 30) + 'px'); cur.classList.add('is-label'); };
-    const clear = () => cur.classList.remove('is-label');
+    const label = C.label, clear = C.clear;
     $$('.project .plate, .concept-item .plate, .dh .Dt, .cfeat__poster').forEach((p) => {
       const link = p.closest('a') || p.querySelector('a') || (p.closest('.project') && p.closest('.project').querySelector('.case-link'));
       if (!link) return;
       p.addEventListener('pointerenter', () => { if (p.matches('.Dt')) { const r = p.getBoundingClientRect(); label(`${Math.round(r.width)} × ${Math.round(r.height)} · View`); } else label(p.closest('.cfeat') ? 'Open ↗' : p.closest('.concept-item') ? 'Open concepts' : 'View case ↗'); });
       p.addEventListener('pointerleave', clear);
-      if (!p.closest('a') && !p.querySelector('a')) p.addEventListener('click', () => { location.href = link.href; });
+      if (!p.closest('a') && !p.querySelector('a')) p.addEventListener('click', (e) => { window.NoahIris ? NoahIris.go(link.href, e) : (location.href = link.href); });
     });
     /* native cursor is hidden everywhere (.vc); the shutter takes its states by delegation, so the project form works too */
     document.addEventListener('pointerover', (e) => { const t = e.target;
       const txt = t.closest && t.closest('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]), textarea, [contenteditable=true]');
       const lnk = !txt && t.closest && t.closest('a, button, select, label, summary, [role=tab], [role=radio], [tabindex="0"], input[type=checkbox], input[type=radio], input[type=range]');
       cur.classList.toggle('is-text', !!txt); cur.classList.toggle('is-link', !!lnk && !lnk.closest('.plate') && !lnk.closest('.Dt')); });
-    addEventListener('pointerdown', () => cur.classList.add('is-down')); addEventListener('pointerup', () => cur.classList.remove('is-down'));
     $$('.concept-item--support').forEach((it) => { const im = it.querySelector('img');
       it.addEventListener('pointerenter', (e) => { pimg.src = im.currentSrc || im.src; prevOn = true; gsap.set(prev, { x: e.clientX - prev.offsetWidth - 32, y: e.clientY - prev.offsetHeight / 2 }); gsap.to(prev, { opacity: 1, scale: 1, duration: .5, ease: 'expo.out', overwrite: 'auto' }); });
       it.addEventListener('pointerleave', () => { prevOn = false; gsap.to(prev, { opacity: 0, scale: .9, duration: .35, ease: 'power3.in', overwrite: 'auto' }); pr(0); }); });
@@ -1448,5 +1442,6 @@ addEventListener('DOMContentLoaded', () => {
 });
 </script>
 <script src="/js/contact.js" defer></script>
+<script src="/js/iris.js" defer></script>
 </body>
 </html>

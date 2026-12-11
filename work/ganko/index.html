@@ -15,6 +15,7 @@
 <meta name="theme-color" content="#11130F">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300..700&family=Montserrat:wght@400..700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');var t;try{t=localStorage.getItem('noah-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('gsw')</script>
+<script>try{var ir=JSON.parse(sessionStorage.getItem('noah-iris')||'null');sessionStorage.removeItem('noah-iris');if(ir&&Date.now()-ir.t<5000&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('iris-in');document.documentElement.style.setProperty('--iris',ir.c)}}catch(e){}</script><style>html.iris-in::after{content:'';position:fixed;inset:0;z-index:2147483646;background:var(--iris)}</style>
 <link rel="stylesheet" href="/css/cs.css">
 <link rel="stylesheet" href="/css/cs-ganko.css">
 <link rel="stylesheet" href="/css/contact.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/css/contact.css"></noscript>
@@ -73,8 +74,10 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="/js/cursor.js"></script>
 <script src="/js/cs.js"></script>
 <script src="/js/contact.js" defer></script>
+<script src="/js/iris.js" defer></script>
 <script>addEventListener('case:ready', () => { const t = document.querySelector('.g-thread i'); if (t) gsap.to(t, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.g-story', start: 'top 60%', end: 'bottom 70%', scrub: .6 } }); });</script>
 </body>
 </html>

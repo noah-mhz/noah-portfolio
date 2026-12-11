@@ -14,6 +14,7 @@
 <meta name="theme-color" content="#11130F">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300..700&family=Source+Sans+3:wght@200..600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');var t;try{t=localStorage.getItem('noah-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('gsw')</script>
+<script>try{var ir=JSON.parse(sessionStorage.getItem('noah-iris')||'null');sessionStorage.removeItem('noah-iris');if(ir&&Date.now()-ir.t<5000&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('iris-in');document.documentElement.style.setProperty('--iris',ir.c)}}catch(e){}</script><style>html.iris-in::after{content:'';position:fixed;inset:0;z-index:2147483646;background:var(--iris)}</style>
 <link rel="stylesheet" href="/css/cs.css">
 <link rel="stylesheet" href="/css/cs-industmarine.css">
 <link rel="stylesheet" href="/css/contact.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/css/contact.css"></noscript>
@@ -80,8 +81,10 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="/js/cursor.js"></script>
 <script src="/js/cs.js"></script>
 <script src="/js/contact.js" defer></script>
+<script src="/js/iris.js" defer></script>
 <script>addEventListener('case:ready', () => { document.querySelectorAll('.im-rule').forEach((r) => gsap.fromTo(r, { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: r, start: 'top 90%', once: true } }));
   document.querySelectorAll('.im-num').forEach((n) => { const v = +n.textContent; const o = { v: 0 }; gsap.to(o, { v, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: n, start: 'top 90%', once: true }, onUpdate: () => { n.textContent = Math.round(o.v); } }); }); });</script>
 </body>

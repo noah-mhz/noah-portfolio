@@ -96,10 +96,16 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   (a font-size transition restarts the em width transitions every frame).
   Favicon / apple-touch-icon: lime shutter on #11130F. Colophon and 404 (v2) keep the old `noah■` logo.
   Custom cursor (homepage + case studies, fine pointers with motion allowed): `.vc` hides the native cursor everywhere; the
-  `.vcur` (z-index above the form) is the logo's shutter (`.vcur__o`, 18px, accent; Noah, 11 Dec 2026): over links it grows to 30px, turns
-  half a turn and its blades part; pressed, it shrinks and the blades close; text fields show the bar and labels the pill (`.vcur__b`).
-  States come from delegated `pointerover`. Reduced motion or
-  no GSAP keeps the native cursor.
+  `.vcur` is the logo's shutter, built by `js/cursor.js` (`NoahCursor.init()` from index.html / cs.js; pages only toggle is-link /
+  is-text and call label/clear). One self-stopping rAF loop: the gap tilts to the direction of travel and the blades part with speed
+  (`.vcur__tilt` rotate + `--sp`). Click = capture (blades snap shut via registered `--bo`, ring `.vcur__r` expands). Labels = viewfinder
+  (O grows to `--vw`, text in the gap). Colour by what's under it: #3449D8 on light, #C5F36A on dark, white + difference over media
+  (re-checked on pointerover and after scroll). CSS inline in index.html and in cs.css (identical blocks). Reduced motion or no GSAP
+  keeps the native cursor.
+  Iris page change (`js/iris.js`, v3 pages, motion allowed): internal link clicks grow the accent from the pointer to cover the screen;
+  sessionStorage `noah-iris` + the head snippet (`html.iris-in::after`) keep the cover at first paint, then the page opens out of the
+  header shutter (mask hole on registered `--ir`). Skips hash links, new tabs, `[data-pf-open]`, `[data-no-iris]`, files and
+  defaultPrevented clicks (the concepts viewer). Only v3 targets get the arrival flag. New v3 pages need the head snippet + both scripts.
   Still in the v2 design: /colophon/, /404.html (base.css/site.css).
 - **v2**: the peach / deep teal / apricot design, kept on branch `v2`. Its notes below (Design system (v2), hero, travelling stop,
   page transitions, gallery engine) describe that branch and the pages still on it.

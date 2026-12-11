@@ -123,23 +123,18 @@
     gsap.fromTo('.next > .container', { yPercent: -22 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.next', start: 'top bottom', end: () => document.querySelector('.next').offsetHeight > innerHeight ? 'top top' : 'bottom bottom', scrub: true } });
 
     addEventListener('tabs:change', (e) => { $$('[data-plate] .plate__f, [data-plate].plate__f, .rv', e.detail.panel).forEach((el) => gsap.set(el, { clearProps: 'clipPath,opacity,visibility,transform' })); $$('[data-plate] img', e.detail.panel).forEach((i) => gsap.set(i, { scale: 1.02 })); });
-    /* square cursor replaces the native one; labels over screens; states by delegation (form, lightbox, tabs included) */
+    /* shutter cursor (js/cursor.js) replaces the native one; labels over screens; states by delegation (form, lightbox, tabs included) */
     if (fine) {
       root.classList.add('vc');
-      const cur = document.createElement('div'); cur.className = 'vcur'; cur.setAttribute('aria-hidden', 'true'); cur.innerHTML = '<div class="vcur__b"><span></span></div><svg class="vcur__o" viewBox="0 0 32 32"><path class="vcur__t" d="M2.05 14.8A14 14 0 0 1 29.95 14.8H26.43A10.5 10.5 0 0 0 5.57 14.8Z"/><path class="vcur__m" d="M2.05 17.2A14 14 0 0 0 29.95 17.2H26.43A10.5 10.5 0 0 1 5.57 17.2Z"/></svg>'; document.body.append(cur);
-      const lab = cur.querySelector('span');
-      const cx = gsap.quickTo(cur, 'x', { duration: .12, ease: 'power3.out' }), cy = gsap.quickTo(cur, 'y', { duration: .12, ease: 'power3.out' });
-      addEventListener('pointermove', (e) => { cx(e.clientX); cy(e.clientY); cur.classList.add('is-in'); }, { passive: true });
-      document.documentElement.addEventListener('pointerleave', () => cur.classList.remove('is-in'));
+      const C = NoahCursor.init(), cur = C.el;
       document.addEventListener('pointerover', (e) => { const t = e.target; if (!t.closest) return;
         const shot = t.closest('.shot'), next = t.closest('.next__big');
         const txt = t.closest('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]), textarea, [contenteditable=true]');
         const lnk = !txt && !shot && !next && t.closest('a, button, select, label, summary, [role=tab], [role=radio], [tabindex="0"], input[type=checkbox], input[type=radio], input[type=range]');
         const ba = t.closest('.ba');
         const lbl = shot ? 'Open ↗' : next ? 'Next ↗' : ba ? '← Drag →' : '';
-        if (lbl) { lab.textContent = lbl; cur.style.setProperty('--lw', (lbl.length * 7.4 + 30) + 'px'); }
-        cur.classList.toggle('is-label', !!lbl); cur.classList.toggle('is-text', !!txt); cur.classList.toggle('is-link', !!lnk && !lbl); });
-      addEventListener('pointerdown', () => cur.classList.add('is-down')); addEventListener('pointerup', () => cur.classList.remove('is-down'));
+        if (lbl) { if (cur.dataset.l !== lbl) C.label(lbl); } else if (cur.classList.contains('is-label')) C.clear(); cur.dataset.l = lbl;
+        cur.classList.toggle('is-text', !!txt); cur.classList.toggle('is-link', !!lnk && !lbl); });
     }
     dispatchEvent(new CustomEvent('case:ready', { detail: { gsap, lenis, fine, SX: hasSplit ? SX : null } }));
     document.fonts.ready.then(() => ScrollTrigger.refresh()); addEventListener('load', () => ScrollTrigger.refresh());
