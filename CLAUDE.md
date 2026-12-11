@@ -103,7 +103,9 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   is-text and call label/clear). One self-stopping rAF loop: the gap tilts to the direction of travel and the blades part with speed
   (`.vcur__tilt` rotate + `--sp`). Click = capture (blades snap shut via registered `--bo`, ring `.vcur__r` expands). Labels = viewfinder
   (O grows to `--vw`, text in the gap). Colour by what's under it: #3449D8 on light, #C5F36A on dark, white + difference over media
-  (re-checked on pointerover and after scroll). CSS inline in index.html and in cs.css (identical blocks). Reduced motion or no GSAP
+  (re-checked on pointerover and after scroll). Middle-button scroll (Noah, 11 Dec 2026): middle press + drag, or a middle click then move,
+  scrolls by distance from the press point (`.vcur-a` ring marks it); the top blade lifts going up, the bottom drops going down (`--su`/`--sd`);
+  release after a drag, any click or Esc stops; middle-clicks on links keep the browser default. CSS inline in index.html and in cs.css (identical blocks). Reduced motion or no GSAP
   keeps the native cursor.
   Iris page change (`js/iris.js`, v3 pages, motion allowed): internal link clicks grow the accent from the pointer to cover the screen;
   sessionStorage `noah-iris` + the head snippet (`html.iris-in::after`) keep the cover at first paint, then the page opens out of the
