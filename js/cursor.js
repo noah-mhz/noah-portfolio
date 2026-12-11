@@ -4,12 +4,13 @@
    - Labels: the O grows into a viewfinder and the label sits in the gap between the blades.
    - Colour by what is under it: ultramarine on light, lime on dark, inverted (difference) over images.
    - Middle-button scroll: press the middle button and drag (or click it once and move); the page scrolls faster the further you
-     go from where you pressed, a small ring marks that point, and the O's split opens up or down to show the direction and speed.
+     go from where you pressed, and the O's split slides up or down with the direction (both blades are the full ring, clipped at --gy).
      Click again, release after a drag, or press Esc to stop. Middle-clicks on links keep the browser's own behaviour (new tab).
    Pages toggle is-link / is-text on the element and call label(t) / clear(). */
 (() => {
-  const TOP = 'M2.05 14.8A14 14 0 0 1 29.95 14.8H26.43A10.5 10.5 0 0 0 5.57 14.8Z';
-  const BOT = 'M2.05 17.2A14 14 0 0 0 29.95 17.2H26.43A10.5 10.5 0 0 1 5.57 17.2Z';
+  /* each blade is the whole ring, clipped above / below the split (CSS), so the split can slide */
+  const RING = 'M16 2a14 14 0 1 0 0 28a14 14 0 1 0 0-28ZM16 5.5a10.5 10.5 0 1 1 0 21a10.5 10.5 0 1 1 0-21Z';
+  const TOP = RING, BOT = RING;
   const MEDIA = 'img, video, iframe, canvas, picture, svg image, .plate, .cfeat__poster, .Dt, .shot, .ba, [data-cur-media]';
   const LIGHT = '#3449D8', DARK = '#C5F36A';
 
@@ -22,14 +23,13 @@
     if (window.NoahCursor.el) return window.NoahCursor;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const el = document.createElement('div'); el.className = 'vcur'; el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = '<div class="vcur__b"></div><div class="vcur__o"><div class="vcur__tilt"><svg class="vcur__t" viewBox="0 0 32 32"><path d="' + TOP + '"/></svg><svg class="vcur__m" viewBox="0 0 32 32"><path d="' + BOT + '"/></svg></div><span class="vcur__l"></span><i class="vcur__r"></i></div>';
+    el.innerHTML = '<div class="vcur__b"></div><div class="vcur__o"><div class="vcur__tilt"><svg class="vcur__t" viewBox="0 0 32 32"><path fill-rule="evenodd" d="' + TOP + '"/></svg><svg class="vcur__m" viewBox="0 0 32 32"><path fill-rule="evenodd" d="' + BOT + '"/></svg></div><span class="vcur__l"></span><i class="vcur__r"></i></div>';
     document.body.append(el);
     const tilt = el.querySelector('.vcur__tilt'), lab = el.querySelector('.vcur__l'), ring = el.querySelector('.vcur__r');
 
     /* motion: one rAF loop that stops itself once everything has settled */
     let tx = -100, ty = -100, x = -100, y = -100, vx = 0, vy = 0, ang = 0, sp = 0, raf = 0, last = 0, seen = false;
-    const auto = { on: false, ax: 0, ay: 0, t0: 0, moved: false, sv: 0 }, anchor = document.createElement('i');
-    anchor.className = 'vcur-a'; anchor.setAttribute('aria-hidden', 'true'); document.body.append(anchor);
+    const auto = { on: false, ax: 0, ay: 0, t0: 0, moved: false, sv: 0 };
     const tick = (t) => {
       const dt = Math.min(.05, last ? (t - last) / 1000 : .016) || .016; last = t;
       const nx = x + (tx - x) * (1 - Math.exp(-dt / .04)), ny = y + (ty - y) * (1 - Math.exp(-dt / .04));
@@ -37,9 +37,9 @@
       const s = Math.hypot(vx, vy), still = el.classList.contains('is-label') || calm || auto.on;
       if (auto.on) { const d = ty - auto.ay, m = Math.max(0, Math.abs(d) - 10), v = Math.sign(d) * Math.min(4200, Math.pow(m, 1.5) * 1.5);
         if (v) scrollBy(0, v * dt);
-        const want = Math.sign(d) * Math.min(7, m / 12); auto.sv += (want - auto.sv) * (1 - Math.exp(-dt / .06)); }
-      else auto.sv += (0 - auto.sv) * (1 - Math.exp(-dt / .08));
-      tilt.style.setProperty('--su', Math.min(0, auto.sv).toFixed(2) + 'px'); tilt.style.setProperty('--sd', Math.max(0, auto.sv).toFixed(2) + 'px');
+        const want = Math.sign(d) * Math.min(6, 2 + m / 16) * (m > 0); auto.sv += (want - auto.sv) * (1 - Math.exp(-dt / .07)); }
+      else auto.sv += (0 - auto.sv) * (1 - Math.exp(-dt / .09));
+      tilt.style.setProperty('--gy', auto.sv.toFixed(2) + 'px');
       let target = 0; if (s > 80 && !still) { target = Math.atan2(vy, vx) * 57.2958; target = ((target + 90) % 180 + 180) % 180 - 90; }
       let d = target - ang; d = ((d + 90) % 180 + 180) % 180 - 90; ang += d * (1 - Math.exp(-dt / (target ? .08 : .22)));
       const open = still ? 0 : Math.min(4, s / 500); sp += (open - sp) * (1 - Math.exp(-dt / .07));
@@ -66,10 +66,9 @@
     new MutationObserver(retone).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
 
     /* middle-button scroll */
-    const stopAuto = () => { if (!auto.on) return; auto.on = false; el.classList.remove('is-auto'); anchor.classList.remove('is-on'); wake(); };
+    const stopAuto = () => { if (!auto.on) return; auto.on = false; el.classList.remove('is-auto'); wake(); };
     const startAuto = (e) => { auto.on = true; auto.ax = e.clientX; auto.ay = e.clientY; auto.t0 = performance.now(); auto.moved = false;
-      anchor.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`; anchor.style.setProperty('--cc', bgLum(document.elementFromPoint(e.clientX, e.clientY) || document.body) > .55 ? LIGHT : DARK);
-      anchor.classList.add('is-on'); el.classList.add('is-auto'); wake(); };
+      el.classList.add('is-auto'); wake(); };
     addEventListener('mousedown', (e) => {
       if (auto.on) { e.preventDefault(); stopAuto(); return; }
       if (e.button !== 1 || !e.target.closest || e.target.closest('a[href], input, textarea, select, [contenteditable=true], iframe')) return;

@@ -104,7 +104,8 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   (`.vcur__tilt` rotate + `--sp`). Click = capture (blades snap shut via registered `--bo`, ring `.vcur__r` expands). Labels = viewfinder
   (O grows to `--vw`, text in the gap). Colour by what's under it: #3449D8 on light, #C5F36A on dark, white + difference over media
   (re-checked on pointerover and after scroll). Middle-button scroll (Noah, 11 Dec 2026): middle press + drag, or a middle click then move,
-  scrolls by distance from the press point (`.vcur-a` ring marks it); the top blade lifts going up, the bottom drops going down (`--su`/`--sd`);
+  scrolls by distance from the press point; the split slides up or down with the direction (`--gy`: both blades are the whole ring,
+  clipped above / below the split at 53.75% ± --gy);
   release after a drag, any click or Esc stops; middle-clicks on links keep the browser default. CSS inline in index.html and in cs.css (identical blocks). Reduced motion or no GSAP
   keeps the native cursor.
   Iris page change (`js/iris.js`, v3 pages, motion allowed): internal link clicks grow the accent from the pointer to cover the screen;
