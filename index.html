@@ -1080,11 +1080,12 @@ addEventListener('DOMContentLoaded', () => {
   if (fine) $$('.nav-link, .colophon__nav a, .case-link, .Dcta').forEach((a) => { const t = a.matches('.Dcta') ? null : a; if (t && !t.children.length) a.addEventListener('pointerenter', () => scramble(t, 10)); });
   $$('.project').forEach((a) => gsap.from(a.querySelectorAll('.project__meta, .project__desc, .case-link, .badge'), { autoAlpha: 0, y: 26, duration: 1.1, ease: 'power3.out', stagger: .09, scrollTrigger: ST(a, 'top 70%') }));
   /* plates wipe open as they come up and the photo settles; the desktop parallax below moves them with the scroll */
-  const handPlate = document.querySelector('.project--ganko .plate--primary');
+  const handPlate = document.querySelector('.project--ganko .plate--primary'), cutPlate = document.querySelector('.project--ganko .plate--secondary');
   const wideMQ = matchMedia('(min-width: 1024px)');
   $$('[data-reveal]').filter((p) => !p.closest('.hero')).forEach((p) => {
     const f = p.querySelector('.plate__frame'), img = p.querySelector('img');
     if (p === handPlate && wideMQ.matches) { gsap.set(img, { scale: 1.08 }); return; }
+    if (p === cutPlate && wideMQ.matches) return; /* cuts in when the handoff lands (below) */
     /* time-based (not scrubbed): clip-path repaints, so it runs once per entry instead of on every scroll frame */
     gsap.timeline({ scrollTrigger: { trigger: p, start: 'top 90%', toggleActions: 'play none none reverse' } })
       .fromTo(f, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut' })
@@ -1176,13 +1177,24 @@ addEventListener('DOMContentLoaded', () => {
     const hi = document.createElement('img'); hi.alt = ''; hi.src = pImg.currentSrc || pImg.src; hand.append(hi); document.body.append(hand);
     const z0 = parseFloat((tileImg.style.transform.match(/scale\(([\d.]+)/) || [0, 1])[1]), oy0 = parseFloat((tileImg.style.objectPosition || '50% 50%').split(' ')[1]) || 0;
     const ease = gsap.parseEase('power3.inOut');
+    /* once the screenshot has landed, the second plate cuts in: a hole in the page colour opens out of the landed image,
+       then its own screenshot wipes up inside it. Scrolling back up closes it again before the screenshot lifts off. */
+    const cf = cutPlate && cutPlate.querySelector('.plate__frame'), ci = cf && cf.querySelector('img');
+    let cut = null, isCut = false;
+    if (cutPlate) {
+      gsap.set(cutPlate, { backgroundColor: 'var(--bg)' });
+      cut = gsap.timeline({ paused: true })
+        .fromTo(cutPlate, { clipPath: 'inset(50% 50% 50% 50%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: .9, ease: 'expo.inOut' }, 0)
+        .fromTo(cf, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.inOut' }, .45)
+        .fromTo(ci, { scale: 1.3 }, { scale: 1.06, duration: 1.8, ease: 'expo.out' }, .5);
+    }
+    const setCut = (on) => { if (!cut || on === isCut) return; isCut = on; on ? cut.timeScale(1).play() : cut.timeScale(1.6).reverse(); };
     const render = (p) => {
+      setCut(p >= 1);
       if (p <= 0) { hand.style.visibility = 'hidden'; tile.style.visibility = ''; frame.style.visibility = 'hidden'; return; }
       if (p >= 1) { hand.style.visibility = 'hidden'; tile.style.visibility = 'hidden'; frame.style.visibility = ''; return; }
       const a = tile.getBoundingClientRect(), b = frame.getBoundingClientRect(), e = ease(p);
       hand.style.visibility = 'visible'; tile.style.visibility = 'hidden'; frame.style.visibility = 'hidden';
-      /* once it has left the hero, fly under Ganko's cut-out plate (z-index 2) so the overlap is the same before and after landing */
-      hand.style.zIndex = p > .5 ? 1 : 6;
       hand.style.transform = `translate3d(${lerp(a.left, b.left, e)}px, ${lerp(a.top, b.top, e)}px, 0)`;
       hand.style.width = lerp(a.width, b.width, e) + 'px'; hand.style.height = lerp(a.height, b.height, e) + 'px';
       hi.style.objectPosition = `50% ${lerp(oy0, 50, e)}%`;
@@ -1191,7 +1203,7 @@ addEventListener('DOMContentLoaded', () => {
     };
     const st = ScrollTrigger.create({ trigger: '.dh', start: 'top top', endTrigger: handPlate, end: 'top 28%', onUpdate: (self) => render(self.progress), onRefresh: (self) => render(self.progress) });
     render(st.progress);
-    return () => { st.kill(); hand.remove(); tile.style.visibility = ''; frame.style.visibility = ''; };
+    return () => { st.kill(); hand.remove(); tile.style.visibility = ''; frame.style.visibility = ''; if (cut) { cut.kill(); gsap.set([cutPlate, cf, ci], { clearProps: 'clipPath,backgroundColor,scale' }); } };
   });
 
   /* 3 · Blueprint layer: on hover each work plate is measured and the dimensions draw over it */
