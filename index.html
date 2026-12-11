@@ -752,7 +752,12 @@ a.Dnum{text-decoration:none}
 .sd__row{white-space:nowrap}
 .sd__track{display:inline-flex;align-items:center;gap:clamp(28px,3vw,56px);padding-inline:50vw;will-change:transform}
 .sd__w{font:700 clamp(56px,10vw,190px)/1 var(--sans);letter-spacing:-.04em;text-transform:uppercase;outline:none}
-.sd__w .ch{display:inline-block;color:color-mix(in srgb,var(--ink) calc(var(--f,1)*100%),transparent);-webkit-text-stroke:1px color-mix(in srgb,var(--ink) 35%,transparent)}
+.sd__row{position:relative}
+.gs .sd__ghost{position:absolute;left:0;top:0;pointer-events:none}
+.gs .sd__ghost .sd__w{color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--ink) 32%,transparent)}
+.gs .sd__ghost .sd__sq{opacity:.4}
+.gs .sd__fill{-webkit-mask-image:linear-gradient(90deg,transparent 14%,#000 44%,#000 56%,transparent 86%);mask-image:linear-gradient(90deg,transparent 14%,#000 44%,#000 56%,transparent 86%)}
+.sd__ghost{display:none}.gs .sd__ghost{display:block}
 .sd__w:focus-visible{text-decoration:underline;text-decoration-color:var(--copper);text-underline-offset:.12em}
 .sd__sq{flex:none;width:.14em;height:.14em;font-size:clamp(56px,10vw,190px);border:2px solid var(--copper)}
 .sd__tools{margin-top:clamp(20px,2.4vw,36px);white-space:nowrap;color:var(--muted)}
@@ -768,10 +773,9 @@ a.Dnum{text-decoration:none}
 .exp-rail__mk.on{background:var(--copper);border-color:var(--copper)}
 .exp-rail__yr{position:absolute;left:-7px;top:0;writing-mode:vertical-rl;rotate:180deg;translate:0 -100%;opacity:0;transition:opacity .3s;font:500 11px/1 var(--mono);letter-spacing:.1em;color:var(--on);background:var(--copper);padding:6px 3px;will-change:transform}
 /* section colours blend instead of switching at an edge */
-.gs body{--pg:color-mix(in srgb,var(--band,var(--bg)) calc(var(--mix,0) * 100%),var(--bg));background:var(--pg)}
+.pgbg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;will-change:opacity}
+.pgbg i{position:absolute;inset:0;opacity:0}.pgbg i:nth-child(1){background:var(--s1-bg)}.pgbg i:nth-child(2){background:var(--s2-bg)}
 .gs .project.slot1,.gs .concepts.slot2{background-color:transparent;box-shadow:none}
-.gs .plate--secondary,.gs .plate--stagger-b{border-color:var(--pg)}
-.gs .project--industmarine .project__left,.gs .plate--blueprint{background:var(--pg)}
 /* footer rises from under the page */
 .contact-footer{overflow:clip}
 /* concept previews follow the pointer */
@@ -878,7 +882,8 @@ html .pf__panel{font-family:var(--sans)}html .pf .mono,html .pf__close,html .pf_
   }
 
   const masthead = document.querySelector('.masthead');
-  const onMast = () => masthead.classList.toggle('masthead--scrolled', scrollY > 16);
+  let mastOn = null; /* read Lenis' scroll value when it exists: scrollY after style writes forces a layout */
+  const onMast = () => { const on = (window.lenis ? window.lenis.scroll : scrollY) > 16; if (on !== mastOn) { mastOn = on; masthead.classList.toggle('masthead--scrolled', on); } };
   addEventListener('scroll', onMast, { passive: true }); onMast();
 
   const menuBtn = document.querySelector('.menu-toggle'), drawer = document.getElementById('mobile-drawer'), closeBtn = document.querySelector('.drawer__close');
@@ -952,7 +957,7 @@ addEventListener('DOMContentLoaded', () => {
   /* Smooth scroll */
   let lenis = null;
   if (window.Lenis) {
-    lenis = new Lenis({ lerp: .09, smoothWheel: true }); window.lenis = lenis;
+    lenis = new Lenis({ lerp: .085, smoothWheel: true, wheelMultiplier: .9 }); window.lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
     document.addEventListener('click', (e) => {
       const a = e.target.closest('a[href^="#"]'); if (!a || a.hasAttribute('data-pf-open')) return; const id = a.getAttribute('href');
@@ -1074,14 +1079,16 @@ addEventListener('DOMContentLoaded', () => {
   $$('.project__meta .mono-label, .exp-list__meta .mono-label, .plate__tag').forEach((l) => ScrollTrigger.create({ trigger: l, start: 'top 92%', once: true, onEnter: () => scramble(l) }));
   if (fine) $$('.nav-link, .colophon__nav a, .case-link, .Dcta').forEach((a) => { const t = a.matches('.Dcta') ? null : a; if (t && !t.children.length) a.addEventListener('pointerenter', () => scramble(t, 10)); });
   $$('.project').forEach((a) => gsap.from(a.querySelectorAll('.project__meta, .project__desc, .case-link, .badge'), { autoAlpha: 0, y: 26, duration: 1.1, ease: 'power3.out', stagger: .09, scrollTrigger: ST(a, 'top 70%') }));
-  /* plates open as you scroll (wipe up), and the photo inside settles from 1.3 to 1.04 across the whole pass */
+  /* plates wipe open as they come up and the photo settles; the desktop parallax below moves them with the scroll */
   const handPlate = document.querySelector('.project--ganko .plate--primary');
   const wideMQ = matchMedia('(min-width: 1024px)');
   $$('[data-reveal]').filter((p) => !p.closest('.hero')).forEach((p) => {
     const f = p.querySelector('.plate__frame'), img = p.querySelector('img');
     if (p === handPlate && wideMQ.matches) { gsap.set(img, { scale: 1.08 }); return; }
-    gsap.fromTo(f, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out', scrollTrigger: { trigger: p, start: 'top 96%', end: 'top 50%', scrub: .8 } });
-    gsap.fromTo(img, { scale: 1.3 }, { scale: 1.04, ease: 'none', scrollTrigger: { trigger: p, start: 'top bottom', end: 'bottom top', scrub: .8 } });
+    /* time-based (not scrubbed): clip-path repaints, so it runs once per entry instead of on every scroll frame */
+    gsap.timeline({ scrollTrigger: { trigger: p, start: 'top 90%', toggleActions: 'play none none reverse' } })
+      .fromTo(f, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut' })
+      .fromTo(img, { scale: 1.3 }, { scale: 1.06, duration: 2, ease: 'expo.out' }, .15);
   });
   gsap.from('.svc__item', { autoAlpha: 0, y: 60, duration: 1.1, ease: 'expo.out', stagger: .08, scrollTrigger: ST('.svc', 'top 90%') });
   {
@@ -1144,7 +1151,7 @@ addEventListener('DOMContentLoaded', () => {
       const set = (fold, instant) => { const w = inner.getBoundingClientRect().width, d = instant ? 0 : fold ? .8 : .9;
         gsap.to(rest, { width: fold ? 0 : w, duration: d, ease: 'expo.inOut', overwrite: true, onComplete: () => { if (!fold) gsap.set(rest, { clearProps: 'width' }); } });
         gsap.to(inner, { x: fold ? -w : 0, duration: d, ease: 'expo.inOut', overwrite: true }); };
-      const should = () => scrollY > 120 && !held;
+      const should = () => (lenis ? lenis.scroll : scrollY) > 120 && !held;
       const sync = () => { const n = should(); if (n === folded) return; folded = n; set(folded); };
       let q = 0; addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(() => { q = 0; sync(); }); }, { passive: true });
       if (should()) { folded = true; set(true, true); }
@@ -1226,23 +1233,30 @@ addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  /* 5 · Services line: no loop; the line moves only with the scroll, letters fill as they cross the centre cut */
+  /* 5 · Services line: moves only with the scroll (eased toward it in the ticker); an outline copy sits under a solid copy,
+     and the solid one is masked to the centre cut, so letters fill as they pass with no per-letter work */
   {
     const sec = document.querySelector('.sd');
     if (sec) {
-      const tr = sec.querySelector('.sd__track'), tt = sec.querySelector('.sd__ttrack'), tip = sec.querySelector('.sd__tip');
-      const chs = []; $$('.sd__w', sec).forEach((w) => { const t = w.textContent; w.setAttribute('aria-label', t); w.innerHTML = t.split('').map((c) => c === ' ' ? ' ' : `<span class="ch" aria-hidden="true">${c}</span>`).join(''); chs.push(...$$('.ch', w)); });
-      let cx = [], W = 0, cut = 0, x = 0;
-      const measure = () => { const tx = gsap.getProperty(tr, 'x') || 0, r0 = tr.getBoundingClientRect().left - tx; cx = chs.map((c) => { const r = c.getBoundingClientRect(); return r.left - r0 + r.width / 2; }); W = tr.scrollWidth; cut = sec.clientWidth / 2; };
-      const paint = () => { const R = innerWidth * .32; chs.forEach((c, i) => { const d = Math.abs(cx[i] + x - cut); const f = Math.max(.08, 1 - d / R); c.style.setProperty('--f', f.toFixed(2)); }); };
-      document.fonts.ready.then(() => { measure(); paint(); });
-      ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'bottom top', onRefresh: () => { measure(); paint(); },
-        onUpdate: (s) => { x = -(W - innerWidth) * s.progress; tr.style.transform = `translate3d(${x}px,0,0)`; tt.style.transform = `translate3d(${(-x * .35 - tt.scrollWidth * .25).toFixed(1)}px,0,0)`; paint(); } });
+      const row = sec.querySelector('.sd__row'), fill = sec.querySelector('.sd__track'), tt = sec.querySelector('.sd__ttrack'), tip = sec.querySelector('.sd__tip');
+      const fw = document.createElement('div'); fw.className = 'sd__fill'; fill.before(fw); fw.append(fill);
+      const gw = document.createElement('div'); gw.className = 'sd__ghost'; gw.setAttribute('aria-hidden', 'true'); const ghost = fill.cloneNode(true);
+      ghost.querySelectorAll('[tabindex]').forEach((e) => { e.removeAttribute('tabindex'); e.removeAttribute('aria-describedby'); }); gw.append(ghost); row.prepend(gw);
+      let W = 0, TW = 0, target = 0, x = 0, on = false;
+      const measure = () => { W = fill.scrollWidth; TW = tt.scrollWidth; };
+      document.fonts.ready.then(measure); addEventListener('resize', measure); measure();
+      const st = ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'bottom top', onRefresh: measure, onToggle: (s) => { on = s.isActive; },
+        onUpdate: (s) => { target = -(W - innerWidth) * s.progress; } });
+      target = x = -(W - innerWidth) * st.progress;
+      gsap.ticker.add((t, dt) => { if (!on && Math.abs(target - x) < .5) return;
+        x += (target - x) * (1 - Math.pow(1 - .14, dt / 16.7));
+        const tr = `translate3d(${x.toFixed(2)}px,0,0)`; fill.style.transform = tr; ghost.style.transform = tr;
+        tt.style.transform = `translate3d(${(-x * .35 - TW * .25).toFixed(2)}px,0,0)`; });
       const tips = $$('[data-tip]', sec);
       const show = (w, e) => { const i = +w.dataset.i, t = tips[i]; tip.querySelector('span').textContent = t.dataset.for; tip.querySelector('p').textContent = t.textContent;
         const sr = sec.getBoundingClientRect(), wr = w.getBoundingClientRect(); const left = Math.min(sr.width - tip.offsetWidth - 16, Math.max(16, (e ? e.clientX : wr.left + wr.width / 2) - sr.left - tip.offsetWidth / 2));
         tip.style.transform = `translate(${left}px, ${wr.bottom - sr.top + 12}px)`; tip.classList.add('on'); };
-      $$('.sd__w', sec).forEach((w) => { w.addEventListener('pointermove', (e) => show(w, e)); w.addEventListener('pointerleave', () => tip.classList.remove('on')); w.addEventListener('focus', () => show(w)); w.addEventListener('blur', () => tip.classList.remove('on')); });
+      $$('.sd__w', fill).forEach((w) => { w.addEventListener('pointerenter', (e) => show(w, e)); w.addEventListener('pointerleave', () => tip.classList.remove('on')); w.addEventListener('focus', () => show(w)); w.addEventListener('blur', () => tip.classList.remove('on')); });
     }
   }
 
@@ -1270,12 +1284,13 @@ addEventListener('DOMContentLoaded', () => {
   /* 8 · Section colours blend: the page ground eases into the Luumens and Concepts bands and back out */
   {
     const bands = [['.project--luumens', '--s1-bg'], ['.concepts', '--s2-bg']].map(([q, v]) => [document.querySelector(q), v]).filter(([e]) => e);
-    const body = document.body;
-    bands.forEach(([el, v]) => ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top',
+    const bg = document.createElement('div'); bg.className = 'pgbg'; bg.setAttribute('aria-hidden', 'true'); bg.innerHTML = '<i></i><i></i>'; document.body.prepend(bg);
+    const lay = [...bg.children];
+    bands.forEach(([el], k) => ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top',
       onUpdate: (st) => { const vh = innerHeight, h = st.end - st.start - vh, top = vh - st.progress * (st.end - st.start), r = vh * .4;
         const m = Math.min(clamp01((vh * .85 - top) / r), clamp01((top + h - vh * .15) / r));
-        body.style.setProperty('--band', `var(${v})`); body.style.setProperty('--mix', m.toFixed(3)); },
-      onLeave: () => body.style.setProperty('--mix', 0), onLeaveBack: () => body.style.setProperty('--mix', 0) }));
+        lay.forEach((l, i) => { l.style.opacity = i === k ? 1 : 0; }); bg.style.opacity = m.toFixed(3); },
+      onLeave: () => { bg.style.opacity = 0; }, onLeaveBack: () => { bg.style.opacity = 0; } }));
   }
 
   /* 9 · Footer rises from under the page */

@@ -22,7 +22,8 @@
 
   /* header slims once you scroll */
   const mast = document.querySelector('.masthead');
-  const onMast = () => mast.classList.toggle('masthead--scrolled', scrollY > 16);
+  let mastOn = null; /* Lenis' value when it exists: reading scrollY after style writes forces a layout */
+  const onMast = () => { const on = (window.lenis ? window.lenis.scroll : scrollY) > 16; if (on !== mastOn) { mastOn = on; mast.classList.toggle('masthead--scrolled', on); } };
   addEventListener('scroll', onMast, { passive: true }); onMast();
 
   /* before / after: a range input drives the seam (drag, click or arrow keys) */
@@ -78,7 +79,7 @@
 
     let lenis = null;
     if (window.Lenis) {
-      lenis = new Lenis({ lerp: .09, smoothWheel: true }); window.lenis = lenis;
+      lenis = new Lenis({ lerp: .085, smoothWheel: true, wheelMultiplier: .9 }); window.lenis = lenis;
       lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
       document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a || a.hasAttribute('data-pf-open')) return; const id = a.getAttribute('href');
         const t = id === '#top' ? 0 : document.querySelector(id); if (t === null) return; e.preventDefault(); lenis.scrollTo(t, { offset: id === '#top' ? 0 : -72, duration: 1.4 }); });
@@ -89,7 +90,7 @@
       const set = (fold) => { const w = inner.getBoundingClientRect().width;
         gsap.to(rest, { width: fold ? 0 : w, duration: fold ? .8 : .9, ease: 'expo.inOut', overwrite: true, onComplete: () => { if (!fold) gsap.set(rest, { clearProps: 'width' }); } });
         gsap.to(inner, { x: fold ? -w : 0, duration: fold ? .8 : .9, ease: 'expo.inOut', overwrite: true }); };
-      const sync = () => { const n = scrollY > 120 && !held; if (n !== folded) { folded = n; set(n); } };
+      const sync = () => { const n = (lenis ? lenis.scroll : scrollY) > 120 && !held; if (n !== folded) { folded = n; set(n); } };
       addEventListener('scroll', sync, { passive: true }); sync();
       if (fine) { logo.addEventListener('pointerenter', () => { held = true; sync(); }); logo.addEventListener('pointerleave', () => { held = false; sync(); }); } }
 
@@ -104,8 +105,10 @@
     });
     /* plates wipe open as they come up; the photo settles */
     $$('[data-plate]').forEach((p) => { const f = p.querySelector('.plate__f') || p, img = f.querySelector('img');
-      gsap.fromTo(f, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out', scrollTrigger: { trigger: p, start: 'top 96%', end: 'top 55%', scrub: .8 } });
-      if (img) gsap.fromTo(img, { scale: 1.22 }, { scale: 1.02, ease: 'none', scrollTrigger: { trigger: p, start: 'top bottom', end: 'bottom top', scrub: .8 } }); });
+      /* time-based: clip-path repaints, so it runs once per entry rather than on every scroll frame */
+      const tl = gsap.timeline({ scrollTrigger: { trigger: p, start: 'top 92%', toggleActions: 'play none none reverse' } })
+        .fromTo(f, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut' });
+      if (img) tl.fromTo(img, { scale: 1.22 }, { scale: 1.02, duration: 2, ease: 'expo.out' }, .15); });
     $$('.rv').forEach((el) => gsap.from(el, { autoAlpha: 0, y: 28, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
 
     /* outline numbers draw on entry and erase on exit */
