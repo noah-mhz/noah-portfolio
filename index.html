@@ -703,7 +703,7 @@ a.Dnum{text-decoration:none}
 @media (max-width:860px){.pj-ip{grid-template-columns:1fr}}
 .project .plate__frame>iframe{position:absolute;left:0;top:0;z-index:2;width:1440px;height:900px;border:0;transform-origin:0 0;opacity:0;transition:opacity .5s;pointer-events:none}
 .project.is-live .plate__frame>iframe.ready{opacity:1}
-.pj-live{position:absolute;left:14px;top:14px;z-index:3;font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;background:var(--copper);color:var(--on);opacity:0;transition:opacity .3s;pointer-events:none}
+.pj-live{position:absolute;right:14px;bottom:14px;z-index:3;font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;background:var(--copper);color:var(--on);opacity:0;transition:opacity .3s;pointer-events:none}
 .project.is-live .pj-live{opacity:1}
 .cfeat__poster iframe{position:absolute;left:0;top:0;z-index:2;width:1440px;height:900px;border:0;transform-origin:0 0;opacity:0;transition:opacity .5s;pointer-events:none}
 .cfeat__card.is-live iframe.ready{opacity:1}
@@ -1066,10 +1066,10 @@ html .pf__panel{font-family:var(--sans)}html .pf .mono,html .pf__close,html .pf_
     const fr = pj.querySelector('.plate--primary .plate__frame') || pj.querySelector('.plate__frame'); if (!fr) return; let f = null;
     if (getComputedStyle(fr).position === 'static') fr.style.position = 'relative';
     fr.insertAdjacentHTML('beforeend', '<span class="pj-live" aria-hidden="true">Live preview</span>');
-    const fit = () => { if (f) f.style.transform = `scale(${fr.clientWidth / 1440})`; };
+    const fit = () => { if (!f) return; const k = fr.clientWidth / 1440; f.style.height = Math.round(fr.clientHeight / k) + 'px'; f.style.transform = `scale(${k})`; };
     fr.addEventListener('pointerenter', () => { pj.classList.add('is-live');
       if (!f) { f = document.createElement('iframe'); f.src = pj.dataset.live; f.tabIndex = -1; f.title = ''; f.setAttribute('aria-hidden', 'true'); f.setAttribute('inert', ''); f.loading = 'eager';
-        f.addEventListener('load', () => f.classList.add('ready')); fr.append(f); fit(); addEventListener('resize', fit); } });
+        f.addEventListener('load', () => { try { const d = f.contentDocument, st = d.createElement('style'); st.textContent = 'html,body{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}'; d.head.append(st); } catch (e) {} f.classList.add('ready'); }); fr.append(f); fit(); addEventListener('resize', fit); } });
     fr.addEventListener('pointerleave', () => pj.classList.remove('is-live'));
   });
 
@@ -1079,7 +1079,7 @@ html .pf__panel{font-family:var(--sans)}html .pf .mono,html .pf__close,html .pf_
     const fit = () => { if (f) f.style.transform = `scale(${po.clientWidth / 1440})`; };
     card.addEventListener('pointerenter', () => { card.classList.add('is-live');
       if (!f) { f = document.createElement('iframe'); f.src = card.dataset.live; f.tabIndex = -1; f.title = ''; f.setAttribute('aria-hidden', 'true'); f.setAttribute('inert', '');
-        f.addEventListener('load', () => f.classList.add('ready')); po.append(f); fit(); addEventListener('resize', fit); } });
+        f.addEventListener('load', () => { try { const d = f.contentDocument, st = d.createElement('style'); st.textContent = 'html,body{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}'; d.head.append(st); } catch (e) {} f.classList.add('ready'); }); po.append(f); fit(); addEventListener('resize', fit); } });
     card.addEventListener('pointerleave', () => card.classList.remove('is-live'));
   });
 

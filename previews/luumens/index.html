@@ -719,6 +719,7 @@
   }
 </style>
 
+<style>.lm-top{position:relative;z-index:5;height:96px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(60px,5vw,72px);background:#fff;font-family:"LM Aptos",sans-serif}.lm-top img{height:30px;width:auto;display:block}.lm-top nav{display:flex;gap:40px}.lm-top a{display:inline-flex;align-items:center;gap:6px;color:#1c1c1c;text-decoration:none;font-size:15px}</style><header class="lm-top"><a href="/"><img src="/previews/luumens/assets/luumens-logo.webp" alt="Luumens" width="540" height="102"></a><nav aria-label="Luumens"><a href="/products/">Products <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><a href="/solutions/">Solutions <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><a href="/currents/">Currents</a><a href="/discover/">Discover</a><a href="/find-us/">Find Us</a></nav></header>
 <div class="lm-home" data-lm-home>
 
   <!-- 1. Hero -->
@@ -1079,6 +1080,7 @@
 <script>
 /* preview copy: links stay put (this page is shown inside the portfolio); the chip only shows when opened directly */
 (function(){var inFrame=window.self!==window.top;var chip=document.querySelector('.pv-chip');if(inFrame&&chip)chip.remove();
+if(inFrame){var st=document.createElement('style');st.textContent='html,body{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}';document.head.appendChild(st);}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&!a.hasAttribute('data-pv-keep')&&!/^#/.test(a.getAttribute('href')))e.preventDefault();},true);
 document.addEventListener('submit',function(e){e.preventDefault();},true);})();
 </script>

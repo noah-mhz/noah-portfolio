@@ -26,7 +26,7 @@
   addEventListener('resize', scale);
   const frameFor = (href) => { let f = frames.get(href); if (f) return f;
     f = document.createElement('iframe'); f.src = href; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.setAttribute('inert', ''); f.title = '';
-    f.addEventListener('load', () => { f.classList.add('ready'); if (f.classList.contains('on')) load.hidden = true; });
+    f.addEventListener('load', () => { try { const d = f.contentDocument, st = d.createElement('style'); st.textContent = 'html,body{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}'; d.head.append(st); } catch (e) {} f.classList.add('ready'); if (f.classList.contains('on')) load.hidden = true; });
     win.append(f); frames.set(href, f); scale(); return f; };
   const G = () => window.gsap;
   let qx, qy, qr;

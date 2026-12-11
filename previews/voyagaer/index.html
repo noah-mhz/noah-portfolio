@@ -1691,6 +1691,7 @@
 <script>
 /* preview copy: links stay put (this page is shown inside the portfolio); the chip only shows when opened directly */
 (function(){var inFrame=window.self!==window.top;var chip=document.querySelector('.pv-chip');if(inFrame&&chip)chip.remove();
+if(inFrame){var st=document.createElement('style');st.textContent='html,body{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}';document.head.appendChild(st);}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&!a.hasAttribute('data-pv-keep')&&!/^#/.test(a.getAttribute('href')))e.preventDefault();},true);
 document.addEventListener('submit',function(e){e.preventDefault();},true);})();
 </script>

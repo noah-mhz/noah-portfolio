@@ -142,6 +142,11 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   Artifakt/Aptos → Hanken Grotesk, Industmarine Myriad Pro → Source Sans 3, Evnergy Poppins self-hosted. Videos re-encoded to 1280w
   H.264 CRF 30 (1.3–1.8 MB). Industmarine: phone/fax/email removed; region-map.jpg and services.jpg don't exist under those names on the
   server, so offshore-1 / industrial-1 stand in. Ganko: no code (GoDaddy), screenshot only. Builder scripts live in /tmp (not in repo).
+  The iframe is 1440 wide and as tall as the plate's own proportion (1440 × plateH/plateW), so each page sits whole in its frame
+  (Voyagaer's 2.35:1 plate included); the `.pj-live` tag sits bottom-right. Scrollbars are hidden inside every preview iframe (project
+  copies, concept posters, the concepts-page hover preview): the parent injects a scrollbar-hiding style on load (same origin), and
+  the copies also hide it themselves when framed. Luumens's copy has the live site's header bar (logo + Products, Solutions, Currents,
+  Discover, Find Us), since the Elementor code Noah sent is the page body only.
   Iris page change (`js/iris.js`, v3 pages, motion allowed): internal link clicks grow the accent from the pointer to cover the screen;
   sessionStorage `noah-iris` + the head snippet (`html.iris-in::after`) keep the cover at first paint, then the page opens out of the
   header shutter (mask hole on registered `--ir`). Skips hash links, new tabs, `[data-pf-open]`, `[data-no-iris]`, files and
