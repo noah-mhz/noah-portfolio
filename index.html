@@ -1181,6 +1181,8 @@ addEventListener('DOMContentLoaded', () => {
       if (p >= 1) { hand.style.visibility = 'hidden'; tile.style.visibility = 'hidden'; frame.style.visibility = ''; return; }
       const a = tile.getBoundingClientRect(), b = frame.getBoundingClientRect(), e = ease(p);
       hand.style.visibility = 'visible'; tile.style.visibility = 'hidden'; frame.style.visibility = 'hidden';
+      /* once it has left the hero, fly under Ganko's cut-out plate (z-index 2) so the overlap is the same before and after landing */
+      hand.style.zIndex = p > .5 ? 1 : 6;
       hand.style.transform = `translate3d(${lerp(a.left, b.left, e)}px, ${lerp(a.top, b.top, e)}px, 0)`;
       hand.style.width = lerp(a.width, b.width, e) + 'px'; hand.style.height = lerp(a.height, b.height, e) + 'px';
       hi.style.objectPosition = `50% ${lerp(oy0, 50, e)}%`;
