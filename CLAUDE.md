@@ -132,6 +132,12 @@ README.md has the file-by-file structure and the motion tiers; read it before la
   into an accent copy on hover (`.hb-t` / `.hb-t2`, wrapped by navbar.js); the accent `.hb-pill` slides to the link with `.is-active`
   (homepage: the section script; case studies: Work; concepts: Concepts). Homepage links: Work, Services, Concepts, Experience, Résumé ↗
   (Contact is the button; case studies and concepts have the same five). In the capsule `.hb-right` ignores pointer events (only the button takes them): its box, where the faded clock was, covered Résumé. In the capsule, hovering the logo no longer reopens the lockup (fold JS: `!held || capW.matches`). Below 1024px: links hidden, button + (homepage) the Menu pill; the clock hides below 1180px.
+  Project previews (Noah, 11 Dec 2026): `previews/<slug>/` hold copies of the real homepages built from the Elementor/HTML code Noah
+  supplied (noindex; assets self-hosted in `previews/<slug>/assets/`, images WebP; licensed fonts swapped for the case-study stand-ins:
+  Luumens Aptos/Archia → Poppins; links and forms inert; a "Preview copy · built by Noah" chip only when opened directly; phone numbers and
+  emails removed). Homepage: `.project[data-live]` loads the copy into the primary plate on hover (1440×900 scaled, made once, `.pj-live`
+  chip), like the concept posters. Live now: Luumens. Voyagaer, Industmarine and Evnergy (in progress, not live; marine homepage) wait for
+  their media from voyagaer.com / industmarine.com. Ganko: no code (GoDaddy), screenshot only. Builder scripts live in /tmp (not in repo).
   Iris page change (`js/iris.js`, v3 pages, motion allowed): internal link clicks grow the accent from the pointer to cover the screen;
   sessionStorage `noah-iris` + the head snippet (`html.iris-in::after`) keep the cover at first paint, then the page opens out of the
   header shutter (mask hole on registered `--ir`). Skips hash links, new tabs, `[data-pf-open]`, `[data-no-iris]`, files and

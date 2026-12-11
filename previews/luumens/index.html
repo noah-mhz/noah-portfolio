@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Luumens homepage · preview copy</title>
+<style>html,body{margin:0;padding:0}body{background:#fff}
+.pv-chip{position:fixed;left:12px;bottom:12px;z-index:2147483000;padding:7px 10px;border-radius:999px;background:#11130F;color:#F4F1E9;font:500 11px/1 ui-monospace,monospace;letter-spacing:.06em;text-decoration:none;opacity:.92}
+.pv-chip b{color:#C5F36A;font-weight:500}</style>
+
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script>
+  (function () {
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var inEditor = document.body && document.body.classList.contains("elementor-editor-active");
+    var libsReady = window.gsap && window.ScrollTrigger && window.SplitText;
+    if (!reduceMotion && !inEditor && libsReady) document.documentElement.classList.add("lm-home-motion");
+
+    /* Scrollbar width, so the page can break out to the full viewport without overflowing */
+    var root = document.documentElement;
+    root.style.setProperty("--lm-scrollbar", (window.innerWidth - root.clientWidth) + "px");
+  })();
+</script>
+
+<style>
+  @font-face {
+    font-family: "LM Aptos";
+    src: url("/previews/luumens/assets/poppins-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "LM Archia";
+    src: url("/previews/luumens/assets/poppins-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* ---------- Tokens (desktop: 1025px – 1599px) ---------- */
+  .lm-home {
+    --lm-red: #e2323f;
+    --lm-ink: #1c1c1c;
+    --lm-muted: #4a4a4a;
+    --lm-soft: #f7f7f7;
+    --lm-line: #e3e3e3;
+    --lm-radius: 18px;
+    --lm-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --lm-ease-slow: cubic-bezier(0.16, 1, 0.3, 1);
+
+    --lm-pad-x: clamp(60px, 10.4vw, 150px);
+    --lm-section-y: 128px;
+    --lm-col-gap: clamp(40px, 4.2vw, 64px);
+
+    --lm-fs-hero: clamp(40px, 4.2vw, 64px);
+    --lm-fs-h2: clamp(30px, 2.6vw, 40px);
+    --lm-fs-statement: clamp(24px, 2.3vw, 34px);
+    --lm-fs-body: 17px;
+    --lm-fs-eyebrow: 13px;
+    --lm-fs-hero-tagline: 30px;
+    --lm-fs-explore: 26px;
+
+    --lm-font-body: "LM Aptos", "Aptos", "Segoe UI", sans-serif;
+    --lm-font-head: "LM Archia", "LM Aptos", sans-serif;
+
+    /* Full-bleed: ignore any side padding on the parent Elementor container */
+    --lm-viewport: calc(100vw - var(--lm-scrollbar, 0px));
+    width: var(--lm-viewport);
+    max-width: none !important;
+    margin-left: calc(50% - var(--lm-viewport) / 2) !important;
+    margin-right: calc(50% - var(--lm-viewport) / 2) !important;
+    overflow-x: clip;
+    font-family: var(--lm-font-body) !important;
+    color: var(--lm-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .lm-home *,
+  .lm-home *::before,
+  .lm-home *::after {
+    box-sizing: border-box;
+  }
+
+  /* ---------- Shared type ---------- */
+  .lm-home .lm-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 18px !important;
+    font-family: var(--lm-font-body) !important;
+    font-size: var(--lm-fs-eyebrow) !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    color: var(--lm-red) !important;
+  }
+  .lm-home .lm-eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+  }
+  .lm-home .lm-h2 {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: var(--lm-font-head) !important;
+    font-weight: 400 !important;
+    font-size: var(--lm-fs-h2) !important;
+    line-height: 1.18 !important;
+    letter-spacing: -0.01em !important;
+    text-transform: none !important;
+    color: var(--lm-ink) !important;
+  }
+  .lm-home .lm-h2 > * { padding-bottom: 0.1em; margin-bottom: -0.1em; }
+  .lm-home .lm-body {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: var(--lm-font-body) !important;
+    font-weight: 400 !important;
+    font-size: var(--lm-fs-body) !important;
+    line-height: 1.7 !important;
+    color: var(--lm-muted) !important;
+  }
+
+  .lm-section { padding: var(--lm-section-y) var(--lm-pad-x); }
+  .lm-section--soft { background: var(--lm-soft); }
+
+  /* ---------- Buttons & links ---------- */
+  .lm-home .lm-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 26px !important;
+    border: 1px solid transparent !important;
+    border-radius: 999px !important;
+    font-family: var(--lm-font-body) !important;
+    font-size: 16px !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: background-color 0.6s var(--lm-ease), color 0.6s var(--lm-ease), border-color 0.6s var(--lm-ease);
+  }
+  .lm-home .lm-btn svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.6s var(--lm-ease-slow);
+  }
+  .lm-home .lm-btn:hover svg { transform: translateX(4px); }
+  .lm-home .lm-btn--primary {
+    background: var(--lm-red) !important;
+    border-color: var(--lm-red) !important;
+    color: #fff !important;
+  }
+  .lm-home .lm-btn--primary:hover {
+    background: transparent !important;
+    color: var(--lm-red) !important;
+  }
+  .lm-home .lm-btn--light {
+    background: transparent !important;
+    border-color: rgba(255, 255, 255, 0.85) !important;
+    color: #fff !important;
+  }
+  .lm-home .lm-btn--light:hover {
+    background: #fff !important;
+    border-color: #fff !important;
+    color: var(--lm-ink) !important;
+  }
+  .lm-home .lm-hero .lm-btn--primary:hover {
+    background: #fff !important;
+    border-color: #fff !important;
+    color: var(--lm-red) !important;
+  }
+
+  .lm-home .lm-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 4px;
+    background-image: linear-gradient(var(--lm-red), var(--lm-red));
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    background-size: 0% 1px;
+    font-family: var(--lm-font-body) !important;
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+    text-decoration: none !important;
+    color: var(--lm-ink) !important;
+    transition: color 0.5s var(--lm-ease), background-size 0.8s var(--lm-ease-slow);
+  }
+  .lm-home .lm-link:hover {
+    color: var(--lm-red) !important;
+    background-size: 100% 1px;
+  }
+  .lm-home .lm-link svg {
+    width: 15px;
+    height: 15px;
+    transition: transform 0.6s var(--lm-ease-slow);
+  }
+  .lm-home .lm-link:hover svg { transform: translateX(4px); }
+
+  /* ---------- Media frames (wipe + parallax) ---------- */
+  .lm-home .lm-frame {
+    position: relative;
+    margin: 0 !important;
+    overflow: hidden;
+    border-radius: var(--lm-radius);
+    background: #e7e7e7;
+  }
+  .lm-frame__zoom {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .lm-home .lm-frame__img {
+    position: absolute;
+    left: 0;
+    top: -8%;
+    width: 100% !important;
+    height: 116% !important;
+    max-width: none !important;
+    object-fit: cover;
+    border-radius: 0 !important;
+  }
+
+  /* ---------- Hero ---------- */
+  .lm-hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(560px, 86vh, 880px);
+    padding: 0 var(--lm-pad-x) clamp(64px, 9vh, 112px);
+    overflow: hidden;
+    background: #141414;
+  }
+  .lm-hero__media {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .lm-hero__zoom { position: absolute; inset: 0; }
+  .lm-home .lm-hero__img {
+    position: absolute;
+    left: 0;
+    top: -16%;
+    width: 100% !important;
+    height: 120% !important;
+    max-width: none !important;
+    object-fit: cover;
+    border-radius: 0 !important;
+  }
+  .lm-hero__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(10, 10, 10, 0.72) 0%, rgba(10, 10, 10, 0.3) 55%, rgba(10, 10, 10, 0.05) 100%),
+      linear-gradient(0deg, rgba(10, 10, 10, 0.55) 0%, rgba(10, 10, 10, 0) 50%);
+  }
+  .lm-hero__shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: #0a0a0a;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .lm-hero__content {
+    position: relative;
+    z-index: 2;
+    max-width: 880px;
+  }
+  .lm-home .lm-hero .lm-eyebrow { color: #fff !important; }
+  .lm-home .lm-hero .lm-eyebrow::before { background: var(--lm-red); }
+
+  /* Larger headline-style eyebrows (hero tagline + explore heading) */
+  .lm-home .lm-eyebrow--lg {
+    gap: 16px;
+    margin-bottom: 24px !important;
+    font-family: var(--lm-font-head) !important;
+    font-size: var(--lm-fs-hero-tagline) !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.005em !important;
+    text-transform: none !important;
+    text-wrap: balance;
+  }
+  .lm-home .lm-eyebrow--lg::before,
+  .lm-home .lm-eyebrow--lg::after { width: 40px !important; }
+  .lm-home .lm-explore .lm-eyebrow--lg { font-size: var(--lm-fs-explore) !important; }
+  .lm-home .lm-hero__title {
+    margin: 0 0 40px !important;
+    padding: 0 !important;
+    font-family: var(--lm-font-head) !important;
+    font-weight: 400 !important;
+    font-size: var(--lm-fs-hero) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.02em !important;
+    text-transform: none !important;
+    color: #fff !important;
+  }
+  .lm-home .lm-hero__title > * { padding-bottom: 0.1em; margin-bottom: -0.1em; }
+  .lm-hero__title-line { display: block; }
+  .lm-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .lm-home .lm-scroll-cue {
+    position: absolute;
+    right: var(--lm-pad-x);
+    bottom: clamp(64px, 9vh, 112px);
+    z-index: 2;
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    font-family: var(--lm-font-body) !important;
+    font-size: 12px !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+    cursor: pointer;
+  }
+  .lm-scroll-cue__line {
+    position: relative;
+    width: 1px;
+    height: 56px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.25);
+  }
+  .lm-scroll-cue__line::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background: #fff;
+    animation: lm-scroll-cue 2.4s var(--lm-ease) infinite;
+  }
+  @keyframes lm-scroll-cue {
+    0% { transform: translateY(-100%); }
+    60%, 100% { transform: translateY(100%); }
+  }
+
+  /* ---------- Explore (diagram + statement) ---------- */
+  .lm-explore { text-align: center; }
+  .lm-explore .lm-eyebrow { justify-content: center; }
+  .lm-explore .lm-eyebrow::after {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+  }
+  .lm-home .lm-diagram {
+    display: block;
+    width: 100% !important;
+    max-width: 1120px !important;
+    height: auto !important;
+    margin: 40px auto 72px !important;
+    border-radius: 0 !important;
+  }
+  .lm-home .lm-statement {
+    max-width: 30ch;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    font-family: var(--lm-font-head) !important;
+    font-weight: 400 !important;
+    font-size: var(--lm-fs-statement) !important;
+    line-height: 1.35 !important;
+    letter-spacing: -0.01em !important;
+    color: var(--lm-ink) !important;
+  }
+
+  /* ---------- Energy solutions ---------- */
+  .lm-solutions__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+  .lm-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .lm-home .lm-card {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--lm-radius);
+    background: #dcdcdc;
+    text-decoration: none !important;
+    color: #fff !important;
+  }
+  .lm-card__zoom {
+    position: absolute;
+    inset: 0;
+  }
+  .lm-home .lm-card__img {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    object-fit: cover;
+    border-radius: 0 !important;
+    transition: transform 1.4s var(--lm-ease-slow);
+  }
+  .lm-card::before,
+  .lm-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .lm-card::before {
+    background: linear-gradient(0deg, rgba(10, 10, 10, 0.68) 0%, rgba(10, 10, 10, 0.08) 55%, rgba(10, 10, 10, 0.2) 100%);
+  }
+  .lm-card::after {
+    background: linear-gradient(0deg, rgba(10, 10, 10, 0.5) 0%, rgba(10, 10, 10, 0.15) 100%);
+    opacity: 0;
+    transition: opacity 0.8s var(--lm-ease);
+  }
+  .lm-card__arrow {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--lm-red);
+    opacity: 0;
+    transform: scale(0.7) rotate(-45deg);
+    transition: opacity 0.6s var(--lm-ease), transform 0.8s var(--lm-ease-slow);
+  }
+  .lm-card__arrow svg { width: 17px; height: 17px; }
+  .lm-home .lm-card__label {
+    position: absolute;
+    left: 24px;
+    bottom: 22px;
+    z-index: 2;
+    font-family: var(--lm-font-head) !important;
+    font-size: 24px !important;
+    line-height: 1.2 !important;
+    color: #fff !important;
+    transition: transform 0.8s var(--lm-ease-slow);
+  }
+  .lm-card:hover .lm-card__img,
+  .lm-card:focus-visible .lm-card__img { transform: scale(1.07); }
+  .lm-card:hover::after,
+  .lm-card:focus-visible::after { opacity: 1; }
+  .lm-card:hover .lm-card__arrow,
+  .lm-card:focus-visible .lm-card__arrow {
+    opacity: 1;
+    transform: none;
+  }
+  .lm-card:hover .lm-card__label,
+  .lm-card:focus-visible .lm-card__label { transform: translateX(6px); }
+
+  /* ---------- News & technology ---------- */
+  .lm-news {
+    display: grid;
+    grid-template-columns: 4fr 5fr 3fr;
+    gap: var(--lm-col-gap);
+    align-items: stretch;
+  }
+  .lm-news__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .lm-home .lm-news__title {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: var(--lm-font-head) !important;
+    font-weight: 400 !important;
+    font-size: 24px !important;
+    line-height: 1.35 !important;
+  }
+  .lm-home .lm-news__title a {
+    font-family: inherit !important;
+    font-weight: inherit !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    letter-spacing: inherit !important;
+    text-decoration: none !important;
+    color: var(--lm-ink) !important;
+    transition: color 0.5s var(--lm-ease);
+  }
+  .lm-home .lm-news__title a:hover { color: var(--lm-red) !important; }
+  .lm-news__intro .lm-link { margin-top: auto; align-self: flex-start; }
+  .lm-news__frame {
+    display: block;
+    min-height: 340px;
+    height: 100%;
+  }
+  .lm-news__frame .lm-frame__img { transition: transform 1.4s var(--lm-ease-slow); }
+  .lm-news__frame:hover .lm-frame__img { transform: scale(1.05); }
+
+  .lm-tech {
+    align-self: start;
+    padding: 28px 26px;
+    border-radius: var(--lm-radius);
+    background: var(--lm-soft);
+  }
+  .lm-home .lm-tech__title {
+    margin: 0 0 8px !important;
+    font-family: var(--lm-font-body) !important;
+    font-size: var(--lm-fs-eyebrow) !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    color: var(--lm-red) !important;
+  }
+  .lm-home .lm-tech__list {
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+  .lm-home .lm-tech__list li {
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    border-bottom: 1px solid var(--lm-line);
+  }
+  .lm-home .lm-tech__list li:last-child { border-bottom: 0; }
+  .lm-home .lm-tech__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 0 !important;
+    font-family: var(--lm-font-body) !important;
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+    text-decoration: none !important;
+    color: var(--lm-ink) !important;
+    transition: color 0.5s var(--lm-ease);
+  }
+  .lm-tech__link svg {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    color: var(--lm-red);
+    transition: transform 0.6s var(--lm-ease-slow);
+  }
+  .lm-home .lm-tech__link:hover { color: var(--lm-red) !important; }
+  .lm-tech__link:hover svg { transform: translateX(4px); }
+
+  /* ---------- Feature splits (offer / work with us) ---------- */
+  .lm-feature {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--lm-col-gap);
+    align-items: center;
+  }
+  .lm-feature--reverse .lm-feature__media { order: -1; }
+  .lm-feature__text {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+  }
+  .lm-feature__text .lm-eyebrow { margin-bottom: -6px !important; }
+  .lm-feature__media { aspect-ratio: 5 / 4; }
+
+  .lm-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+  .lm-chips li { margin: 0 !important; padding: 0 !important; list-style: none !important; }
+  .lm-home .lm-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px !important;
+    border: 1px solid var(--lm-line) !important;
+    border-radius: 999px !important;
+    background: #fff !important;
+    font-family: var(--lm-font-body) !important;
+    font-size: 15px !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    color: var(--lm-ink) !important;
+    transition: border-color 0.5s var(--lm-ease), color 0.5s var(--lm-ease), background-color 0.5s var(--lm-ease);
+  }
+  .lm-chip svg {
+    width: 13px;
+    height: 13px;
+    transition: transform 0.6s var(--lm-ease-slow);
+  }
+  .lm-home .lm-chip:hover {
+    border-color: var(--lm-red) !important;
+    background: var(--lm-red) !important;
+    color: #fff !important;
+  }
+  .lm-chip:hover svg { transform: translate(2px, -2px); }
+
+  /* ---------- Motion: pre-animation states (only when GSAP is ready) ---------- */
+  .lm-home-motion .lm-home .lm-hero__media,
+  .lm-home-motion .lm-home [data-wipe],
+  .lm-home-motion .lm-home [data-card] {
+    clip-path: inset(100% 0% 0% 0%);
+  }
+  .lm-home-motion .lm-home [data-wipe="left"] { clip-path: inset(0% 100% 0% 0%); }
+  .lm-home-motion .lm-home [data-split],
+  .lm-home-motion .lm-home .lm-hero__title { visibility: hidden; }
+  .lm-home-motion .lm-home [data-reveal],
+  .lm-home-motion .lm-home [data-hero-item] {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  .lm-home-motion .lm-home .lm-diagram { opacity: 0.35; }
+
+  /* ---------- Widescreen: 1600px + ---------- */
+  @media (min-width: 1600px) {
+    .lm-home {
+      --lm-pad-x: 150px;
+      --lm-section-y: 148px;
+      --lm-col-gap: 80px;
+      --lm-fs-body: 18px;
+      --lm-fs-hero-tagline: 36px;
+      --lm-fs-explore: 30px;
+    }
+    .lm-cards { gap: 24px; }
+  }
+
+  /* ---------- Tablet: 768px – 1024px ---------- */
+  @media (max-width: 1024px) {
+    .lm-home {
+      --lm-pad-x: 40px;
+      --lm-section-y: 96px;
+      --lm-col-gap: 32px;
+      --lm-fs-hero: 44px;
+      --lm-fs-h2: 32px;
+      --lm-fs-statement: 26px;
+      --lm-fs-body: 16px;
+      --lm-fs-hero-tagline: 26px;
+      --lm-fs-explore: 23px;
+    }
+    .lm-hero { min-height: 620px; }
+    .lm-home .lm-scroll-cue { display: none; }
+    .lm-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lm-news { grid-template-columns: 1fr 1fr; }
+    .lm-news__frame {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      min-height: 0;
+      aspect-ratio: 16 / 9;
+    }
+    .lm-feature { grid-template-columns: 1fr; }
+    .lm-feature--reverse .lm-feature__media { order: 0; }
+    .lm-feature__media { aspect-ratio: 16 / 10; }
+  }
+
+  /* ---------- Mobile: up to 767px ---------- */
+  @media (max-width: 767px) {
+    .lm-home {
+      --lm-pad-x: 20px;
+      --lm-section-y: 72px;
+      --lm-fs-hero: 34px;
+      --lm-fs-h2: 27px;
+      --lm-fs-statement: 22px;
+      --lm-fs-body: 15px;
+      --lm-radius: 14px;
+      --lm-fs-hero-tagline: 21px;
+      --lm-fs-explore: 20px;
+    }
+    .lm-hero { min-height: 560px; }
+    .lm-hero__actions { flex-direction: column; align-items: flex-start; }
+    .lm-home .lm-diagram { margin: 28px auto 48px !important; }
+    .lm-explore .lm-eyebrow::before,
+    .lm-explore .lm-eyebrow::after { display: none; }
+    .lm-solutions__head { margin-bottom: 32px; }
+    .lm-cards {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 80%;
+      gap: 14px;
+      margin: 0 calc(var(--lm-pad-x) * -1);
+      padding: 0 var(--lm-pad-x) 6px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: var(--lm-pad-x);
+      scrollbar-width: none;
+    }
+    .lm-cards::-webkit-scrollbar { display: none; }
+    .lm-home .lm-card {
+      aspect-ratio: 4 / 5;
+      scroll-snap-align: start;
+    }
+    .lm-news { grid-template-columns: 1fr; }
+    .lm-news__frame { grid-row: auto; }
+    .lm-home .lm-news__title { font-size: 21px !important; }
+    .lm-feature__media { aspect-ratio: 4 / 3; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lm-scroll-cue__line::after { animation: none; }
+    .lm-home .lm-card__img,
+    .lm-news__frame .lm-frame__img { transition: none; }
+  }
+</style>
+
+<div class="lm-home" data-lm-home>
+
+  <!-- 1. Hero -->
+  <section class="lm-hero" aria-labelledby="lm-home-title" data-hero>
+    <div class="lm-hero__media" data-hero-media>
+      <div class="lm-hero__zoom" data-hero-zoom>
+        <img class="lm-hero__img" data-hero-img
+             src="/previews/luumens/assets/pexels-kindelmedia-9799712-scaled.webp"
+             alt="Close-up of solar panel cells" fetchpriority="high">
+      </div>
+    </div>
+    <div class="lm-hero__shade" data-hero-shade></div>
+
+    <div class="lm-hero__content" data-hero-content>
+      <p class="lm-eyebrow lm-eyebrow--lg" data-hero-item>Harness Nature’s Power</p>
+      <h1 class="lm-hero__title" id="lm-home-title">
+        <span class="lm-hero__title-line">Generate your own power.</span>
+        <span class="lm-hero__title-line">Start saving today using clean and green energy.</span>
+      </h1>
+      <div class="lm-hero__actions" data-hero-item>
+        <a class="lm-btn lm-btn--primary" href="#lm-home-offer" data-scroll-to>
+          Learn more about our products
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="lm-btn lm-btn--light" href="/solutions/">Explore solutions</a>
+      </div>
+    </div>
+
+    <button class="lm-scroll-cue" type="button" data-scroll-next aria-label="Scroll to next section">
+      Scroll
+      <span class="lm-scroll-cue__line" aria-hidden="true"></span>
+    </button>
+  </section>
+
+  <!-- 2. Explore -->
+  <section class="lm-section lm-explore" aria-labelledby="lm-explore-title" data-explore>
+    <p class="lm-eyebrow lm-eyebrow--lg" id="lm-explore-title" data-reveal>Explore reliable alternative energy solutions</p>
+    <img class="lm-diagram" data-diagram
+         src="/previews/luumens/assets/banner1-scaled-e1774493918742.webp"
+         alt="Diagram of the clean energy cycle: renewable energy and water feed electrolysis, producing hydrogen and oxygen for consumers, and captured carbon dioxide combines with hydrogen at a methanol synthesis facility to supply methanol consumers"
+         loading="lazy">
+    <p class="lm-statement" data-statement>
+      Luumens is an alternative energy solutions provider with the generation of clean energy as its foundational principle.
+    </p>
+  </section>
+
+  <!-- 3. Energy solutions -->
+  <section class="lm-section lm-section--soft" aria-labelledby="lm-solutions-title">
+    <div class="lm-solutions__head">
+      <h2 class="lm-h2" id="lm-solutions-title" data-split>Energy Solutions</h2>
+      <a class="lm-link" href="/solutions/" data-reveal>
+        Our solutions
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="lm-cards">
+      <a class="lm-card" href="/shipenergy/" data-card>
+        <span class="lm-card__zoom" data-zoom><img class="lm-card__img" src="/previews/luumens/assets/boat-1x.webp" alt="" loading="lazy"></span>
+        <span class="lm-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        <span class="lm-card__label">Ship</span>
+      </a>
+      <a class="lm-card" href="/campingenergy/" data-card>
+        <span class="lm-card__zoom" data-zoom><img class="lm-card__img" src="/previews/luumens/assets/camp-1.webp" alt="" loading="lazy"></span>
+        <span class="lm-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        <span class="lm-card__label">Camping</span>
+      </a>
+      <a class="lm-card" href="/rvenergy/" data-card>
+        <span class="lm-card__zoom" data-zoom><img class="lm-card__img" src="/previews/luumens/assets/rv-2.webp" alt="" loading="lazy"></span>
+        <span class="lm-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        <span class="lm-card__label">RV</span>
+      </a>
+      <a class="lm-card" href="/signaltowerenergy/" data-card>
+        <span class="lm-card__zoom" data-zoom><img class="lm-card__img" src="/previews/luumens/assets/signaltower-2.webp" alt="" loading="lazy"></span>
+        <span class="lm-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        <span class="lm-card__label">Signal Tower</span>
+      </a>
+      <a class="lm-card" href="/emergencyrescueenergy/" data-card>
+        <span class="lm-card__zoom" data-zoom><img class="lm-card__img" src="/previews/luumens/assets/rescue-2.webp" alt="" loading="lazy"></span>
+        <span class="lm-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        <span class="lm-card__label">Emergency Rescue</span>
+      </a>
+      <a class="lm-card" href="/monitoringenergy/" data-card>
+        <span class="lm-card__zoom" data-zoom><img class="lm-card__img" src="/previews/luumens/assets/cctv-2.webp" alt="" loading="lazy"></span>
+        <span class="lm-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        <span class="lm-card__label">Monitoring</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 4. News & technology -->
+  <section class="lm-section" aria-labelledby="lm-news-title">
+    <div class="lm-news">
+      <div class="lm-news__intro">
+        <div>
+          <p class="lm-eyebrow" id="lm-news-title" data-reveal>Latest News</p>
+          <h3 class="lm-news__title" data-reveal>
+            <a href="/government-incentives-for-installing-solar-panels-in-malaysia-turkiye-singapore-india-and-thailand/">
+              Government Incentives for Installing Solar Panels in Malaysia, Türkiye, Singapore, India, and Thailand
+            </a>
+          </h3>
+        </div>
+        <a class="lm-link" href="/news-feed/" data-reveal>
+          Catch up on the latest news
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <a class="lm-frame lm-news__frame" data-wipe
+         href="/government-incentives-for-installing-solar-panels-in-malaysia-turkiye-singapore-india-and-thailand/"
+         aria-label="Read: Government Incentives for Installing Solar Panels">
+        <span class="lm-frame__zoom" data-zoom>
+          <img class="lm-frame__img" data-parallax
+               src="/previews/luumens/assets/688ad94f713b9.webp"
+               alt="" loading="lazy">
+        </span>
+      </a>
+
+      <nav class="lm-tech" aria-labelledby="lm-tech-title" data-reveal>
+        <p class="lm-tech__title" id="lm-tech-title">Our Technology</p>
+        <ul class="lm-tech__list">
+          <li>
+            <a class="lm-tech__link" href="/elementor-4302/">
+              Hydrogen Fuel Cell Technology
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="lm-tech__link" href="/direct-methanol-fuel-cell-technology/">
+              Direct Methanol Fuel Cell Technology
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="lm-tech__link" href="/elementor-4271/">
+              High-Temperature Reforming Methanol Fuel Cell Technology
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 5. Solutions & products -->
+  <section class="lm-section lm-section--soft" id="lm-home-offer" aria-labelledby="lm-offer-title" style="scroll-margin-top: 80px">
+    <div class="lm-feature">
+      <div class="lm-feature__text">
+        <p class="lm-eyebrow" data-reveal>Our Solutions &amp; Products</p>
+        <h2 class="lm-h2" id="lm-offer-title" data-split>
+          We provide a complete suite of solutions for solar energy generation, storage, and integration.
+        </h2>
+        <p class="lm-body" data-reveal>
+          Luumens designs, supplies, and installs high-efficiency solar and renewable energy systems for residential,
+          commercial, and industrial applications.
+        </p>
+        <ul class="lm-chips" aria-label="Products" data-reveal>
+          <li><a class="lm-chip" href="/pvpanel/">Photovoltaic Panels <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a class="lm-chip" href="/dmfc2/">DMFC <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a class="lm-chip" href="/hfc2/">HFC <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a class="lm-chip" href="/htmfc2/">HTMFC <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+      <figure class="lm-frame lm-feature__media" data-wipe>
+        <span class="lm-frame__zoom" data-zoom>
+          <img class="lm-frame__img" data-parallax
+               src="/previews/luumens/assets/pexels-gustavo-fring-4254157-scaled.webp"
+               alt="Engineer and client in hard hats reviewing plans beside solar panels" loading="lazy">
+        </span>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 6. Work with us -->
+  <section class="lm-section" aria-labelledby="lm-work-title">
+    <div class="lm-feature lm-feature--reverse">
+      <div class="lm-feature__text">
+        <p class="lm-eyebrow" data-reveal>Work With Us</p>
+        <h2 class="lm-h2" id="lm-work-title" data-split>Partner with Luumens to power a sustainable future.</h2>
+        <p class="lm-body" data-reveal>
+          Whether you’re a business looking to reduce your carbon footprint or a property owner seeking energy
+          independence, Luumens offers tailored solar solutions to meet your goals.
+        </p>
+        <a class="lm-btn lm-btn--primary" href="/contact/" data-reveal>
+          Contact us
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <figure class="lm-frame lm-feature__media" data-wipe="left">
+        <span class="lm-frame__zoom" data-zoom>
+          <img class="lm-frame__img" data-parallax
+               src="/previews/luumens/assets/pexels-cottonbro-7858298-scaled.webp"
+               alt="Technician adjusting testing equipment" loading="lazy">
+        </span>
+      </figure>
+    </div>
+  </section>
+</div>
+
+<script>
+  (function () {
+    var page = document.querySelector("[data-lm-home]");
+    if (!page || page.dataset.lmReady) return;
+    page.dataset.lmReady = "true";
+
+    var root = document.documentElement;
+    var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var scrollBehavior = prefersReducedMotion ? "auto" : "smooth";
+
+    /* ---------- Keep the full-bleed width accurate ---------- */
+    window.addEventListener("resize", function () {
+      root.style.setProperty("--lm-scrollbar", (window.innerWidth - root.clientWidth) + "px");
+    });
+
+    /* ---------- In-page scrolling ---------- */
+    page.querySelectorAll("[data-scroll-to]").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        var target = document.querySelector(link.getAttribute("href"));
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: scrollBehavior, block: "start" });
+      });
+    });
+
+    var scrollCue = page.querySelector("[data-scroll-next]");
+    scrollCue.addEventListener("click", function () {
+      var nextSection = page.querySelector("[data-hero]").nextElementSibling;
+      var headerOffset = 80;
+      var top = nextSection.getBoundingClientRect().top + window.scrollY - headerOffset;
+      window.scrollTo({ top: top, behavior: scrollBehavior });
+    });
+
+    /* ---------- Motion (GSAP) ---------- */
+    if (!root.classList.contains("lm-home-motion")) return;
+    gsap.registerPlugin(ScrollTrigger, SplitText);
+
+    var EASE_OUT = "expo.out";
+    var EASE_WIPE = "expo.inOut";
+    var CLIP_FULL = "inset(0% 0% 0% 0%)";
+
+    /* Hero: wipe + counter-zoom, masked headline, then supporting items */
+    var hero = page.querySelector("[data-hero]");
+    var heroTitle = hero.querySelector(".lm-hero__title");
+
+    gsap.timeline({ defaults: { ease: EASE_OUT } })
+      .fromTo("[data-hero-media]",
+        { clipPath: "inset(100% 0% 0% 0%)" },
+        { clipPath: CLIP_FULL, duration: 1.6, ease: EASE_WIPE,
+          onComplete: function () { gsap.set("[data-hero-media]", { clipPath: "none" }); } })
+      .fromTo("[data-hero-zoom]", { scale: 1.15 }, { scale: 1, duration: 2.6 }, 0.15)
+      .to(hero.querySelectorAll("[data-hero-item]"), { opacity: 1, y: 0, duration: 1.2, stagger: 0.14 }, 1.15);
+
+    SplitText.create(heroTitle, {
+      type: "lines",
+      mask: "lines",
+      autoSplit: true,
+      onSplit: function (split) {
+        gsap.set(heroTitle, { visibility: "visible" });
+        return gsap.from(split.lines, { yPercent: 110, duration: 1.4, ease: EASE_OUT, stagger: 0.12, delay: 0.75 });
+      }
+    });
+
+    /* Hero: scroll-out hand-off */
+    var heroScroll = { trigger: hero, start: "top top", end: "bottom top", scrub: true };
+    gsap.to("[data-hero-content]", { yPercent: -22, opacity: 0.1, ease: "none", scrollTrigger: heroScroll });
+    gsap.to("[data-hero-shade]", { opacity: 0.55, ease: "none", scrollTrigger: heroScroll });
+    gsap.to("[data-hero-img]", { yPercent: 12, ease: "none", scrollTrigger: heroScroll });
+    gsap.to(scrollCue, { opacity: 0, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "20% top", scrub: true } });
+
+    /* Section headings: masked line rise */
+    page.querySelectorAll("[data-split]").forEach(function (heading) {
+      SplitText.create(heading, {
+        type: "lines",
+        mask: "lines",
+        autoSplit: true,
+        onSplit: function (split) {
+          gsap.set(heading, { visibility: "visible" });
+          return gsap.from(split.lines, {
+            yPercent: 110,
+            duration: 1.3,
+            ease: EASE_OUT,
+            stagger: 0.1,
+            scrollTrigger: { trigger: heading, start: "top 85%", once: true }
+          });
+        }
+      });
+    });
+
+    /* Fade-up reveals, batched so neighbours cascade */
+    ScrollTrigger.batch(page.querySelectorAll("[data-reveal]"), {
+      start: "top 88%",
+      once: true,
+      onEnter: function (batch) {
+        gsap.to(batch, { opacity: 1, y: 0, duration: 1.2, ease: EASE_OUT, stagger: 0.12, delay: 0.15 });
+      }
+    });
+
+    /* Image wipe + counter-zoom (frames and cards share this) */
+    function wipeIn(frame, delay) {
+      var fromClip = frame.dataset.wipe === "left" ? "inset(0% 100% 0% 0%)" : "inset(100% 0% 0% 0%)";
+      var zoom = frame.querySelector("[data-zoom]");
+      gsap.timeline({ delay: delay || 0 })
+        .fromTo(frame, { clipPath: fromClip }, {
+          clipPath: CLIP_FULL, duration: 1.4, ease: EASE_WIPE,
+          onComplete: function () { gsap.set(frame, { clipPath: "none" }); }
+        })
+        .fromTo(zoom, { scale: 1.18 }, { scale: 1, duration: 2, ease: EASE_OUT, clearProps: "transform" }, 0.1);
+    }
+
+    page.querySelectorAll("[data-wipe]").forEach(function (frame) {
+      ScrollTrigger.create({ trigger: frame, start: "top 85%", once: true, onEnter: function () { wipeIn(frame); } });
+    });
+
+    ScrollTrigger.batch(page.querySelectorAll("[data-card]"), {
+      start: "top 88%",
+      once: true,
+      onEnter: function (batch) {
+        batch.forEach(function (card, index) { wipeIn(card, index * 0.12); });
+      }
+    });
+
+    /* Parallax inside frames */
+    page.querySelectorAll("[data-parallax]").forEach(function (image) {
+      gsap.fromTo(image, { yPercent: -6 }, {
+        yPercent: 6,
+        ease: "none",
+        scrollTrigger: { trigger: image.closest(".lm-frame"), start: "top bottom", end: "bottom top", scrub: true }
+      });
+    });
+
+    /* Diagram settles into place as it scrolls up */
+    gsap.fromTo("[data-diagram]", { opacity: 0.35, scale: 0.94 }, {
+      opacity: 1,
+      scale: 1,
+      ease: "none",
+      scrollTrigger: { trigger: "[data-diagram]", start: "top bottom", end: "center 60%", scrub: 0.6 }
+    });
+
+    /* Statement: words darken as you read */
+    var statement = page.querySelector("[data-statement]");
+    SplitText.create(statement, {
+      type: "words",
+      autoSplit: true,
+      onSplit: function (split) {
+        return gsap.fromTo(split.words, { color: "#c8c8c8" }, {
+          color: "#1c1c1c",
+          ease: "none",
+          stagger: 0.1,
+          scrollTrigger: { trigger: statement, start: "top 85%", end: "bottom 50%", scrub: 0.6 }
+        });
+      }
+    });
+
+    window.addEventListener("load", function () { ScrollTrigger.refresh(); });
+  })();
+</script>
+<a class="pv-chip" href="/" data-pv-keep>Preview copy · built by <b>Noah</b></a>
+<script>
+/* preview copy: links stay put (this page is shown inside the portfolio); the chip only shows when opened directly */
+(function(){var inFrame=window.self!==window.top;var chip=document.querySelector('.pv-chip');if(inFrame&&chip)chip.remove();
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&!a.hasAttribute('data-pv-keep')&&!/^#/.test(a.getAttribute('href')))e.preventDefault();},true);
+document.addEventListener('submit',function(e){e.preventDefault();},true);})();
+</script>
+</body>
+</html>

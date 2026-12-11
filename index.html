@@ -481,7 +481,7 @@ a.Dnum{text-decoration:none}
       </div>
     </article>
 
-    <article data-dot="Luumens" class="project project--luumens surface-forest slot1" aria-labelledby="proj-luumens">
+    <article data-dot="Luumens" data-live="/previews/luumens/" class="project project--luumens surface-forest slot1" aria-labelledby="proj-luumens">
       <div class="project__left">
         <figure class="plate plate--primary reveal-clip" data-reveal data-parallax="-22"><div class="plate__frame plate__frame--landscape"><img src="/assets/images/home/luumens-a.webp" alt="The Luumens homepage hero" width="1200" height="750" loading="lazy"></div><figcaption class="plate__tag">Primary plate // luumens.com</figcaption></figure>
       </div>
@@ -689,6 +689,10 @@ a.Dnum{text-decoration:none}
 .cf-emb{width:15cqw;height:auto}
 .cf-cc{font:400 11cqw/1 'CC Cormorant',Georgia,serif;letter-spacing:.02em}
 .cf-cc-s{font:400 italic 5.2cqw/1.1 'CC Cormorant',Georgia,serif;color:#526B75;text-align:center}
+.project .plate__frame>iframe{position:absolute;left:0;top:0;z-index:2;width:1440px;height:900px;border:0;transform-origin:0 0;opacity:0;transition:opacity .5s;pointer-events:none}
+.project.is-live .plate--primary .plate__frame>iframe.ready{opacity:1}
+.pj-live{position:absolute;left:14px;top:14px;z-index:3;font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;background:var(--copper);color:var(--on);opacity:0;transition:opacity .3s;pointer-events:none}
+.project.is-live .pj-live{opacity:1}
 .cfeat__poster iframe{position:absolute;left:0;top:0;z-index:2;width:1440px;height:900px;border:0;transform-origin:0 0;opacity:0;transition:opacity .5s;pointer-events:none}
 .cfeat__card.is-live iframe.ready{opacity:1}
 .cfeat__body{padding-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
@@ -1044,6 +1048,18 @@ html .pf__panel{font-family:var(--sans)}html .pf .mono,html .pf__close,html .pf_
     };
     document.querySelectorAll('.svc__item[data-scene]').forEach((card) => { card.querySelector('[data-stage]').outerHTML = HTML[card.dataset.scene](); });
   }
+
+  /* selected work: hovering the main screenshot loads a copy of the real homepage into it (projects with data-live; made once, kept) */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !rm) document.querySelectorAll('.project[data-live]').forEach((pj) => {
+    const fr = pj.querySelector('.plate--primary .plate__frame'); if (!fr) return; let f = null;
+    if (getComputedStyle(fr).position === 'static') fr.style.position = 'relative';
+    fr.insertAdjacentHTML('beforeend', '<span class="pj-live" aria-hidden="true">Live preview</span>');
+    const fit = () => { if (f) f.style.transform = `scale(${fr.clientWidth / 1440})`; };
+    fr.addEventListener('pointerenter', () => { pj.classList.add('is-live');
+      if (!f) { f = document.createElement('iframe'); f.src = pj.dataset.live; f.tabIndex = -1; f.title = ''; f.setAttribute('aria-hidden', 'true'); f.setAttribute('inert', ''); f.loading = 'eager';
+        f.addEventListener('load', () => f.classList.add('ready')); fr.append(f); fit(); addEventListener('resize', fit); } });
+    fr.addEventListener('pointerleave', () => pj.classList.remove('is-live'));
+  });
 
   /* featured concepts: hovering loads the live homepage into the poster (fine pointers, motion allowed; made once, kept) */
   if (matchMedia('(hover: hover) and (pointer: fine)').matches && !rm) document.querySelectorAll('.cfeat__card').forEach((card) => {
