@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Luxe Meownor · Refined boutique (homepage concept)</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Newsreader;src:url(../assets/fonts/newsreader.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Manrope;src:url(../assets/fonts/manrope-normal.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{--paper:#F2EEE6;--card:#FBF9F5;--ink:#1F1C18;--soft:#5E574D;--line:#DDD5C7;--gold:#B08A4A;--gold-d:#8F6D35;--black:#151412;
+--serif:Newsreader,Georgia,serif;--sans:Manrope,system-ui,sans-serif;--r:22px;--w:min(1240px,100% - 48px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .36 0 0 0 0 .3 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%}a{color:inherit}
+.wrap{width:var(--w);margin-inline:auto}
+.eyebrow{font:600 12px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d);margin:0 0 18px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(32px,4vw,52px);line-height:1.08}
+h2 em,h1 em{font-style:italic;color:var(--gold-d)}
+.lead{color:var(--soft);font-size:18px;max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font:600 14px/1 var(--sans);letter-spacing:.04em;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.btn--gold{background:var(--gold);color:#fff}.btn--gold:hover{background:var(--gold-d)}
+.btn--line{border-color:var(--ink);color:var(--ink);background:transparent}.btn--line:hover{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:2px solid var(--gold-d);outline-offset:3px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.is-stuck{border-color:var(--line)}
+.nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:78px}
+.nav__l,.nav__r{display:flex;gap:30px;font:500 14px/1 var(--sans)}.nav__r{justify-content:flex-end;align-items:center}
+.nav__l a,.nav__r a:not(.btn){text-decoration:none;opacity:.8}.nav__l a:hover,.nav__r a:not(.btn):hover{opacity:1;color:var(--gold-d)}
+.mark{text-align:center;text-decoration:none;line-height:1}
+.mark b{display:block;font:250 25px/1 var(--sans);letter-spacing:.06em;white-space:nowrap}
+.mark span{display:block;margin-top:6px;font:400 italic 13px/1 var(--serif);color:var(--soft)}
+.nav .btn{min-height:42px;padding:0 20px}
+.burger{display:none}
+@media (max-width:980px){.nav__l,.nav__r a:not(.btn){display:none}.nav .wrap{grid-template-columns:auto 1fr auto;height:66px}.mark{text-align:left}.mark b{font-size:20px}.mark span{font-size:12px}
+ .burger{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;margin-right:-10px}.burger i,.burger i::before{display:block;width:22px;height:1.5px;background:var(--ink);position:relative}.burger i::before{content:"";position:absolute;top:7px}.burger i{top:-3px}
+ .nav .wrap{grid-template-columns:1fr auto}.mark span{display:none}.nav .btn{min-height:40px;padding:0 16px;font-size:13px;white-space:nowrap}.nav__r{gap:4px}}
+.drawer{position:fixed;inset:66px 0 auto 0;z-index:49;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 24px 24px;display:none}
+.drawer.open{display:block}.drawer a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font:400 22px/1.2 var(--serif);text-decoration:none}
+
+/* hero */
+.hero{padding:56px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.hero h1{font-size:clamp(42px,5.6vw,80px);line-height:1.02;margin-bottom:24px}
+.hero .lead{margin:0 0 32px}
+.hero__cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero__facts{display:flex;gap:28px;flex-wrap:wrap;margin:40px 0 0;padding:24px 0 0;border-top:1px solid var(--line);list-style:none;font-size:14px;color:var(--soft)}
+.hero__facts b{display:block;font:400 28px/1.1 var(--serif);color:var(--ink)}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px var(--r) var(--r);overflow:hidden;background:#d9d2c4}
+.arch img{width:100%;height:100%;object-fit:cover}
+.arch figcaption{position:absolute;left:20px;bottom:18px;font:italic 400 14px/1 var(--serif);color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+@media (max-width:860px){.hero{padding:24px 0 64px}.hero .wrap{grid-template-columns:1fr;gap:36px}.arch{aspect-ratio:16/11;order:-1;border-radius:180px 180px var(--r) var(--r)}}
+
+/* press */
+.press{border-block:1px solid var(--line);padding:26px 0}
+.press .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.press p{margin:0;font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.press ul{display:flex;gap:clamp(20px,4vw,56px);flex-wrap:wrap;list-style:none;margin:0;padding:0;font:500 20px/1 var(--serif);color:#3a352e}
+.press li{white-space:nowrap}
+
+section{padding:110px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px;flex-wrap:wrap}
+.head .lead{margin:0;max-width:30em}
+
+/* rooms */
+.rooms__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.room{background:var(--card);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.room__img{aspect-ratio:4/3.2;overflow:hidden;background:#ddd5c7}.room__img img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.room:hover .room__img img{transform:scale(1.04)}
+.room__body{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}
+.room__code{font:600 11px/1 var(--sans);letter-spacing:.18em;color:var(--gold-d);text-transform:uppercase}
+.room h3{font-size:32px;margin:10px 0 10px}
+.room p{margin:0 0 18px;color:var(--soft);font-size:15px}
+.room ul{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:8px}
+.room li{font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.room__foot{margin-top:auto;display:flex;align-items:end;justify-content:space-between;gap:12px;padding-top:20px;border-top:1px solid var(--line)}
+.price{font:400 34px/1 var(--serif)}.price small{display:block;font:500 12px/1.5 var(--sans);color:var(--soft);margin-top:6px}
+.room .btn{min-height:44px;padding:0 18px}
+.rooms__more{margin-top:22px;color:var(--soft);font-size:14px}
+@media (max-width:980px){.rooms__grid{grid-template-columns:1fr;max-width:560px}}
+
+/* stay planner */
+.stay,.stay__fields>*,.stay__f input,.stay__f select{min-width:0}
+.plan>*{min-width:0}
+.plan{background:var(--black);color:#EDE7DB;border-radius:calc(var(--r) + 8px);padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,72px)}
+.plan h2{color:#fff}.plan h2 em{color:#D4B37A}.plan .lead{color:#BDB4A5}
+.plan .need{margin:28px 0 0;padding:0;list-style:none;font-size:14px;color:#BDB4A5}
+.plan .need li{padding:10px 0;border-top:1px solid #2E2B27}.plan .need li::before{content:"·";color:#D4B37A;margin-right:10px}
+.stay__fields{display:grid;grid-template-columns:1fr 1fr .6fr;gap:12px}
+.stay__f span{display:block;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#A99F8F;margin-bottom:8px}
+.stay__f input,.stay__f select{width:100%;height:52px;border-radius:14px;border:1px solid #3A3631;background:#1E1C19;color:#fff;font:500 15px var(--sans);padding:0 14px;color-scheme:dark}
+.stay__nights{margin:20px 0 12px;font-size:14px;color:#A99F8F}
+.stay__rooms{display:grid;gap:10px}
+.stay__room{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 18px;border-radius:14px;border:1px solid #3A3631;background:transparent;color:#EDE7DB;font:inherit;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.stay__room:hover:not(:disabled){border-color:#8a7a5c}
+.stay__room.is-on{border-color:#D4B37A;background:#221F1A}
+.stay__room:disabled{opacity:.4;cursor:not-allowed}
+.stay__rn{font:400 20px/1.1 var(--serif)}.stay__rn small{display:block;font:500 12px/1.6 var(--sans);color:#A99F8F}
+.stay__rt{font:600 16px var(--sans)}
+.stay__foot{display:flex;align-items:center;gap:20px;margin-top:20px;flex-wrap:wrap}
+.stay__go{min-height:52px;padding:0 28px;border-radius:999px;border:0;background:#D4B37A;color:#151412;font:700 14px var(--sans);letter-spacing:.04em;cursor:pointer}
+.stay__go:hover{background:#E2C590}
+.stay__note{margin:0;font-size:12.5px;color:#8E8576;flex:1;min-width:200px}
+.stay__done{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:#221F1A;font-size:14px;color:#E0D7C6}
+@media (max-width:900px){.plan{grid-template-columns:1fr}.stay__fields{grid-template-columns:1fr 1fr}.stay__fields .stay__f:last-child{grid-column:1/-1}}
+
+/* care */
+.care__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.care__item{background:var(--card);padding:30px 28px}
+.care__item b{display:block;font:400 24px/1.2 var(--serif);margin-bottom:8px}.care__item p{margin:0;color:var(--soft);font-size:15px}
+.spa{margin-top:24px;display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;padding:28px 30px;border-radius:var(--r);border:1px dashed #C9B998}
+.spa h3{font-size:26px}.spa ul{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:0;padding:0;color:var(--soft);font-size:15px}
+.spa li::before{content:"✦";color:var(--gold);font-size:10px;margin-right:8px;vertical-align:2px}
+@media (max-width:860px){.care__grid{grid-template-columns:1fr}.spa{grid-template-columns:1fr;gap:14px}}
+
+/* tour */
+.tour{background:var(--card);border-block:1px solid var(--line)}
+.tour__grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:220px;gap:14px}
+.tour__grid figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#ddd5c7}
+.tour__grid img{width:100%;height:100%;object-fit:cover}
+.tour__grid figcaption{position:absolute;left:12px;bottom:12px;background:rgba(251,249,245,.94);padding:6px 12px;border-radius:999px;font:600 12px/1.2 var(--sans)}
+.t1{grid-column:span 3;grid-row:span 2}.t2{grid-column:span 3}.t3{grid-column:span 2}.t4{grid-column:span 1}.t5{grid-column:span 2}.t6{grid-column:span 2}.t7{grid-column:span 2}
+.tour__cta{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:32px;flex-wrap:wrap}
+.tour__cta p{margin:0;font:400 22px/1.3 var(--serif)}
+@media (max-width:860px){.tour__grid{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.tour__grid figure{grid-column:span 1!important;grid-row:span 1!important}.t1{grid-column:1/-1!important;grid-row:span 2!important}}
+
+/* founder */
+.founder .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:center}
+.founder__img{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:#ddd5c7}.founder__img img{width:100%;height:100%;object-fit:cover}
+.founder blockquote{margin:0 0 26px;font:300 clamp(26px,3vw,38px)/1.25 var(--serif)}
+.founder blockquote em{color:var(--gold-d)}
+.founder p{color:var(--soft);margin:0 0 16px;max-width:36em}
+.licence{display:inline-flex;gap:10px;align-items:center;margin-top:8px;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);padding:10px 14px;border:1px solid var(--line);border-radius:999px}
+@media (max-width:860px){.founder .wrap{grid-template-columns:1fr;gap:32px}.founder__img{aspect-ratio:1/1;max-width:420px}}
+
+/* reviews */
+.reviews{padding-top:0}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.quote{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px 28px;display:flex;flex-direction:column}
+.stars{color:var(--gold);letter-spacing:3px;font-size:14px;margin-bottom:16px}
+.quote p{margin:0 0 24px;font:400 21px/1.4 var(--serif)}
+.quote footer{margin-top:auto;font-size:13px;color:var(--soft)}.quote footer b{color:var(--ink);font-weight:600}
+@media (max-width:900px){.quotes{grid-template-columns:1fr}}
+
+/* also */
+.also__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.also__item{padding:28px;border-top:1px solid var(--ink)}
+.also__item h3{font-size:26px;margin-bottom:8px}.also__item p{margin:0;color:var(--soft);font-size:15px}
+@media (max-width:860px){.also__grid{grid-template-columns:1fr}}
+
+/* footer */
+.foot{background:var(--black);color:#BDB4A5;padding:80px 0 120px}
+.foot .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px}
+.foot .mark{text-align:left;color:#fff}.foot .mark span{color:#A99F8F}
+.foot h4{margin:0 0 14px;font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#D4B37A}
+.foot p{margin:0 0 6px;font-size:15px}.foot a{text-decoration:none}.foot a:hover{color:#fff}
+.foot small{display:block;grid-column:1/-1;margin-top:32px;padding-top:24px;border-top:1px solid #2E2B27;font-size:12.5px;color:#8E8576}
+@media (max-width:860px){.foot .wrap{grid-template-columns:1fr}}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+.chat{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border-radius:999px;background:var(--black);color:#fff;font:600 13px var(--sans);text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.chat i{width:8px;height:8px;border-radius:50%;background:#D4B37A}
+@media (max-width:767px){.chat{bottom:14px;right:12px}}
+</style></head>
+<body>
+
+<header class="nav" id="nav"><div class="wrap">
+ <nav class="nav__l" aria-label="Primary"><a href="#rooms">Rooms</a><a href="#care">Care</a><a href="#tour">Tour</a></nav>
+ <a class="mark" href="#top"><b>THE LUXE MEOWNOR</b><span>a luxury boutique cat hotel</span></a>
+ <div class="nav__r"><a href="#founder">About</a><a href="#press">Press</a><a class="btn btn--gold" href="#plan">Book a stay</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i></button></div>
+</div></header>
+<nav class="drawer" id="drawer" aria-label="Mobile"><a href="#rooms">Rooms &amp; prices</a><a href="#care">Every stay includes</a><a href="#tour">Take a tour</a><a href="#founder">About Brenda</a><a href="#reviews">Reviews</a><a href="#plan">Book a stay</a></nav>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+ <div>
+  <p class="eyebrow">Luxury cat boarding · Jalan Besar, Singapore</p>
+  <h1>Thoughtfully designed for cats, <em>and the humans</em> who love them.</h1>
+  <p class="lead">Eighteen bed chambers with in-house designed, non-toxic cat furniture, kept between 25 and 28°C, with a photo or video of your cat every day you're away.</p>
+  <div class="hero__cta"><a class="btn btn--gold" href="#plan">Book a stay</a><a class="btn btn--line" href="#tour">Take a tour</a></div>
+  <ul class="hero__facts"><li><b>From $98</b>per night</li><li><b>18</b>bed chambers</li><li><b>Daily</b>photo updates</li></ul>
+ </div>
+ <figure class="arch"><img src="https://theluxemeownor.com/wp-content/uploads/2022/08/slide-1.jpg" alt="The Drawing Room at The Luxe Meownor" fetchpriority="high"><figcaption>The Drawing Room</figcaption></figure>
+</div></section>
+
+<div class="press" id="press"><div class="wrap">
+ <p>As featured in</p>
+ <ul><li>CNA Lifestyle</li><li>CNA938</li><li>Berita Mediacorp</li><li>PetLovers</li><li>Prestige</li></ul>
+</div></div>
+
+<section id="rooms"><div class="wrap">
+ <div class="head reveal"><div><p class="eyebrow">Rooms &amp; prices</p><h2>A bed chamber for <em>every kind</em> of cat.</h2></div>
+  <p class="lead">Every chamber has custom wall furniture, invisible safety grilles, a scratch board and a cabinet for your cat's own things. Second cat in the same room: SGD$20 a night.</p></div>
+ <div class="rooms__grid">
+  <article class="room reveal"><div class="room__img"><img src="https://theluxemeownor.com/wp-content/uploads/2022/04/home-bc2.jpg" alt="Bed Chamber BC2" loading="lazy"></div>
+   <div class="room__body"><span class="room__code">BC1 to BC14</span><h3>Bed Chambers</h3>
+    <p>Interconnecting door options between two chambers, and a special room for nursing or mobility-challenged cats.</p>
+    <ul><li>25 sq ft</li><li>Up to 2 cats</li><li>65" TV in BC3 to BC6</li></ul>
+    <div class="room__foot"><div class="price">$98<small>per night, per cat</small></div><a class="btn btn--line" href="#plan" data-pick="bc">Choose</a></div></div></article>
+  <article class="room reveal"><div class="room__img"><img src="https://theluxemeownor.com/wp-content/uploads/2022/04/home-VBC1.jpg" alt="Corner Suite VBC1 with street view" loading="lazy"></div>
+   <div class="room__body"><span class="room__code">VBC1 &amp; VBC2</span><h3>Corner Suites</h3>
+    <p>A window view of the street and the Botanic Terrace, or a natural tree trunk and tunnel for playful cats.</p>
+    <ul><li>25 sq ft</li><li>Up to 2 cats</li><li>Choose your suite</li></ul>
+    <div class="room__foot"><div class="price">$128<small>per night, per cat</small></div><a class="btn btn--line" href="#plan" data-pick="vbc">Choose</a></div></div></article>
+  <article class="room reveal"><div class="room__img"><img src="https://theluxemeownor.com/wp-content/uploads/2022/04/home-mbc1.jpg" alt="Mansion MBC1 with cat solarium" loading="lazy"></div>
+   <div class="room__body"><span class="room__code">MBC1 &amp; MBC2</span><h3>Mansions</h3>
+    <p>More space, a cat solarium for sunbathing and a water fountain, with an interconnecting door for bigger families.</p>
+    <ul><li>35 sq ft</li><li>Up to 3 cats</li><li>Solarium</li></ul>
+    <div class="room__foot"><div class="price">$188<small>per night, per cat</small></div><a class="btn btn--line" href="#plan" data-pick="mbc">Choose</a></div></div></article>
+ </div>
+</div></section>
+
+<div class="wrap" id="plan"><div class="plan reveal">
+ <div><p class="eyebrow" style="color:#D4B37A">Plan a stay</p><h2>See your total <em>before</em> you book.</h2>
+  <p class="lead">Pick your dates and how many cats are coming. We'll confirm availability and send the booking form.</p>
+  <ul class="need"><li>Vaccination records</li><li>FIV/FeLV status</li><li>Diet and medication notes</li><li>Documents due 21 days before check-in</li></ul></div>
+ <div class="stay" data-stay></div>
+</div></div>
+
+<section id="care"><div class="wrap">
+ <div class="head reveal"><div><p class="eyebrow">Every stay includes</p><h2>Care you can <em>see</em>, every day.</h2></div>
+  <p class="lead">Our guest happiness butlers keep you close to your cat while you're away.</p></div>
+ <div class="care__grid reveal">
+  <div class="care__item"><b>Daily updates</b><p>A photo or short video of your cat, once a day.</p></div>
+  <div class="care__item"><b>Video calls</b><p>Say hello between 2 and 5pm, Singapore time.</p></div>
+  <div class="care__item"><b>Visits</b><p>Welcome daily between 2 and 5pm, by appointment.</p></div>
+  <div class="care__item"><b>25 to 28°C</b><p>Chambers and surroundings kept comfortable, with night lights from dusk to dawn.</p></div>
+  <div class="care__item"><b>Housekeeping</b><p>Twice a day, with food and water bowls in glass, ceramic or metal.</p></div>
+  <div class="care__item"><b>Safe by design</b><p>Non-toxic furniture and invisible 1.5" safety grilles in every chamber.</p></div>
+ </div>
+ <div class="spa reveal"><h3>The daily spa</h3><ul><li>Facial cleaning</li><li>Ear cleaning</li><li>Fur brushing &amp; nail trimming</li><li>Teeth brushing</li><li>Coconut oil fur massage</li></ul></div>
+</div></section>
+
+<section class="tour" id="tour"><div class="wrap">
+ <div class="head reveal"><div><p class="eyebrow">Take a tour</p><h2>Walk through the <em>hotel</em>.</h2></div>
+  <p class="lead">Level 2 and the attic at 259 Jalan Besar: guest areas for you, bed chambers for them.</p></div>
+ <div class="tour__grid reveal">
+  <figure class="t1"><img src="https://theluxemeownor.com/wp-content/uploads/2022/08/tour-bedchambers.jpg" alt="Corridor of bed chambers" loading="lazy"><figcaption>Bed Chambers</figcaption></figure>
+  <figure class="t2"><img src="https://theluxemeownor.com/wp-content/uploads/2022/08/tour-chambermaidshall.jpg" alt="Chambermaids Hall" loading="lazy"><figcaption>Chambermaids Hall</figcaption></figure>
+  <figure class="t3"><img src="https://theluxemeownor.com/wp-content/uploads/2022/08/tour-wallofrescues.jpg" alt="Wall of Rescues on the staircase" loading="lazy"><figcaption>Wall of Rescues</figcaption></figure>
+  <figure class="t4"><img src="https://theluxemeownor.com/wp-content/uploads/2022/08/tour-mainentrance.jpg" alt="Main entrance" loading="lazy"><figcaption>Entrance</figcaption></figure>
+  <figure class="t5"><img src="https://theluxemeownor.com/wp-content/uploads/2022/08/tour-botanicterrace.jpg" alt="Botanic Terrace" loading="lazy"><figcaption>Botanic Terrace</figcaption></figure>
+  <figure class="t6"><img src="https://theluxemeownor.com/wp-content/uploads/2022/08/tour-bath.jpg" alt="The bath" loading="lazy"><figcaption>The Bath</figcaption></figure>
+  <figure class="t7"><img src="https://theluxemeownor.com/wp-content/uploads/2022/08/catfurniture-9.jpg" alt="In-house designed cat furniture" loading="lazy"><figcaption>Our furniture</figcaption></figure>
+ </div>
+ <div class="tour__cta reveal"><p>30-minute in-person tours, up to two guests.</p><a class="btn btn--gold" href="#plan">Request a tour</a></div>
+</div></section>
+
+<section class="founder" id="founder"><div class="wrap">
+ <div class="founder__img reveal"><img src="https://theluxemeownor.com/wp-content/uploads/2022/04/about-brenda-1.jpg" alt="Brenda, founder of The Luxe Meownor" loading="lazy"></div>
+ <div class="reveal"><p class="eyebrow">Meet Brenda</p>
+  <blockquote>“Behind every happy &amp; healthy cat, there's a <em>great carer</em>.”</blockquote>
+  <p>The Luxe Meownor is curated by Brenda, an owner of two cats and an avid cat rescuer. She leads the team of staff and volunteers behind both the hotel and its rescue work.</p>
+  <p>The hotel is built for the cats and for the humans behind them: owners, and the stray cat carers who feed them.</p>
+  <span class="licence">AVS licensed · AVS00026</span></div>
+</div></section>
+
+<section class="reviews" id="reviews"><div class="wrap">
+ <div class="head reveal"><div><p class="eyebrow">Google reviews</p><h2>From our <em>human</em> guests.</h2></div></div>
+ <div class="quotes">
+  <blockquote class="quote reveal"><div class="stars" aria-label="5 stars">★★★★★</div><p>“The super professional team took great care of my skittish cat who had his first staycation.”</p><footer><b>Michelle Lee</b> · October 2024</footer></blockquote>
+  <blockquote class="quote reveal"><div class="stars" aria-label="5 stars">★★★★★</div><p>“My only choice for boarding now ♡ because I only trust Brenda and her team!”</p><footer><b>Wai Mei Leong</b> · September 2024</footer></blockquote>
+  <blockquote class="quote reveal"><div class="stars" aria-label="5 stars">★★★★★</div><p>“The extra care they give our cats is why we continue to choose them when we go on holidays.”</p><footer><b>Ng Ying</b> · July 2024</footer></blockquote>
+ </div>
+</div></section>
+
+<section class="also" style="padding-top:0"><div class="wrap">
+ <div class="also__grid">
+  <div class="also__item reveal"><h3>Cat rescue</h3><p>The same team runs our rescue work. Meet the rescued cats on the Wall of Rescues.</p></div>
+  <div class="also__item reveal"><h3>Event space</h3><p>Our space is also available for events. Ask us for details.</p></div>
+  <div class="also__item reveal"><h3>The Luxe Collection</h3><p>Products tested by cat carers, starting with our Curvy Fur Comb.</p></div>
+ </div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+ <div><a class="mark" href="#top"><b>THE LUXE MEOWNOR</b><span>a luxury boutique cat hotel · by Purr Edition</span></a></div>
+ <div><h4>Visit</h4><p>259 Jalan Besar, Level 2 &amp; Attic<br>Singapore 208934</p><p>Open daily, 10am to 10pm<br>including Sundays and public holidays</p></div>
+ <div><h4>Explore</h4><p><a href="#rooms">Rooms &amp; prices</a></p><p><a href="#tour">Take a tour</a></p><p><a href="#press">In the press</a></p><p><a href="#plan">Book a stay</a></p></div>
+ <small>© 2026 Purr Edition Singapore Pte Ltd · AVS License No. AVS00026 · Homepage concept by Noah; photos from theluxemeownor.com.</small>
+</div></footer>
+
+<a class="chat" href="#plan"><i aria-hidden="true"></i>Meow at us</a>
+
+<script src="../assets/stay.js"></script>
+<script>
+LuxeStay('[data-stay]');
+(function(){
+ var nav=document.getElementById('nav');addEventListener('scroll',function(){nav.classList.toggle('is-stuck',scrollY>10)},{passive:true});
+ var b=document.querySelector('.burger'),d=document.getElementById('drawer');
+ b.addEventListener('click',function(){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+ d.addEventListener('click',function(e){if(e.target.tagName==='A'){d.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+})();
+</script>
+<style>.nx-chip{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;background:#11130F;color:#F1F0E8;padding:10px 12px;text-decoration:none;border:1px solid #353D32}.nx-chip b{width:7px;height:7px;background:#C5F36A}.nx-chip:hover{background:#C5F36A;color:#11130F}.nx-chip:focus-visible{outline:2px solid #C5F36A;outline-offset:3px}@media (max-width:767px){.nx-chip{bottom:72px;left:8px;font-size:10px;padding:8px 10px}}@media print{.nx-chip{display:none}}</style>
+<a class="nx-chip" href="/concepts/" target="_top"><b aria-hidden="true"></b>Design concept by Noah · not an official site</a>
+</body></html>
