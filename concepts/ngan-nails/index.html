@@ -199,10 +199,41 @@
 <section class="book" id="book" aria-labelledby="book-title">
  <p class="book__en" data-en="Reserve your appointment">Đặt lịch hẹn của bạn</p>
  <h2 id="book-title" class="book__title" lang="vi"><span>DÀNH THỜI GIAN</span><span>CHO ĐÔI TAY BẠN</span></h2>
+ <form class="bk" novalidate aria-labelledby="book-title">
+  <div class="bk__pick">
+   <fieldset class="bk__set" data-field="service">
+    <legend data-en="Treatment">Dịch vụ</legend>
+    <div class="bk__svcs"></div>
+    <p class="bk__err" data-err="service" aria-live="polite"></p>
+   </fieldset>
+   <fieldset class="bk__set" data-field="day">
+    <legend data-en="Day">Ngày</legend>
+    <div class="bk__days" data-lenis-prevent></div>
+    <p class="bk__err" data-err="day" aria-live="polite"></p>
+   </fieldset>
+   <fieldset class="bk__set" data-field="time">
+    <legend data-en="Time">Giờ</legend>
+    <div class="bk__times"></div>
+    <p class="bk__hint"></p>
+    <p class="bk__err" data-err="time" aria-live="polite"></p>
+   </fieldset>
+  </div>
+  <div class="bk__you">
+   <p class="bk__legend" data-en="Your details">Thông tin của bạn</p>
+   <label class="bk__field"><span data-en="Name">Họ tên</span><input name="name" type="text" autocomplete="name" aria-describedby="bk-err-name" data-ph="Họ và tên" data-en-ph="Full name"></label>
+   <p class="bk__err" id="bk-err-name" data-err="name" aria-live="polite"></p>
+   <label class="bk__field"><span data-en="Phone">Số điện thoại</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="bk-err-phone" data-ph="8123 4567" data-en-ph="8123 4567"></label>
+   <p class="bk__err" id="bk-err-phone" data-err="phone" aria-live="polite"></p>
+   <label class="bk__field"><span><span data-en="Note">Ghi chú</span><em class="bk__opt" data-en="optional">không bắt buộc</em></span><textarea name="note" rows="3" data-ph="Màu bạn thích, ảnh mẫu, dị ứng…" data-en-ph="Colours you like, a reference photo, allergies…"></textarea></label>
+   <p class="bk__sum" aria-live="polite"></p>
+   <button class="btn btn--light bk__go" type="submit" data-en="Request Appointment">Gửi yêu cầu đặt lịch</button>
+   <p class="bk__fine" data-en="The salon confirms every request by phone or WhatsApp.">Salon xác nhận mọi yêu cầu qua điện thoại hoặc WhatsApp.</p>
+  </div>
+ </form>
+ <div class="bk-done" tabindex="-1" hidden></div>
  <div class="book__row">
   <div class="book__info"><h3 data-en="Find us">Tìm chúng tôi</h3><p data-cfg="address">Địa chỉ mẫu, Singapore</p></div>
   <div class="book__info"><h3 data-en="Opening hours">Giờ mở cửa</h3><dl class="hours" data-cfg-hours><div><dt>Thứ 3 – Thứ 6</dt><dd>11:00 – 20:00</dd></div><div><dt>Thứ 7 – CN</dt><dd>10:00 – 19:00</dd></div><div><dt>Thứ 2</dt><dd>Nghỉ</dd></div></dl></div>
-  <a class="btn btn--light" href="#" data-book-final data-en="Book Appointment">Đặt lịch hẹn</a>
  </div>
 </section>
 </main>
@@ -232,6 +263,7 @@
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script src="js/config.js" defer></script>
 <script src="js/core.js" defer></script>
+<script src="js/booking.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/signature.js" defer></script>
 <script src="js/scrollbar.js" defer></script>
