@@ -109,7 +109,7 @@ section{padding:140px 0}
 .press ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .press li{display:grid;grid-template-columns:220px 1fr 80px;gap:24px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--rule)}
 .press li b{font:500 12px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;min-height:64px}
-.plogo{display:block;width:120px;height:75px;object-fit:contain;margin:-6px 0;filter:grayscale(1) contrast(1.4) brightness(1.1);mix-blend-mode:multiply;opacity:.85;transition:filter .3s,opacity .3s}.press li:hover .plogo{filter:none;opacity:1}
+.plogo{display:block;width:120px;height:75px;object-fit:contain;margin:-6px 0;filter:url(#ink);mix-blend-mode:multiply;opacity:.8;transition:filter .3s,opacity .3s}.press li:hover .plogo{filter:none;opacity:1}
 .press li span{font:300 26px/1.25 var(--serif)}.press li i{font-style:normal;text-align:right;color:var(--mute);font-size:14px}
 @media (max-width:760px){.press li{grid-template-columns:1fr;gap:6px}.press li i{text-align:left}}
 
@@ -152,6 +152,7 @@ section{padding:140px 0}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 </style></head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="gamma" exponent="2.8"/><feFuncG type="gamma" exponent="2.8"/><feFuncB type="gamma" exponent="2.8"/></feComponentTransfer></filter></svg>
 <header class="top" id="top-bar"><div class="wrap">
  <a class="word" href="#top">The Luxe Meownor</a>
  <nav aria-label="Primary"><a href="#rooms">Chambers</a><a href="#house">The house</a><a href="#press">Press</a><a href="#brenda">Brenda</a><a class="res" href="#reserve">Reserve</a><button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i></button></nav>
