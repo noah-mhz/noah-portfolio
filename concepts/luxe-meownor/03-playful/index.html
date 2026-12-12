@@ -36,7 +36,10 @@ h1 em,h2 em{font-style:italic;font-weight:400;color:var(--gold-d)}
 .nav ul a{text-decoration:none;opacity:.8}.nav ul a:hover{opacity:1;color:#E7C88E}
 .nav .btn{min-height:44px;background:var(--gold);border-color:var(--gold);color:var(--ink)}
 .nav .btn{white-space:nowrap}
-@media (max-width:900px){.nav ul{display:none}.nav .wrap{padding-left:20px}.logo b{font-size:14px}.nav .logo span{display:none}.nav .btn{padding:0 18px;font-size:14px}}
+.burger{display:none;flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--cream);cursor:pointer}.burger i,.burger i::before{display:block;width:18px;height:2px;background:var(--ink);position:relative;margin:auto}.burger i{top:-3px}.burger i::before{content:"";position:absolute;top:6px}
+.mnav{width:var(--w);margin:8px auto 0;background:var(--paper);border:3px solid var(--ink);border-radius:28px;padding:10px 22px;display:flex;flex-direction:column}.mnav[hidden]{display:none}.mnav a{font:600 26px/1.2 var(--serif);text-decoration:none;padding:14px 0;border-bottom:2px dashed var(--line)}.mnav a:last-child{border:0}
+.nav .wrap>.btn+.burger{margin-left:-8px}
+@media (max-width:900px){.nav ul{display:none}.nav .wrap{padding-left:20px}.logo b{font-size:14px}.nav .logo span{display:none}.nav .btn{padding:0 18px;font-size:14px}.burger{display:block}.nav .wrap{gap:8px}}
 
 /* hero */
 .hero{padding:72px 0 64px}
@@ -116,6 +119,8 @@ section{padding:110px 0}
 .rev p{font:500 21px/1.4 var(--serif);margin:0 0 18px}.rev footer{font-size:14px;font-weight:700}
 .seen{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:56px}
 .seen span{padding:12px 18px;border-radius:999px;border:2px solid var(--ink);font:600 15px var(--sans);background:var(--paper)}
+.seen .plogo{width:120px;height:75px;object-fit:contain;filter:grayscale(1) contrast(1.4) brightness(1.1);mix-blend-mode:multiply;opacity:.85;transition:filter .3s,opacity .3s}.seen .plogo:hover{filter:none;opacity:1}
+.seen{align-items:center}
 .seen em{font:italic 400 18px var(--serif);align-self:center;margin-right:6px}
 @media (max-width:900px){.revs{grid-template-columns:1fr}}
 
@@ -159,8 +164,9 @@ section{padding:110px 0}
 <header class="nav"><div class="wrap">
  <a class="logo" href="#top"><b>THE LUXE MEOWNOR</b><span>a luxury boutique cat hotel</span></a>
  <ul><li><a href="#chambers">Chambers</a></li><li><a href="#spa">Daily spa</a></li><li><a href="#team">Meownagement</a></li><li><a href="#reviews">Reviews</a></li></ul>
- <a class="btn" href="#plan">Book a staycation</a>
-</div></header>
+ <a class="btn" href="#plan">Book a staycation</a><button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i></button>
+</div>
+<nav class="mnav" id="menu" aria-label="Mobile" hidden><a href="#chambers">Chambers</a><a href="#spa">Daily spa</a><a href="#team">Meownagement</a><a href="#reviews">Reviews</a><a href="#plan">Plan a staycation</a></nav></header>
 
 <main id="top">
 <section class="hero"><div class="wrap">
@@ -232,7 +238,7 @@ section{padding:110px 0}
   <blockquote class="rev pop"><div class="paws" aria-label="5 out of 5">🐾🐾🐾🐾🐾</div><p>“My only choice for boarding now ♡ because I only trust Brenda and her team!”</p><footer>Wai Mei Leong</footer></blockquote>
   <blockquote class="rev pop"><div class="paws" aria-label="5 out of 5">🐾🐾🐾🐾🐾</div><p>“The extra care they give our cats is why we continue to choose them when we go on holidays.”</p><footer>Ng Ying</footer></blockquote>
  </div>
- <div class="seen pop"><em>As seen on</em><span>CNA Lifestyle</span><span>CNA938</span><span>Berita Mediacorp</span><span>PetLovers</span><span>Prestige</span></div>
+ <div class="seen pop"><em>As seen on</em><img class="plogo" src="https://theluxemeownor.com/wp-content/uploads/2022/04/cna-lifestyle-logo.jpg" alt="CNA Lifestyle" width="160" height="100" loading="lazy"><img class="plogo" src="https://theluxemeownor.com/wp-content/uploads/2022/04/cna938-logo.jpg" alt="CNA938" width="160" height="100" loading="lazy"><img class="plogo" src="https://theluxemeownor.com/wp-content/uploads/2024/11/Logo-Berita-Mediacorp.jpg" alt="Berita Mediacorp" width="160" height="100" loading="lazy"><img class="plogo" src="https://theluxemeownor.com/wp-content/uploads/2022/04/press-prestigeonline.png" alt="Prestige" width="160" height="100" loading="lazy"><img class="plogo" src="https://theluxemeownor.com/wp-content/uploads/2022/04/coleandmarmalade-logo.jpg" alt="Cole &amp; Marmalade" width="160" height="100" loading="lazy"><img class="plogo" src="https://theluxemeownor.com/wp-content/uploads/2022/06/petairuk-logo.jpg" alt="PetAir UK" width="160" height="100" loading="lazy"></div>
 </div></section>
 
 <div class="wrap" id="plan"><div class="planner pop">
@@ -253,7 +259,8 @@ section{padding:110px 0}
 <script>
 LuxeStay('[data-stay]');
 (function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('.pop').forEach(function(el){io.observe(el)})})();
+document.querySelectorAll('.pop').forEach(function(el){io.observe(el)});
+var bt=document.querySelector('.burger'),mn=document.getElementById('menu');function sm(o){mn.hidden=!o;bt.setAttribute('aria-expanded',o)}bt.addEventListener('click',function(){sm(mn.hidden)});mn.addEventListener('click',function(e){if(e.target.tagName==='A')sm(false)});addEventListener('keydown',function(e){if(e.key==='Escape')sm(false)})})();
 </script>
 <style>.nx-chip{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;background:#11130F;color:#F1F0E8;padding:10px 12px;text-decoration:none;border:1px solid #353D32}.nx-chip b{width:7px;height:7px;background:#C5F36A}.nx-chip:hover{background:#C5F36A;color:#11130F}.nx-chip:focus-visible{outline:2px solid #C5F36A;outline-offset:3px}@media (max-width:767px){.nx-chip{bottom:72px;left:8px;font-size:10px;padding:8px 10px}}@media print{.nx-chip{display:none}}</style>
 <a class="nx-chip" href="/concepts/" target="_top"><b aria-hidden="true"></b>Design concept by Noah · not an official site</a>

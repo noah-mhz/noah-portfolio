@@ -31,7 +31,10 @@ em{font-style:italic}
 .top nav{display:flex;gap:34px;font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
 .top nav a{text-decoration:none;opacity:.85}.top nav a:hover{opacity:1}
 .top .res{border-bottom:1px solid currentColor;padding-bottom:4px}
-@media (max-width:900px){.top nav a:not(.res){display:none}.word{font-size:15px;letter-spacing:.14em}.top nav{gap:0}}
+.burger{display:none;width:44px;height:44px;border:0;background:none;color:inherit;margin-right:-10px;cursor:pointer}.burger i,.burger i::before{display:block;width:22px;height:1px;background:currentColor;position:relative;margin:auto}.burger i{top:-3px}.burger i::before{content:"";position:absolute;top:7px}
+.menu{position:fixed;inset:76px 0 0;z-index:49;background:var(--ivory);padding:24px;display:flex;flex-direction:column}.menu[hidden]{display:none}.menu a{font:300 40px/1.1 var(--serif);text-decoration:none;padding:14px 0;border-bottom:1px solid var(--rule)}
+.top.is-open{background:var(--ivory);color:var(--ink)}
+@media (max-width:900px){.top nav a:not(.res){display:none}.word{font-size:15px;letter-spacing:.14em}.top nav{gap:14px;align-items:center}.burger{display:block}}
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:620px;color:#fff;overflow:hidden;background:#2a2622}
@@ -105,7 +108,8 @@ section{padding:140px 0}
 .press h2{font-size:clamp(40px,5vw,72px);margin-bottom:40px}
 .press ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .press li{display:grid;grid-template-columns:220px 1fr 80px;gap:24px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--rule)}
-.press li b{font:500 12px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.press li b{font:500 12px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;min-height:64px}
+.plogo{display:block;width:120px;height:75px;object-fit:contain;margin:-6px 0;filter:grayscale(1) contrast(1.4) brightness(1.1);mix-blend-mode:multiply;opacity:.85;transition:filter .3s,opacity .3s}.press li:hover .plogo{filter:none;opacity:1}
 .press li span{font:300 26px/1.25 var(--serif)}.press li i{font-style:normal;text-align:right;color:var(--mute);font-size:14px}
 @media (max-width:760px){.press li{grid-template-columns:1fr;gap:6px}.press li i{text-align:left}}
 
@@ -150,8 +154,9 @@ section{padding:140px 0}
 <body>
 <header class="top" id="top-bar"><div class="wrap">
  <a class="word" href="#top">The Luxe Meownor</a>
- <nav aria-label="Primary"><a href="#rooms">Chambers</a><a href="#house">The house</a><a href="#press">Press</a><a href="#brenda">Brenda</a><a class="res" href="#reserve">Reserve</a></nav>
+ <nav aria-label="Primary"><a href="#rooms">Chambers</a><a href="#house">The house</a><a href="#press">Press</a><a href="#brenda">Brenda</a><a class="res" href="#reserve">Reserve</a><button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i></button></nav>
 </div></header>
+<nav class="menu" id="menu" aria-label="Mobile" hidden><a href="#rooms">The chambers</a><a href="#house">The house</a><a href="#brenda">Brenda</a><a href="#press">Press</a><a href="#reserve">Reserve</a></nav>
 
 <main id="top">
 <header class="hero">
@@ -216,13 +221,7 @@ section{padding:140px 0}
 
 <section class="press" id="press" style="padding-top:0"><div class="wrap rv">
  <p class="label" style="margin-bottom:14px">In print and on air</p><h2>Press</h2>
- <ol>
-  <li><b>CNA Lifestyle</b><span>In Singapore, a new ‘luxury’ cat hotel for rescued kitties and cats on staycation</span><i>2022</i></li>
-  <li><b>CNA938</b><span>Brenda's live radio interview</span><i>2022</i></li>
-  <li><b>Prestige</b><span>Singapore's latest luxury boutique cat hotel</span><i>2022</i></li>
-  <li><b>PetLovers</b><span>Magazine, Issue 89</span><i>2024</i></li>
-  <li><b>Berita Mediacorp</b><span>Pemilik bercuti, ‘staycation’ untuk si manja dapat sambutan hangat</span><i>2024</i></li>
- </ol>
+ <ol><li><b><img class="plogo" src="https://theluxemeownor.com/wp-content/uploads/2024/11/Logo-Berita-Mediacorp.jpg" alt="Berita Mediacorp" width="160" height="100" loading="lazy"></b><span>Pemilik bercuti, ‘staycation’ untuk si manja dapat sambutan hangat</span><i>2024</i></li><li><b>PetLovers</b><span>Magazine, Issue 89</span><i>2024</i></li><li><b><img class="plogo" src="https://theluxemeownor.com/wp-content/uploads/2022/04/cna-lifestyle-logo.jpg" alt="CNA Lifestyle" width="160" height="100" loading="lazy"></b><span>In Singapore, a new ‘luxury’ cat hotel for rescued kitties and cats on staycation</span><i>2022</i></li><li><b><img class="plogo" src="https://theluxemeownor.com/wp-content/uploads/2022/04/cna938-logo.jpg" alt="CNA938" width="160" height="100" loading="lazy"></b><span>Brenda's live radio interview</span><i>2022</i></li><li><b><img class="plogo" src="https://theluxemeownor.com/wp-content/uploads/2022/04/press-prestigeonline.png" alt="Prestige" width="160" height="100" loading="lazy"></b><span>Singapore's latest luxury boutique cat hotel</span><i>2022</i></li><li><b><img class="plogo" src="https://theluxemeownor.com/wp-content/uploads/2022/04/coleandmarmalade-logo.jpg" alt="Cole &amp; Marmalade" width="160" height="100" loading="lazy"></b><span>Luxury boutique cat hotel reimagines pet boarding for cats and people</span><i>2022</i></li><li><b><img class="plogo" src="https://theluxemeownor.com/wp-content/uploads/2022/06/petairuk-logo.jpg" alt="PetAir UK" width="160" height="100" loading="lazy"></b><span>Luxury cat hotel opens in Singapore</span><i>2022</i></li></ol>
 </div></section>
 
 <section class="reserve" id="reserve"><div class="wrap">
@@ -245,6 +244,7 @@ LuxeStay('[data-stay]');
 (function(){
  var bar=document.getElementById('top-bar'),hero=document.querySelector('.hero');
  function f(){bar.classList.toggle('is-solid',scrollY>hero.offsetHeight-80)}addEventListener('scroll',f,{passive:true});f();
+ var bt=bar.querySelector('.burger'),mn=document.getElementById('menu');function sm(o){mn.hidden=!o;bt.setAttribute('aria-expanded',o);bar.classList.toggle('is-open',o)}bt.addEventListener('click',function(){sm(mn.hidden)});mn.addEventListener('click',function(e){if(e.target.tagName==='A')sm(false)});addEventListener('keydown',function(e){if(e.key==='Escape')sm(false)});
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 })();
